@@ -30,3 +30,4 @@ Depuis la racine du dépôt, services démarrés (voir le
 | `3-glam_rock.sql` | Groupes de Glam rock classés par longévité jusqu'en 2024 |
 | `4-store.sql` | Déclencheur qui diminue le stock d'un article après chaque commande |
 | `5-valid_email.sql` | Déclencheur qui remet `valid_email` à 0 quand l'adresse e-mail change |
+| `6-bonus.sql` | Procédure `AddBonus` qui ajoute une correction, en créant le projet si besoin |

@@ -183,6 +183,35 @@ par `END$$`, puis rétablir `DELIMITER ;`.
 ### `SHOW TRIGGERS\G`
 Liste les déclencheurs de la base : nom, événement, moment, table, corps.
 
+### Procédure stockée
+```sql
+DROP PROCEDURE IF EXISTS AddBonus;
+DELIMITER $$
+CREATE PROCEDURE AddBonus(IN user_id INT, IN project_name VARCHAR(255), IN score INT)
+BEGIN
+    DECLARE found_project_id INT;
+    ...
+END$$
+DELIMITER ;
+```
+Programme SQL enregistré dans la base, lancé par `CALL AddBonus(1, 'C', 90);`.
+`IN` : paramètre reçu en entrée, typé comme une colonne. Les arguments de
+`CALL` sont pris dans l'ordre de déclaration ; une sous-requête entre
+parenthèses est acceptée (`CALL AddBonus((SELECT id FROM users ...), ...)`).
+`DROP PROCEDURE IF EXISTS` rend le script rejouable.
+
+### `DECLARE <variable> <type>;`
+Variable locale d'une procédure, d'une fonction ou d'un déclencheur ; vaut
+`NULL` tant qu'on ne lui a rien affecté. Toujours en tête du `BEGIN`.
+
+### `SELECT <colonne> INTO <variable> FROM ...`
+Range le résultat dans une variable au lieu de l'afficher. La requête doit
+renvoyer une seule ligne (sinon erreur 1172).
+
+### `IF NOT EXISTS (SELECT 1 FROM ... WHERE ...) THEN`
+`EXISTS` : vrai si la sous-requête renvoie au moins une ligne. `SELECT 1`
+suffit, seule la présence d'une ligne compte. Sert à « créer si absent ».
+
 ### `SHOW CREATE TABLE <table>\G`
 Affiche l'instruction complète qui recréerait la table, avec les valeurs par
 défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
@@ -271,3 +300,15 @@ envoyé le `CREATE TRIGGER` coupé au premier `;` du corps.
 Un `UPDATE users` dans un déclencheur sur `users` se crée sans erreur, puis
 fait échouer chaque modification : `Can't update table 'users' in stored
 function/trigger`. Modifier la ligne courante par `SET NEW.<colonne>`.
+
+### Variable ou paramètre nommé comme une colonne (erreur 1172)
+Dans une procédure, un nom porté à la fois par une variable et une colonne
+désigne la variable. Paramètre `name` : `WHERE name = name` est toujours vrai,
+le `SELECT INTO` ramène tous les projets, `Result consisted of more than one
+row`. Donner aux variables des noms absents des tables (`project_name`,
+`found_project_id`).
+
+### Une procédure survit aux tables
+Contrairement à un déclencheur, `DROP TABLE` ne supprime pas la procédure :
+relancer le `CREATE PROCEDURE` échoue (« already exists ») sans un
+`DROP PROCEDURE IF EXISTS` préalable.
