@@ -153,6 +153,33 @@ table. `AFTER` : après l'écriture, donc seulement si elle a réussi.
 déclencheur forment une seule opération : si l'un échoue, tout est annulé.
 Corps d'une seule instruction : pas besoin de `DELIMITER`.
 
+### Déclencheur `BEFORE` qui corrige la ligne
+```sql
+DELIMITER $$
+CREATE TRIGGER reset_valid_email
+BEFORE UPDATE ON users
+FOR EACH ROW
+BEGIN
+    IF NEW.email <> OLD.email THEN
+        SET NEW.valid_email = 0;
+    END IF;
+END$$
+DELIMITER ;
+```
+`BEFORE` : s'exécute avant l'écriture, `SET NEW.<colonne>` modifie la ligne
+qui va être enregistrée. Comparer `OLD` et `NEW` détecte un vrai changement :
+réécrire la même valeur ne déclenche rien. `<>` : « différent de ».
+
+### `IF <condition> THEN ... END IF;`
+Condition, utilisable seulement dans un bloc `BEGIN ... END` (déclencheur,
+procédure, fonction). Variantes : `ELSEIF <condition> THEN`, `ELSE`.
+
+### `DELIMITER $$` ... `DELIMITER ;`
+Commande du client `mysql`, jamais envoyée au serveur : change le marqueur
+de fin d'instruction. Indispensable dès qu'un corps `BEGIN ... END` contient
+des `;`, sinon le client coupe le `CREATE` au premier `;`. Terminer le bloc
+par `END$$`, puis rétablir `DELIMITER ;`.
+
 ### `SHOW TRIGGERS\G`
 Liste les déclencheurs de la base : nom, événement, moment, table, corps.
 
@@ -231,3 +258,16 @@ par une écriture réelle, et relire les colonnes dans les `CREATE TABLE`.
 `DROP TABLE orders` supprime aussi ses déclencheurs. Relancer un
 `CREATE TRIGGER` existant sans repartir des tables : « Trigger already
 exists ».
+
+### `BEGIN ... END` sans `DELIMITER` (erreur 1064)
+`You have an error in your SQL syntax ... near '' at line 4` : le client a
+envoyé le `CREATE TRIGGER` coupé au premier `;` du corps.
+
+### Modifier `NEW` dans un déclencheur `AFTER` (erreur 1362)
+`Updating of NEW row is not allowed in after trigger` : la ligne est déjà
+écrite. Utiliser `BEFORE`.
+
+### Déclencheur qui réécrit sa propre table (erreur 1442)
+Un `UPDATE users` dans un déclencheur sur `users` se crée sans erreur, puis
+fait échouer chaque modification : `Can't update table 'users' in stored
+function/trigger`. Modifier la ligne courante par `SET NEW.<colonne>`.
