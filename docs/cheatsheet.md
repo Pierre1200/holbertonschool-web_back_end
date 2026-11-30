@@ -75,6 +75,12 @@ jusqu'en 2024. `COALESCE(a, b, c)` fait de même avec plus de deux valeurs.
 `CURDATE()` renvoie la date du jour, `YEAR()` en extrait l'année. Varie selon
 le jour d'exécution : à proscrire quand l'énoncé fixe une année.
 
+### `SUBDATE(<date>, INTERVAL <n> <unité>)` / `ADDDATE(...)`
+Recule ou avance une date : `SUBDATE(CURDATE(), INTERVAL 1 MONTH)` donne la
+date d'il y a un mois. Unités : `DAY`, `WEEK`, `MONTH`, `YEAR`… Un mois
+calendaire, pas 30 jours ; ramené au dernier jour valide (31 mars moins un
+mois = 28 février). `ADDDATE(d, INTERVAL -2 MONTH)` recule aussi.
+
 ## Tournures idiomatiques
 
 ### `SHOW DATABASES;`
@@ -300,6 +306,24 @@ SELECT TIMESTAMPDIFF(MICROSECOND, @t, NOW(6)) / 1e6 AS seconds;
 `NOW(6)` : date et heure à la microseconde. Mesure la requête seule, sans
 le démarrage du client ; répéter la mesure, une seule ne prouve rien.
 
+### Vue
+```sql
+CREATE OR REPLACE VIEW need_meeting AS
+SELECT name
+FROM students
+WHERE score < 80
+AND (last_meeting IS NULL OR last_meeting < SUBDATE(CURDATE(), INTERVAL 1 MONTH));
+```
+Requête enregistrée sous un nom, interrogée comme une table
+(`SELECT * FROM need_meeting;`). Ne stocke rien : réexécutée à chaque
+lecture, donc toujours à jour, et `CURDATE()` y est évaluée à la lecture.
+`OR REPLACE` rend le script rejouable en une instruction.
+`SHOW CREATE VIEW` (ou `SHOW CREATE TABLE`) affiche la définition, réécrite
+par MySQL (noms qualifiés, parenthèses, `DEFINER`).
+
+### `IS NULL` / `IS NOT NULL`
+Seule façon de tester l'absence de valeur.
+
 ### `SHOW CREATE TABLE <table>\G`
 Affiche l'instruction complète qui recréerait la table, avec les valeurs par
 défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
@@ -437,3 +461,18 @@ sécurité `log_bin_trust_function_creators` que suggère le message.
 Pour 4 / 5, 2 / 3 : `RETURNS FLOAT` donne `0.8`, `0.666667` ;
 `DECIMAL(10, 4)` donne `0.8000`, `0.6667` ; `INT` arrondit à `1`, `1`.
 Choisir le type qui produit la sortie attendue.
+
+### `= NULL` ne vaut jamais vrai
+`NULL` signifie « inconnu » : `last_meeting = NULL` vaut `NULL`, la ligne
+est écartée. Tâche 11 : la vue reste vide presque partout. Écrire
+`IS NULL`.
+
+### `AND` passe avant `OR`
+`a AND b OR c` se lit `(a AND b) OR c`. Sans parenthèses, la tâche 11
+convoque aussi un élève noté 120 dont le dernier rendez-vous date de deux
+mois. Parenthéser tout `OR` combiné à un `AND`.
+
+### Sortie conforme ne veut pas dire requête juste
+La version sans parenthèses de la tâche 11 reproduit exactement les cinq
+listes de l'énoncé : son scénario ne contient pas le cas qui la met en
+défaut. Ajouter un cas de test pour chaque branche de la condition.
