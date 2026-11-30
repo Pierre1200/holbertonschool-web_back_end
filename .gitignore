@@ -1,0 +1,11 @@
+# Variables d'environnement réelles (secrets)
+.env
+
+# Export binaire de l'aide-mémoire, régénéré depuis docs/cheatsheet.md
+docs/cheatsheet.pdf
+
+# Bytecode Python généré à l'exécution
+__pycache__/
+
+# Métadonnées du Finder macOS
+.DS_Store

@@ -1,0 +1,27 @@
+# MySQL advanced
+
+Fonctionnalités avancées de MySQL : contraintes de tables, index, procédures
+stockées et fonctions, vues, déclencheurs (*triggers*).
+
+## Contraintes
+
+- MySQL 8.0, sur Ubuntu 20.04 LTS côté correction.
+- Chaque fichier commence par un commentaire décrivant la tâche, et chaque
+  requête est précédée d'un commentaire.
+- Mots-clés SQL en majuscules (`SELECT`, `WHERE`…).
+- Chaque fichier se termine par un saut de ligne.
+
+## Exécuter une tâche
+
+Depuis la racine du dépôt, services démarrés (voir le
+[`README.md` racine](../README.md)) :
+
+```bash
+./scripts/run-sql.sh MySQL_Advanced/0-uniq_users.sql holberton
+```
+
+## Tâches
+
+| Fichier | Objet |
+| --- | --- |
+| `0-uniq_users.sql` | Table `users` avec une adresse e-mail unique |

@@ -1,0 +1,34 @@
+services:
+  # Serveur MySQL 8.0, version imposée par l'énoncé.
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD absent du fichier .env}
+      # Base des exemples de l'énoncé, créée au premier démarrage.
+      MYSQL_DATABASE: holberton
+    volumes:
+      - db-data:/var/lib/mysql
+    # Aucun port publié : les scripts passent par « docker compose exec ».
+    healthcheck:
+      # Le TCP sur 127.0.0.1 ne répond qu'une fois l'initialisation terminée.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  # Interface web de consultation des tables.
+  pma:
+    image: phpmyadmin:5.2
+    environment:
+      PMA_HOST: db
+    ports:
+      # Lié à 127.0.0.1 : inaccessible depuis le réseau local.
+      # 8081 par défaut : 8080 est déjà pris par holbertonschool-sql_warrior.
+      - "127.0.0.1:${PMA_PORT:-8081}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

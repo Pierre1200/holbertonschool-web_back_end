@@ -1,0 +1,6 @@
+-- Tâche 0 : crée la table users, sans échouer si elle existe déjà,
+-- exécutable sur n'importe quelle base.
+-- Colonnes :
+--   id    entier, jamais nul, auto-incrémenté, clé primaire
+--   email chaîne de 255 caractères, jamais nulle, unique
+--   name  chaîne de 255 caractères

@@ -1,0 +1,20 @@
+# Décisions
+
+Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
+
+| Choix | Alternative écartée | Motif |
+| --- | --- | --- |
+| Dépôt `holbertonschool-web_back_end`, dossier `MySQL_Advanced`, fichiers `N-nom.sql` | Nommage propre au projet (kebab-case) | Emplacement imposé par l'énoncé : le correcteur automatique cherche ces chemins exacts. |
+| Projets SQL ajoutés au dépôt existant, à côté des projets Python | Dépôt séparé | Dépôt imposé par l'énoncé, déjà publié avec les projets Python du même cursus. |
+| Outillage commun (Docker, script, hook, `docs/`) à la racine | Outillage dans `MySQL_Advanced/` | Le dossier du projet ne contient que les livrables notés et leur `README.md`. |
+| MySQL 8.0 dans Docker Compose | Installation Homebrew `mysql@8.0` | Version figée, rien d'installé dans macOS, base supprimée et recréée en deux commandes. |
+| `MYSQL_DATABASE: holberton` dans `compose.yaml` | Script de création de la base | Base des exemples de l'énoncé, créée automatiquement au premier démarrage. |
+| phpMyAdmin sur le port 8081 par défaut | Port 8080 | 8080 est occupé par `holbertonschool-sql_warrior` : les deux projets peuvent tourner en même temps. |
+| MySQL sans port publié sur l'hôte | Publier le port 3306 | Tous les accès passent par `docker compose exec` ; aucun service exposé inutilement. |
+| phpMyAdmin lié à `127.0.0.1` | Liaison par défaut sur toutes les interfaces | Interface inaccessible depuis le réseau local. |
+| `healthcheck` `mysqladmin ping` sur `127.0.0.1`, `depends_on` en `service_healthy` | Attente à durée fixe | Le serveur temporaire d'initialisation n'écoute pas en TCP : l'état sain signale un serveur réellement prêt. |
+| Script unique `scripts/run-sql.sh` | Commandes `docker compose exec` tapées à la main | Commande longue et sujette aux erreurs ; le mot de passe est lu dans le conteneur, jamais sur l'hôte. |
+| `--default-character-set=utf8mb4` forcé côté client | Jeu de caractères par défaut du client | Le client du conteneur utilise `latin1` par défaut : accents corrompus à l'affichage et à l'insertion. |
+| Commentaires des fichiers SQL en français | Commentaires en anglais | Langue de la documentation du dépôt ; le correcteur vérifie la présence des commentaires, pas leur langue. |
+| Hook versionné dans `.githooks/`, activé par `core.hooksPath` | Hook local dans `.git/hooks/` | Partagé avec le dépôt ; activation à refaire après chaque clone. |
+| Branche unique `main`, commits directs, sans Pull Request ni intégration continue | Branches de fonctionnalité, Pull Requests | Projet scolaire évalué par correcteur automatique : aucune recette séparée à alimenter. |
