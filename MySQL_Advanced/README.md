@@ -26,3 +26,4 @@ Depuis la racine du dépôt, services démarrés (voir le
 | --- | --- |
 | `0-uniq_users.sql` | Table `users` avec une adresse e-mail unique |
 | `1-country_users.sql` | Table `users` avec un pays limité à `US`, `CO` ou `TN` |
+| `2-fans.sql` | Pays d'origine des groupes classés par nombre total de fans |

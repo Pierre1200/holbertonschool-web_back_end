@@ -38,7 +38,28 @@ Envoie un fichier SQL au client `mysql` du conteneur, en `utf8mb4`.
 Le second argument sélectionne la base (équivalent d'un `USE`). Les tâches de
 ce projet se lancent avec `holberton`.
 
+### `curl -sSf -o <fichier> '<url>'`
+Télécharge une URL dans un fichier. `-s` sans barre de progression, `-S`
+affiche quand même les erreurs, `-f` échoue sur une erreur HTTP au lieu
+d'enregistrer la page d'erreur. URL entre apostrophes : elle contient des `&`.
+
+### `unzip -l <archive>` / `unzip -q -n <archive> -d <dossier>`
+`-l` liste le contenu sans rien extraire : à faire avant d'extraire.
+`-d` choisit le dossier de destination, `-n` n'écrase aucun fichier existant,
+`-q` n'affiche pas la liste des fichiers.
+
+### Importer un dump
+```bash
+./scripts/run-sql.sh data/metal_bands.sql holberton
+```
+Un dump est un fichier SQL qui recrée une table et ses données. Le lire
+avant de l'exécuter : il commence souvent par `DROP TABLE IF EXISTS`.
+
 ## Fonctions natives
+
+### `SUM(<colonne>)`
+Fonction d'agrégation : additionne la colonne sur chaque groupe du
+`GROUP BY`, ou sur toute la table sans `GROUP BY`. Ignore les `NULL`.
 
 ## Tournures idiomatiques
 
@@ -80,6 +101,22 @@ Affiche les modes actifs du serveur. `STRICT_TRANS_TABLES` (actif par défaut
 en 8.0) transforme en erreur une valeur invalide, au lieu de l'enregistrer
 dégradée avec un simple avertissement.
 
+### Agréger et classer
+```sql
+SELECT origin, SUM(fans) AS nb_fans
+FROM metal_bands
+GROUP BY origin
+ORDER BY nb_fans DESC;
+```
+`GROUP BY` fait une ligne par valeur distincte de `origin` ; `SUM` calcule le
+total de chaque groupe ; `AS` nomme la colonne calculée ; `ORDER BY ... DESC`
+trie du plus grand au plus petit (`ASC`, croissant, par défaut).
+
+### Ordre d'évaluation d'une requête
+`FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`.
+Un alias défini dans le `SELECT` est donc utilisable dans `ORDER BY`, pas
+dans `WHERE`.
+
 ### `SHOW CREATE TABLE <table>\G`
 Affiche l'instruction complète qui recréerait la table, avec les valeurs par
 défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
@@ -119,3 +156,13 @@ coupée. Hors mode strict, la ligne serait enregistrée avec une chaîne vide.
 ### `DEFAULT` ne s'applique pas à un `NULL` explicite
 `VALUES (..., NULL)` sur une colonne `NOT NULL` est refusé (erreur 1048) : la
 valeur par défaut ne sert que si la colonne est absente de l'`INSERT`.
+
+### Nom de colonne imposé par l'énoncé
+Le correcteur compare la sortie complète, en-tête compris : `AS total_fans`
+au lieu de `AS nb_fans` donne des chiffres justes et une tâche fausse.
+Renommer un alias, c'est aussi le renommer dans `ORDER BY`.
+
+### `ONLY_FULL_GROUP_BY`
+Mode actif par défaut en 8.0 : chaque colonne du `SELECT` doit figurer dans
+le `GROUP BY` ou être agrégée (`SUM`, `COUNT`…). Sinon, erreur : MySQL ne
+saurait pas quelle valeur afficher pour le groupe.

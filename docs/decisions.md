@@ -15,6 +15,7 @@ Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
 | `healthcheck` `mysqladmin ping` sur `127.0.0.1`, `depends_on` en `service_healthy` | Attente à durée fixe | Le serveur temporaire d'initialisation n'écoute pas en TCP : l'état sain signale un serveur réellement prêt. |
 | Script unique `scripts/run-sql.sh` | Commandes `docker compose exec` tapées à la main | Commande longue et sujette aux erreurs ; le mot de passe est lu dans le conteneur, jamais sur l'hôte. |
 | `--default-character-set=utf8mb4` forcé côté client | Jeu de caractères par défaut du client | Le client du conteneur utilise `latin1` par défaut : accents corrompus à l'affichage et à l'insertion. |
+| Dumps fournis par les énoncés dans `data/`, ignoré par Git | Dump versionné avec la tâche | Dépôt public : les données Holberton n'ont pas à y être republiées ; copie locale conservée car les liens de téléchargement expirent. |
 | Commentaires des fichiers SQL en français | Commentaires en anglais | Langue de la documentation du dépôt ; le correcteur vérifie la présence des commentaires, pas leur langue. |
 | Hook versionné dans `.githooks/`, activé par `core.hooksPath` | Hook local dans `.git/hooks/` | Partagé avec le dépôt ; activation à refaire après chaque clone. |
 | Branche unique `main`, commits directs, sans Pull Request ni intégration continue | Branches de fonctionnalité, Pull Requests | Projet scolaire évalué par correcteur automatique : aucune recette séparée à alimenter. |

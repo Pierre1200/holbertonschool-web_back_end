@@ -9,3 +9,6 @@ __pycache__/
 
 # Métadonnées du Finder macOS
 .DS_Store
+
+# Jeux de données téléchargés depuis les énoncés, non versionnés
+data/
