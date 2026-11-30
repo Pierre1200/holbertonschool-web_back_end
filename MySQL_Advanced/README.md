@@ -32,3 +32,4 @@ Depuis la racine du dépôt, services démarrés (voir le
 | `5-valid_email.sql` | Déclencheur qui remet `valid_email` à 0 quand l'adresse e-mail change |
 | `6-bonus.sql` | Procédure `AddBonus` qui ajoute une correction, en créant le projet si besoin |
 | `7-average_score.sql` | Procédure `ComputeAverageScoreForUser` qui calcule et enregistre la moyenne d'un élève |
+| `8-index_my_names.sql` | Index `idx_name_first` sur la première lettre de `name` |

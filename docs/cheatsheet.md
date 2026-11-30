@@ -232,6 +232,39 @@ un nombre. Calcul et écriture en une instruction, sans variable.
 Nom préfixé par sa table : désigne toujours la colonne, jamais une variable
 ou un paramètre du même nom.
 
+### Index sur un préfixe
+```sql
+CREATE INDEX idx_name_first ON names (name(1));
+```
+Un index est une structure triée (B-tree) qui évite de relire toute la table.
+`name(1)` n'indexe que le premier caractère : index petit, suffisant pour
+`LIKE 'a%'`. Inutilisable pour `LIKE '%a'` (début du motif inconnu).
+`PRIMARY KEY` et `UNIQUE` créent aussi un index.
+
+### `SHOW INDEX FROM <table>;`
+Liste les index : `Key_name` (nom), `Column_name`, `Sub_part` (nombre de
+caractères indexés, `NULL` si toute la colonne), `Cardinality` (estimation
+du nombre de valeurs distinctes, peut varier d'une analyse à l'autre).
+
+### `EXPLAIN <requête>;`
+Affiche le plan d'exécution sans exécuter la requête. `type ALL` : lecture
+complète de la table ; `type range` : parcours d'une plage d'un index.
+`key` : index retenu. `rows` : estimation du nombre de lignes lues.
+
+### `IGNORE INDEX (<index>)`
+`FROM names IGNORE INDEX (idx_name_first)` : interdit à MySQL d'utiliser cet
+index pour cette requête. Sert à comparer avec et sans index sans le
+supprimer.
+
+### Chronométrer côté serveur
+```sql
+SET @t = NOW(6);
+SELECT COUNT(name) INTO @c FROM names WHERE name LIKE 'a%';
+SELECT TIMESTAMPDIFF(MICROSECOND, @t, NOW(6)) / 1e6 AS seconds;
+```
+`NOW(6)` : date et heure à la microseconde. Mesure la requête seule, sans
+le démarrage du client ; répéter la mesure, une seule ne prouve rien.
+
 ### `SHOW CREATE TABLE <table>\G`
 Affiche l'instruction complète qui recréerait la table, avec les valeurs par
 défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
@@ -335,3 +368,19 @@ enregistre alors 85, moyenne de toute la table, au lieu de 82.
 Contrairement à un déclencheur, `DROP TABLE` ne supprime pas la procédure :
 relancer le `CREATE PROCEDURE` échoue (« already exists ») sans un
 `DROP PROCEDURE IF EXISTS` préalable.
+
+### Un index sur un préfixe ne dispense pas de lire la ligne
+Mesuré sur 7,9 millions de noms : `LIKE 'a%'` passe de 2,2 s à 1,6 s avec
+`idx_name_first`, moins que l'énoncé (2,19 s à 0,82 s). L'index trouve les
+303 000 candidats, mais ne contenant qu'une lettre, il ne peut pas répondre
+seul : MySQL relit chaque ligne complète dans la table. Le gain dépend du
+nombre de lignes trouvées et de la machine.
+
+### Recréer un index existant (erreur 1061)
+Relancer `CREATE INDEX` sur un index déjà présent : `Duplicate key name`.
+Le supprimer d'abord (`DROP INDEX idx_name_first ON names;`) ou réimporter
+le dump, dont le `DROP TABLE` emporte les index.
+
+### Fichier sans saut de ligne final
+L'énoncé l'exige pour chaque fichier. `tail -c1 <fichier> | xxd` doit
+afficher `0a` ; sinon, ajouter une ligne vide après la dernière instruction.
