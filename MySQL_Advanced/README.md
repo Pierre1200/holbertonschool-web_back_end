@@ -25,3 +25,4 @@ Depuis la racine du dépôt, services démarrés (voir le
 | Fichier | Objet |
 | --- | --- |
 | `0-uniq_users.sql` | Table `users` avec une adresse e-mail unique |
+| `1-country_users.sql` | Table `users` avec un pays limité à `US`, `CO` ou `TN` |

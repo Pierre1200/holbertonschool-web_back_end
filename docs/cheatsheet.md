@@ -66,6 +66,20 @@ email VARCHAR(255) NOT NULL UNIQUE
   cela. À placer dans le schéma pour qu'une règle métier tienne même si
   l'application a un bug.
 
+### `ENUM('A', 'B', 'C')` avec `DEFAULT`
+```sql
+country ENUM('US', 'CO', 'TN') NOT NULL DEFAULT 'US'
+```
+Limite la colonne à une liste fermée de valeurs ; MySQL stocke le numéro de
+la valeur (1 octet). `DEFAULT` donne la valeur prise quand l'`INSERT` omet la
+colonne. Sans `DEFAULT`, une colonne `ENUM ... NOT NULL` prend implicitement
+le premier élément : l'écrire rend la règle lisible dans le schéma.
+
+### `SELECT @@sql_mode;`
+Affiche les modes actifs du serveur. `STRICT_TRANS_TABLES` (actif par défaut
+en 8.0) transforme en erreur une valeur invalide, au lieu de l'enregistrer
+dégradée avec un simple avertissement.
+
 ### `SHOW CREATE TABLE <table>\G`
 Affiche l'instruction complète qui recréerait la table, avec les valeurs par
 défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
@@ -91,7 +105,17 @@ L'énoncé affiche `for key 'email'` ; MySQL 8.0.46 affiche
 `for key 'users.email'`. Depuis 8.0.19, le message préfixe la clé par le nom
 de la table. Même erreur, même contrainte.
 
-### Un `INSERT` refusé consomme un numéro
-Après le doublon refusé, `AUTO_INCREMENT` vaut 4 alors que la table n'a que
-deux lignes : le numéro 3 a été réservé puis perdu. Les identifiants ne sont
-pas garantis consécutifs.
+### Un `INSERT` refusé peut consommer un numéro
+Refus par doublon (erreur 1062) : le numéro est déjà réservé quand la clé
+unique est contrôlée, il est perdu (tâche 0 : `AUTO_INCREMENT` à 4 pour deux
+lignes). Refus sur la valeur d'une colonne (erreurs 1265, 1048) : contrôle
+fait avant la réservation, aucun numéro perdu (tâche 1 : John reçoit 3 après
+le refus de Jean). Les identifiants ne sont jamais garantis consécutifs.
+
+### « Data truncated » sur un `ENUM` (erreur 1265)
+Signifie que la valeur n'est pas dans la liste (`'FR'`), pas qu'elle a été
+coupée. Hors mode strict, la ligne serait enregistrée avec une chaîne vide.
+
+### `DEFAULT` ne s'applique pas à un `NULL` explicite
+`VALUES (..., NULL)` sur une colonne `NOT NULL` est refusé (erreur 1048) : la
+valeur par défaut ne sert que si la colonne est absente de l'`INSERT`.
