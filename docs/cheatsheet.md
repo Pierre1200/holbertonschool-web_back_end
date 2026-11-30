@@ -31,7 +31,7 @@ SHOW TRIGGERS\G              -- les déclencheurs de la base
 
 ```sql
 CREATE TABLE IF NOT EXISTS users (                       -- ne fait rien si la table existe
-    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,          -- identifiant numéroté automatiquement
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,          -- numéro attribué par MySQL
     email VARCHAR(255) NOT NULL UNIQUE,                  -- obligatoire, sans doublon
     name VARCHAR(255),                                   -- facultatif
     country ENUM('US', 'CO', 'TN') NOT NULL DEFAULT 'US' -- valeur limitée à la liste
@@ -78,7 +78,7 @@ ORDER BY nb_fans DESC;                 -- du plus grand au plus petit
 ```sql
 SELECT band_name, IFNULL(split, 2024) - formed AS lifespan  -- pas de date de fin : 2024
 FROM metal_bands
-WHERE style LIKE '%Glam rock%'                              -- % : n'importe quelle suite de caractères
+WHERE style LIKE '%Glam rock%'                              -- % : n'importe quel texte
 ORDER BY lifespan DESC;
 ```
 
@@ -299,7 +299,7 @@ jour.
 | --- | --- |
 | Agrégation | Calcul d'une valeur à partir de plusieurs lignes (`SUM`, `AVG`, `COUNT`) |
 | Alias (`AS`) | Nom donné à une colonne de résultat |
-| `B-tree` | Arbre trié : structure des index |
+| B-tree | Arbre trié : structure des index |
 | Clé étrangère | Colonne dont les valeurs doivent exister dans une autre table |
 | Clé primaire | Identifiant unique et non nul de chaque ligne |
 | Contrainte | Règle vérifiée par MySQL à chaque écriture |

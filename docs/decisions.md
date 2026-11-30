@@ -17,5 +17,6 @@ Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
 | `--default-character-set=utf8mb4` forcé côté client | Jeu de caractères par défaut du client | Le client du conteneur utilise `latin1` par défaut : accents corrompus à l'affichage et à l'insertion. |
 | Dumps et scripts de test fournis par les énoncés dans `data/`, ignoré par Git | Dump versionné avec la tâche | Dépôt public : les données Holberton n'ont pas à y être republiées ; copie locale conservée car les liens de téléchargement expirent. |
 | Commentaires des fichiers SQL en français | Commentaires en anglais | Langue de la documentation du dépôt ; le correcteur vérifie la présence des commentaires, pas leur langue. |
+| Fiche PDF générée par un script Python (bibliothèque standard) et Chrome sans interface | Pandoc ou bibliothèque Python de conversion | Aucune dépendance à installer : le script convertit le sous-ensemble de Markdown de la fiche et Chrome, déjà présent, imprime le HTML en A4. |
 | Hook versionné dans `.githooks/`, activé par `core.hooksPath` | Hook local dans `.git/hooks/` | Partagé avec le dépôt ; activation à refaire après chaque clone. |
 | Branche unique `main`, commits directs, sans Pull Request ni intégration continue | Branches de fonctionnalité, Pull Requests | Projet scolaire évalué par correcteur automatique : aucune recette séparée à alimenter. |

@@ -25,6 +25,7 @@ Projets du cursus back-end, un dossier par projet.
 ├── .env.example            variables attendues, sans valeur
 ├── .githooks/pre-commit    refuse un commit contenant un secret
 ├── scripts/run-sql.sh      exécute un fichier SQL dans le conteneur
+├── scripts/build-cheatsheet-pdf.py  génère la fiche PDF
 ├── docs/
 │   ├── decisions.md        arbitrages techniques
 │   └── cheatsheet.md       aide-mémoire SQL et outillage
@@ -69,6 +70,13 @@ Exécuter un fichier SQL, avec ou sans base sélectionnée :
 
 Consulter les tables : <http://127.0.0.1:8081>, utilisateur `root`, mot de
 passe défini dans `.env`.
+
+Générer la fiche imprimable `docs/cheatsheet.pdf` depuis `docs/cheatsheet.md`
+(Google Chrome requis, non versionnée) :
+
+```bash
+./scripts/build-cheatsheet-pdf.py
+```
 
 Arrêter les services en conservant les données :
 
