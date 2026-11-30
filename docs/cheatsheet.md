@@ -61,6 +61,15 @@ avant de l'exécuter : il commence souvent par `DROP TABLE IF EXISTS`.
 Fonction d'agrégation : additionne la colonne sur chaque groupe du
 `GROUP BY`, ou sur toute la table sans `GROUP BY`. Ignore les `NULL`.
 
+### `IFNULL(<valeur>, <remplacement>)`
+Renvoie `<valeur>`, ou `<remplacement>` si elle vaut `NULL`.
+`IFNULL(split, 2024)` : un groupe sans date de séparation est compté actif
+jusqu'en 2024. `COALESCE(a, b, c)` fait de même avec plus de deux valeurs.
+
+### `YEAR(CURDATE())`
+`CURDATE()` renvoie la date du jour, `YEAR()` en extrait l'année. Varie selon
+le jour d'exécution : à proscrire quand l'énoncé fixe une année.
+
 ## Tournures idiomatiques
 
 ### `SHOW DATABASES;`
@@ -111,6 +120,19 @@ ORDER BY nb_fans DESC;
 `GROUP BY` fait une ligne par valeur distincte de `origin` ; `SUM` calcule le
 total de chaque groupe ; `AS` nomme la colonne calculée ; `ORDER BY ... DESC`
 trie du plus grand au plus petit (`ASC`, croissant, par défaut).
+
+### `LIKE '%motif%'`
+Filtre texte : `%` remplace n'importe quelle suite de caractères (même
+vide), `_` exactement un caractère. `'%Glam rock%'` : contient « Glam rock »
+n'importe où, utile pour une liste stockée dans une seule colonne.
+Insensible à la casse avec la collation par défaut (`utf8mb4_0900_ai_ci`).
+
+### Calcul dans le `SELECT`
+```sql
+SELECT band_name, IFNULL(split, 2024) - formed AS lifespan
+```
+Une colonne de résultat peut être une expression ; `AS` lui donne son nom.
+Les colonnes `YEAR` se soustraient comme des nombres.
 
 ### Ordre d'évaluation d'une requête
 `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`.
@@ -166,3 +188,17 @@ Renommer un alias, c'est aussi le renommer dans `ORDER BY`.
 Mode actif par défaut en 8.0 : chaque colonne du `SELECT` doit figurer dans
 le `GROUP BY` ou être agrégée (`SUM`, `COUNT`…). Sinon, erreur : MySQL ne
 saurait pas quelle valeur afficher pour le groupe.
+
+### Motif `LIKE` trop large
+`'%Glam%'` attrape aussi `Glam` seul (29 groupes au lieu de 7). Écrire le
+motif le plus précis que permet l'énoncé.
+
+### Exemple de l'énoncé non trié
+La sortie de la tâche 3 place 34 avant 35 : exemple recalculé sans être
+retrié. Suivre la consigne (« ranked by »), vérifier l'ensemble des lignes
+plutôt que leur ordre exact.
+
+### Ordre des égalités
+`ORDER BY lifespan DESC` ne départage pas deux groupes à 34 ans : leur ordre
+relatif n'est pas garanti. Ajouter une seconde clé de tri (`, band_name`) si
+l'ordre doit être stable.
