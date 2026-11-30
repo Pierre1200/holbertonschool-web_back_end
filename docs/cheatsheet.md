@@ -255,6 +255,22 @@ WHERE id = user_id;
 Une requête entre parenthèses qui renvoie une seule valeur s'utilise comme
 un nombre. Calcul et écriture en une instruction, sans variable.
 
+### Jointure (`JOIN ... ON`)
+```sql
+FROM corrections
+JOIN projects ON projects.id = corrections.project_id
+```
+Colle à chaque ligne de `corrections` la ligne de `projects` dont l'`id`
+correspond (la clé étrangère). Les colonnes des deux tables deviennent
+utilisables ensemble, ici la note et le poids du projet.
+
+### Moyenne pondérée
+```sql
+SUM(corrections.score * projects.weight) / SUM(projects.weight)
+```
+Chaque note compte autant de fois que son poids : somme des notes × poids,
+divisée par la somme des poids. Jeanne : (91 × 1 + 73 × 2) / 3 = 79.
+
 ### `<table>.<colonne>`
 Nom préfixé par sa table : désigne toujours la colonne, jamais une variable
 ou un paramètre du même nom.
@@ -476,3 +492,13 @@ mois. Parenthéser tout `OR` combiné à un `AND`.
 La version sans parenthèses de la tâche 11 reproduit exactement les cinq
 listes de l'énoncé : son scénario ne contient pas le cas qui la met en
 défaut. Ajouter un cas de test pour chaque branche de la condition.
+
+### `AVG(score * weight)` n'est pas une moyenne pondérée
+Divise par le nombre de notes au lieu de la somme des poids : Jeanne
+obtiendrait (91 + 146) / 2 = 118,5, au-dessus de la note maximale.
+Diviser par `SUM(weight)`.
+
+### État de départ d'un exemple d'énoncé
+La tâche 12 affiche Jeanne à 82 avant l'appel, alors que son script
+d'initialisation met 0 : l'exemple a tourné sur une base déjà modifiée.
+Comparer la valeur finale, et repartir d'un état initial propre.
