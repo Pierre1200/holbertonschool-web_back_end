@@ -139,6 +139,23 @@ Les colonnes `YEAR` se soustraient comme des nombres.
 Un alias défini dans le `SELECT` est donc utilisable dans `ORDER BY`, pas
 dans `WHERE`.
 
+### Déclencheur (`TRIGGER`)
+```sql
+CREATE TRIGGER update_stock_after_order
+AFTER INSERT ON orders
+FOR EACH ROW
+UPDATE items SET quantity = quantity - NEW.number WHERE name = NEW.item_name;
+```
+SQL exécuté par MySQL lui-même à chaque `INSERT`, `UPDATE` ou `DELETE` sur la
+table. `AFTER` : après l'écriture, donc seulement si elle a réussi.
+`FOR EACH ROW` : une fois par ligne. `NEW` : la ligne insérée ou modifiée ;
+`OLD` : la ligne avant modification ou suppression. L'écriture et le
+déclencheur forment une seule opération : si l'un échoue, tout est annulé.
+Corps d'une seule instruction : pas besoin de `DELIMITER`.
+
+### `SHOW TRIGGERS\G`
+Liste les déclencheurs de la base : nom, événement, moment, table, corps.
+
 ### `SHOW CREATE TABLE <table>\G`
 Affiche l'instruction complète qui recréerait la table, avec les valeurs par
 défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
@@ -202,3 +219,15 @@ plutôt que leur ordre exact.
 `ORDER BY lifespan DESC` ne départage pas deux groupes à 34 ans : leur ordre
 relatif n'est pas garanti. Ajouter une seconde clé de tri (`, band_name`) si
 l'ordre doit être stable.
+
+### Colonnes d'un déclencheur : deux moments de contrôle
+Une colonne inconnue dans `NEW` est refusée dès le `CREATE TRIGGER`
+(erreur 1054). Une colonne inconnue dans l'autre table (`WHERE id = ...` sur
+`items`, qui n'a pas d'`id`) passe à la création et ne casse qu'à la première
+insertion, en annulant l'insertion elle-même. Toujours tester un déclencheur
+par une écriture réelle, et relire les colonnes dans les `CREATE TABLE`.
+
+### Un déclencheur disparaît avec sa table
+`DROP TABLE orders` supprime aussi ses déclencheurs. Relancer un
+`CREATE TRIGGER` existant sans repartir des tables : « Trigger already
+exists ».

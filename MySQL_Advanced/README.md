@@ -28,3 +28,4 @@ Depuis la racine du dépôt, services démarrés (voir le
 | `1-country_users.sql` | Table `users` avec un pays limité à `US`, `CO` ou `TN` |
 | `2-fans.sql` | Pays d'origine des groupes classés par nombre total de fans |
 | `3-glam_rock.sql` | Groupes de Glam rock classés par longévité jusqu'en 2024 |
+| `4-store.sql` | Déclencheur qui diminue le stock d'un article après chaque commande |
