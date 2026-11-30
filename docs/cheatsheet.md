@@ -205,6 +205,27 @@ Programme SQL enregistré dans la base, lancé par `CALL AddBonus(1, 'C', 90);`.
 parenthèses est acceptée (`CALL AddBonus((SELECT id FROM users ...), ...)`).
 `DROP PROCEDURE IF EXISTS` rend le script rejouable.
 
+### Fonction stockée
+```sql
+DROP FUNCTION IF EXISTS SafeDiv;
+DELIMITER $$
+CREATE FUNCTION SafeDiv(a INT, b INT)
+RETURNS FLOAT
+DETERMINISTIC
+BEGIN
+    IF b = 0 THEN
+        RETURN 0;
+    END IF;
+    RETURN a / b;
+END$$
+DELIMITER ;
+```
+Renvoie une valeur et s'utilise dans une requête (`SELECT SafeDiv(a, b)
+FROM numbers;`), contrairement à une procédure appelée par `CALL`.
+Paramètres sans `IN` (toujours en entrée). `RETURNS <type>` dans l'en-tête,
+`RETURN <valeur>` dans le corps : `RETURN` sort aussitôt de la fonction.
+`DETERMINISTIC` : mêmes arguments, même résultat.
+
 ### `DECLARE <variable> <type>;`
 Variable locale d'une procédure, d'une fonction ou d'un déclencheur ; vaut
 `NULL` tant qu'on ne lui a rien affecté. Toujours en tête du `BEGIN`.
@@ -401,3 +422,18 @@ le dump, dont le `DROP TABLE` emporte les index.
 ### Fichier sans saut de ligne final
 L'énoncé l'exige pour chaque fichier. `tail -c1 <fichier> | xxd` doit
 afficher `0a` ; sinon, ajouter une ligne vide après la dernière instruction.
+
+### Division par zéro
+`a / 0` renvoie `NULL` en MySQL, sans erreur (le mode strict ne s'applique
+qu'aux écritures dans les tables). D'où une fonction comme `SafeDiv`.
+
+### Fonction sans `DETERMINISTIC` (erreur 1418)
+Journal binaire actif (`SELECT @@log_bin;` renvoie 1, défaut en 8.0) :
+MySQL refuse une fonction qui ne déclare ni `DETERMINISTIC`, ni `NO SQL`, ni
+`READS SQL DATA`. Déclarer la bonne caractéristique, pas désactiver la
+sécurité `log_bin_trust_function_creators` que suggère le message.
+
+### Le type de retour décide de l'affichage
+Pour 4 / 5, 2 / 3 : `RETURNS FLOAT` donne `0.8`, `0.666667` ;
+`DECIMAL(10, 4)` donne `0.8000`, `0.6667` ; `INT` arrondit à `1`, `1`.
+Choisir le type qui produit la sortie attendue.

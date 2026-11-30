@@ -34,3 +34,4 @@ Depuis la racine du dépôt, services démarrés (voir le
 | `7-average_score.sql` | Procédure `ComputeAverageScoreForUser` qui calcule et enregistre la moyenne d'un élève |
 | `8-index_my_names.sql` | Index `idx_name_first` sur la première lettre de `name` |
 | `9-index_name_score.sql` | Index `idx_name_first_score` sur la première lettre de `name` et sur `score` |
+| `10-div.sql` | Fonction `SafeDiv` qui renvoie `a / b`, ou 0 si `b` vaut 0 |
