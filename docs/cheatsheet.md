@@ -241,6 +241,15 @@ Un index est une structure triée (B-tree) qui évite de relire toute la table.
 `LIKE 'a%'`. Inutilisable pour `LIKE '%a'` (début du motif inconnu).
 `PRIMARY KEY` et `UNIQUE` créent aussi un index.
 
+### Index composite
+```sql
+CREATE INDEX idx_name_first_score ON names (name(1), score);
+```
+Indexe plusieurs colonnes dans un ordre précis : trié par initiale, puis par
+score à initiale égale. Règle du préfixe gauche : utilisable pour un filtre
+sur `name`, ou sur `name` et `score`, jamais sur `score` seul. Placer en
+premier la colonne toujours présente dans les filtres.
+
 ### `SHOW INDEX FROM <table>;`
 Liste les index : `Key_name` (nom), `Column_name`, `Sub_part` (nombre de
 caractères indexés, `NULL` si toute la colonne), `Cardinality` (estimation
@@ -250,6 +259,11 @@ du nombre de valeurs distinctes, peut varier d'une analyse à l'autre).
 Affiche le plan d'exécution sans exécuter la requête. `type ALL` : lecture
 complète de la table ; `type range` : parcours d'une plage d'un index.
 `key` : index retenu. `rows` : estimation du nombre de lignes lues.
+`key_len` : octets de l'index réellement utilisés, donc combien de colonnes
+d'un index composite servent (`name(1)` latin1 nullable = 1 + 2 de longueur
++ 1 de `NULL` = 4 ; `score` INT nullable = 4 + 1 = 5 ; les deux = 9).
+`Using index condition` : une partie du `WHERE` est testée dans l'index,
+avant de lire la ligne (*Index Condition Pushdown*).
 
 ### `IGNORE INDEX (<index>)`
 `FROM names IGNORE INDEX (idx_name_first)` : interdit à MySQL d'utiliser cet
@@ -375,6 +389,9 @@ Mesuré sur 7,9 millions de noms : `LIKE 'a%'` passe de 2,2 s à 1,6 s avec
 303 000 candidats, mais ne contenant qu'une lettre, il ne peut pas répondre
 seul : MySQL relit chaque ligne complète dans la table. Le gain dépend du
 nombre de lignes trouvées et de la machine.
+Tâche 9, index `(name(1), score)` : `LIKE 'a%' AND score < 80` passe de
+2,28 s à 0,41 s. Le score est filtré dans l'index (`key_len` 9,
+`Using index condition`) : seules les lignes retenues sont relues.
 
 ### Recréer un index existant (erreur 1061)
 Relancer `CREATE INDEX` sur un index déjà présent : `Duplicate key name`.
