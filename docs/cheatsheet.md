@@ -271,6 +271,21 @@ SUM(corrections.score * projects.weight) / SUM(projects.weight)
 Chaque note compte autant de fois que son poids : somme des notes × poids,
 divisée par la somme des poids. Jeanne : (91 × 1 + 73 × 2) / 3 = 79.
 
+### Sous-requête corrélée
+```sql
+UPDATE users
+SET average_score = (
+    SELECT SUM(corrections.score * projects.weight) / SUM(projects.weight)
+    FROM corrections
+    JOIN projects ON projects.id = corrections.project_id
+    WHERE corrections.user_id = users.id
+);
+```
+La sous-requête cite la ligne en cours de la requête englobante
+(`users.id`) : MySQL la réévalue pour chaque ligne. Un `UPDATE` sans
+`WHERE` modifie toutes les lignes ; ici, chaque élève reçoit sa moyenne.
+Procédure sans paramètre : parenthèses vides à la création et au `CALL`.
+
 ### `<table>.<colonne>`
 Nom préfixé par sa table : désigne toujours la colonne, jamais une variable
 ou un paramètre du même nom.
@@ -502,3 +517,9 @@ Diviser par `SUM(weight)`.
 La tâche 12 affiche Jeanne à 82 avant l'appel, alors que son script
 d'initialisation met 0 : l'exemple a tourné sur une base déjà modifiée.
 Comparer la valeur finale, et repartir d'un état initial propre.
+
+### Colonne sans préfixe dans une sous-requête
+Un nom non préfixé désigne la colonne de la table la plus proche. Dans la
+tâche 13, `WHERE corrections.user_id = id` lit `projects.id`, pas
+`users.id` : chaque élève reçoit 75,3333, sans erreur. Préfixer toute
+colonne qui vient de la requête englobante.

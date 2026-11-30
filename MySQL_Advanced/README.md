@@ -37,3 +37,4 @@ Depuis la racine du dépôt, services démarrés (voir le
 | `10-div.sql` | Fonction `SafeDiv` qui renvoie `a / b`, ou 0 si `b` vaut 0 |
 | `11-need_meeting.sql` | Vue `need_meeting` des élèves sous 80 sans rendez-vous depuis plus d'un mois |
 | `100-average_weighted_score.sql` | Procédure `ComputeAverageWeightedScoreForUser` qui calcule et enregistre la moyenne pondérée d'un élève |
+| `101-average_weighted_score.sql` | Procédure `ComputeAverageWeightedScoreForUsers` qui calcule et enregistre la moyenne pondérée de tous les élèves |
