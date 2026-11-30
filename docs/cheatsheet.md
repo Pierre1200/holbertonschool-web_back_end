@@ -61,6 +61,11 @@ avant de l'exécuter : il commence souvent par `DROP TABLE IF EXISTS`.
 Fonction d'agrégation : additionne la colonne sur chaque groupe du
 `GROUP BY`, ou sur toute la table sans `GROUP BY`. Ignore les `NULL`.
 
+### `AVG(<colonne>)`
+Moyenne de la colonne sur chaque groupe, ou sur toutes les lignes filtrées.
+Ignore les `NULL` ; sur zéro ligne, renvoie `NULL` (pas 0). Résultat
+décimal : `(80 + 96 + 75) / 3` donne `83.6667` dans une colonne `FLOAT`.
+
 ### `IFNULL(<valeur>, <remplacement>)`
 Renvoie `<valeur>`, ou `<remplacement>` si elle vaut `NULL`.
 `IFNULL(split, 2024)` : un groupe sans date de séparation est compté actif
@@ -212,6 +217,21 @@ renvoyer une seule ligne (sinon erreur 1172).
 `EXISTS` : vrai si la sous-requête renvoie au moins une ligne. `SELECT 1`
 suffit, seule la présence d'une ligne compte. Sert à « créer si absent ».
 
+### Sous-requête scalaire dans un `UPDATE`
+```sql
+UPDATE users
+SET average_score = (
+    SELECT AVG(score) FROM corrections WHERE corrections.user_id = user_id
+)
+WHERE id = user_id;
+```
+Une requête entre parenthèses qui renvoie une seule valeur s'utilise comme
+un nombre. Calcul et écriture en une instruction, sans variable.
+
+### `<table>.<colonne>`
+Nom préfixé par sa table : désigne toujours la colonne, jamais une variable
+ou un paramètre du même nom.
+
 ### `SHOW CREATE TABLE <table>\G`
 Affiche l'instruction complète qui recréerait la table, avec les valeurs par
 défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
@@ -306,7 +326,10 @@ Dans une procédure, un nom porté à la fois par une variable et une colonne
 désigne la variable. Paramètre `name` : `WHERE name = name` est toujours vrai,
 le `SELECT INTO` ramène tous les projets, `Result consisted of more than one
 row`. Donner aux variables des noms absents des tables (`project_name`,
-`found_project_id`).
+`found_project_id`), ou préfixer la colonne (`corrections.user_id`).
+Pire cas, sans erreur : `WHERE user_id = user_id` dans une procédure dont le
+paramètre s'appelle `user_id` sélectionne toutes les lignes ; la tâche 7
+enregistre alors 85, moyenne de toute la table, au lieu de 82.
 
 ### Une procédure survit aux tables
 Contrairement à un déclencheur, `DROP TABLE` ne supprime pas la procédure :
