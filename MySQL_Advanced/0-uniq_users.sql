@@ -1,6 +1,7 @@
--- Tâche 0 : crée la table users, sans échouer si elle existe déjà,
--- exécutable sur n'importe quelle base.
--- Colonnes :
---   id    entier, jamais nul, auto-incrémenté, clé primaire
---   email chaîne de 255 caractères, jamais nulle, unique
---   name  chaîne de 255 caractères
+-- Tâche 0 : table users dont l'adresse e-mail est unique
+-- Crée la table users si elle n'existe pas encore
+CREATE TABLE IF NOT EXISTS users (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    name VARCHAR(255)
+);

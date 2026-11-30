@@ -46,4 +46,52 @@ ce projet se lancent avec `holberton`.
 Liste les bases du serveur. Sert à vérifier qu'une base existe avant de la
 sélectionner.
 
+### `CREATE TABLE IF NOT EXISTS <table> (...)`
+Crée la table, ou ne fait rien si une table de ce nom existe déjà : simple
+avertissement, pas d'erreur. Rend un script rejouable sans échec.
+
+### Contraintes de colonne
+```sql
+id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+email VARCHAR(255) NOT NULL UNIQUE
+```
+- `INT` : entier sur 4 octets. `VARCHAR(n)` : texte de `n` caractères au plus,
+  seule la longueur utilisée est stockée.
+- `NOT NULL` : valeur obligatoire.
+- `AUTO_INCREMENT` : MySQL attribue le numéro suivant si l'`INSERT` n'en donne
+  pas.
+- `PRIMARY KEY` : identifiant unique de la ligne, une seule par table,
+  implicitement `NOT NULL`.
+- `UNIQUE` : refuse les doublons (erreur 1062) ; MySQL crée un index pour
+  cela. À placer dans le schéma pour qu'une règle métier tienne même si
+  l'application a un bug.
+
+### `SHOW CREATE TABLE <table>\G`
+Affiche l'instruction complète qui recréerait la table, avec les valeurs par
+défaut ajoutées par MySQL (moteur, jeu de caractères, nom des index). `\G`
+présente le résultat en fiche verticale, plus lisible qu'un tableau.
+
+### `DROP TABLE <table>;` / `DROP DATABASE <base>;`
+Supprime la table ou la base, données comprises, sans retour arrière. Sert à
+repartir d'une base vide entre deux essais.
+
 ## Pièges
+
+### « Exécutable sur n'importe quelle base »
+Ni `USE <base>;` ni préfixe `<base>.<table>` dans le fichier : la base est
+choisie par la commande (`./scripts/run-sql.sh <fichier> <base>`).
+
+### `IF NOT EXISTS` ne compare pas la structure
+Si une table du même nom existe déjà, même avec d'autres colonnes, la
+création est sautée sans erreur. Supprimer la table de l'essai précédent
+avant de tester une tâche qui la recrée.
+
+### Nom de la clé dans l'erreur 1062
+L'énoncé affiche `for key 'email'` ; MySQL 8.0.46 affiche
+`for key 'users.email'`. Depuis 8.0.19, le message préfixe la clé par le nom
+de la table. Même erreur, même contrainte.
+
+### Un `INSERT` refusé consomme un numéro
+Après le doublon refusé, `AUTO_INCREMENT` vaut 4 alors que la table n'a que
+deux lignes : le numéro 3 a été réservé puis perdu. Les identifiants ne sont
+pas garantis consécutifs.
