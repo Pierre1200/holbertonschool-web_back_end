@@ -1,8 +1,8 @@
 # Variables d'environnement réelles (secrets)
 .env
 
-# Export binaire de l'aide-mémoire, régénéré depuis docs/cheatsheet.md
-docs/cheatsheet.pdf
+# Exports binaires des fiches, régénérés depuis leur source Markdown
+docs/*.pdf
 
 # Bytecode Python généré à l'exécution
 __pycache__/

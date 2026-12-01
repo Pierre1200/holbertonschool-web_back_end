@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Génère docs/cheatsheet.pdf (A4, pour impression) depuis docs/cheatsheet.md.
+"""Génère la fiche PDF A4 d'un projet depuis sa source Markdown.
 
-Convertit le sous-ensemble de Markdown employé par la fiche (titres,
+Convertit le sous-ensemble de Markdown employé par les fiches (titres,
 paragraphes, listes, tableaux, blocs de code, code en ligne, gras, italique,
 liens) en HTML, puis l'imprime en PDF avec Google Chrome sans interface.
 Bibliothèque standard uniquement.
 
-Usage : ./scripts/build-cheatsheet-pdf.py
+Le PDF porte le nom de la source, avec l'extension .pdf, dans le même dossier.
+Le titre du document est le premier titre de niveau 1 de la source.
+
+Usage : ./scripts/build-cheatsheet-pdf.py docs/cheatsheet-<projet>.md
 Variable facultative : CHROME, chemin de l'exécutable Chrome.
 """
 
@@ -19,8 +22,6 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "docs" / "cheatsheet.md"
-TARGET = ROOT / "docs" / "cheatsheet.pdf"
 DEFAULT_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 STYLE = """
@@ -186,15 +187,34 @@ def markdown_to_html(markdown):
     return "\n".join(out)
 
 
+def document_title(markdown: str, fallback: str) -> str:
+    """Renvoie le premier titre de niveau 1, ou le nom du fichier."""
+    for line in markdown.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return fallback
+
+
 def main():
+    if len(sys.argv) != 2:
+        sys.exit("Usage : ./scripts/build-cheatsheet-pdf.py "
+                 "docs/cheatsheet-<projet>.md")
+
+    source = Path(sys.argv[1]).resolve()
+    if not source.is_file():
+        sys.exit(f"Source introuvable ({sys.argv[1]})")
+    target = source.with_suffix(".pdf")
+
     chrome = os.environ.get("CHROME", DEFAULT_CHROME)
     if not Path(chrome).exists():
         sys.exit(f"Chrome introuvable : {chrome} (variable CHROME pour un autre chemin)")
 
-    body = markdown_to_html(SOURCE.read_text(encoding="utf-8"))
+    markdown = source.read_text(encoding="utf-8")
+    body = markdown_to_html(markdown)
+    title = html.escape(document_title(markdown, source.stem))
     page = (
         '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">'
-        f"<title>Fiche MySQL advanced</title><style>{STYLE}</style></head>"
+        f"<title>{title}</title><style>{STYLE}</style></head>"
         f"<body>{body}</body></html>"
     )
 
@@ -209,14 +229,15 @@ def main():
                 "--disable-gpu",
                 "--no-pdf-header-footer",
                 f"--user-data-dir={Path(work) / 'profile'}",
-                f"--print-to-pdf={TARGET}",
+                f"--print-to-pdf={target}",
                 html_file.as_uri(),
             ],
             check=True,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
-    print(f"PDF généré : {TARGET.relative_to(ROOT)}")
+    shown = target.relative_to(ROOT) if target.is_relative_to(ROOT) else target
+    print(f"PDF généré : {shown}")
 
 
 if __name__ == "__main__":
