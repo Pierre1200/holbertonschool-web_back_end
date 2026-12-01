@@ -12,3 +12,9 @@ __pycache__/
 
 # Jeux de données téléchargés depuis les énoncés, non versionnés
 data/
+
+# Fichiers de test fournis par les énoncés, non versionnés
+pagination/*-main.py
+
+# Environnement virtuel Python local, outillage de vérification
+.venv/
