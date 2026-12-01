@@ -22,9 +22,12 @@ cd pagination && ./0-main.py
 ```
 
 Les fichiers `N-main.py` ne sont pas versionnés : ils viennent de l'énoncé.
+Les tâches 1 à 3 lisent `Popular_Baby_Names.csv`, à télécharger depuis
+l'énoncé et à placer dans ce dossier ; il n'est pas versionné non plus.
 
 ## Tâches
 
 | Fichier | Objet |
 | --- | --- |
 | `0-simple_helper_function.py` | Fonction `index_range` : indices de début et de fin d'une page |
+| `1-simple_pagination.py` | Méthode `Server.get_page` : lignes d'une page du jeu de données |
