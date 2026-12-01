@@ -61,6 +61,38 @@ envoyée d'un bloc : résultats de recherche, catalogue, historique.
   tranches Python : `data[0:7]` contient 7 éléments, et la fin d'une page est
   exactement le début de la suivante, sans chevauchement.
 
+## 2. Pagination hypermédia — tâche 2
+
+**En bref.** La réponse accompagne les données d'informations de navigation :
+pages voisines et nombre total de pages. Le client n'a rien à deviner, il suit
+ce que la réponse lui indique (principe HATEOAS).
+
+```python
+data = self.get_page(page, page_size)                     # d'abord : valide les arguments
+total_pages = math.ceil(len(self.dataset()) / page_size)  # arrondi supérieur
+return {
+    "page_size": len(data),                               # taille réelle, 0 hors limites
+    "page": page,
+    "data": data,
+    "next_page": page + 1 if page < total_pages else None,
+    "prev_page": page - 1 if page > 1 else None,
+    "total_pages": total_pages,
+}
+```
+
+**Quand s'en servir.** Quand un client doit parcourir les pages sans
+connaître la taille des données : boutons « précédent » et « suivant »,
+défilement infini.
+
+**Questions possibles.**
+
+- *Pourquoi `math.ceil` ?* — 19 418 lignes en pages de 3 font 6 472,67 pages :
+  la dernière, incomplète, compte quand même.
+- *Pourquoi `page_size` vaut-il 0 pour la page 3 000 ?* — C'est la taille de
+  ce qui est renvoyé, pas celle demandée.
+- *Pourquoi appeler `get_page` avant le calcul ?* — Ses `assert` refusent
+  `page_size = 0` avant la division, qui lèverait `ZeroDivisionError`.
+
 ## Glossaire
 
 | Terme | En une ligne |
@@ -69,6 +101,8 @@ envoyée d'un bloc : résultats de recherche, catalogue, historique.
 | `assert` | Lève `AssertionError` si la condition est fausse. |
 | Cache | Résultat coûteux gardé en mémoire pour ne pas le recalculer. |
 | CSV | *Comma-Separated Values* : tableau en texte, colonnes séparées par des virgules. |
+| Dictionnaire | Paires clé → valeur entre accolades ; garde l'ordre d'insertion. |
+| HATEOAS | *Hypermedia As The Engine Of Application State* : la réponse indique comment naviguer. |
 | Indice | Position d'un élément dans une liste, à partir de 0. |
 | Pagination | Découpage d'une liste en pages de taille fixe. |
 | Tranche (*slice*) | `data[debut:fin]` : éléments de `debut` inclus à `fin` exclu. |
