@@ -17,10 +17,45 @@ tâches, quand s'en servir, et les questions qu'on peut te poser.
 Les trois dernières commandes de lecture se lancent depuis le dossier
 `pagination/` : `__import__` cherche le module dans le dossier courant.
 
+## 1. Pagination par page et taille de page — tâche 0
+
+**En bref.** Paginer, c'est découper une longue liste en pages de taille fixe.
+Les pages se comptent à partir de 1, les indices d'une liste à partir de 0 :
+le calcul des bornes absorbe ce décalage.
+
+```python
+start = (page - 1) * page_size   # éléments des pages précédentes, à sauter
+end = start + page_size          # début de la page suivante, exclu
+return (start, end)              # à utiliser dans data[start:end]
+```
+
+| Page (taille 3) | Bornes | Éléments de `ABCDEFGHIJ` |
+| --- | --- | --- |
+| 1 | `(0, 3)` | A B C |
+| 2 | `(3, 6)` | D E F |
+| 4 | `(9, 12)` | J — la tranche s'arrête en fin de liste |
+
+**Quand s'en servir.** Dès qu'une API renvoie une liste trop longue pour être
+envoyée d'un bloc : résultats de recherche, catalogue, historique.
+
+**Questions possibles.**
+
+- *Pourquoi `page - 1` ?* — La page 1 ne doit rien sauter : elle commence à
+  l'indice 0.
+- *Que se passe-t-il si la page dépasse la fin des données ?* — Une tranche
+  hors limites renvoie une liste vide, sans erreur.
+- *Pourquoi la borne de fin est-elle exclue ?* — C'est la convention des
+  tranches Python : `data[0:7]` contient 7 éléments, et la fin d'une page est
+  exactement le début de la suivante, sans chevauchement.
+
 ## Glossaire
 
 | Terme | En une ligne |
 | --- | --- |
+| API | Interface par laquelle un programme demande des données à un autre. |
+| Indice | Position d'un élément dans une liste, à partir de 0. |
+| Pagination | Découpage d'une liste en pages de taille fixe. |
+| Tranche (*slice*) | `data[debut:fin]` : éléments de `debut` inclus à `fin` exclu. |
 | Annotation de type | Déclaration du type attendu d'un paramètre ou du retour ; non vérifiée à l'exécution. |
 | Tuple | Séquence immuable, notée entre parenthèses. |
 | `pycodestyle` | Vérificateur de la convention de mise en forme PEP 8. |
