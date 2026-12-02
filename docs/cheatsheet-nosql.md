@@ -341,6 +341,37 @@ documents existants depuis un programme Python.
 - *Et si aucun document ne porte ce nom ?* — Rien n'est modifié, sans
   erreur.
 
+## 13. Chercher dans un tableau — tâche 11
+
+**En bref.** Filtrer un champ-tableau avec une seule valeur garde les
+documents dont le tableau contient cette valeur, à n'importe quelle
+position. Avec un tableau comme valeur, MongoDB exige un tableau identique.
+
+```python
+return list(mongo_collection.find({"topics": topic}))   # topics contient topic
+```
+
+| Filtre | Écoles renvoyées |
+| --- | --- |
+| `{"topics": "Python"}` | Holberton school, UCLA : le tableau contient `"Python"` |
+| `{"topics": ["Python"]}` | Aucune : aucun tableau n'est exactement `["Python"]` |
+| `{"topics": {"$in": ["Python", "C"]}}` | Celles qui contiennent l'une des valeurs |
+
+`**dico` à l'appel déplie un dictionnaire en arguments nommés :
+`insert_school(col, **{'name': "UCLA"})` équivaut à
+`insert_school(col, name="UCLA")`.
+
+**Quand s'en servir.** Pour des étiquettes, catégories ou sujets stockés en
+liste dans chaque document.
+
+**Questions**
+
+- *Comment chercher dans un tableau ?* — Comme un champ simple : MongoDB
+  teste l'appartenance.
+- *Pourquoi pas `{"topics": [topic]}` ?* — Ce filtre exige un tableau
+  identique à `[topic]`.
+- *Et un document sans champ `topics` ?* — Il est ignoré, sans erreur.
+
 ## Glossaire
 
 | Terme | Définition |
