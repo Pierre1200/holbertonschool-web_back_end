@@ -38,3 +38,4 @@ docker compose exec -T mongo mongo < NoSQL/0-list_databases
 | --- | --- |
 | `0-list_databases` | Liste de toutes les bases de données |
 | `1-use_or_create_database` | Création ou sélection de la base `my_db` |
+| `2-insert` | Insertion d'un document `name: "Holberton school"` dans `school` |

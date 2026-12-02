@@ -1,0 +1,3 @@
+// Tâche 2 : insertion d'un document dans la collection school
+// Insère l'école Holberton school dans school, base passée en option de mongo
+db.school.insert({ name: "Holberton school" })

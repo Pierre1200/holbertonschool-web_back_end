@@ -100,6 +100,33 @@ précise, avant les commandes `db.<collection>…`.
 - *Que vaut `db` ?* — La base courante : `test` au démarrage du shell, puis
   celle choisie par `use`.
 
+## 4. Insérer un document — tâche 2
+
+**En bref.** `db.<collection>.insert(<document>)` ajoute un document à une
+collection, créée au passage si elle n'existe pas. MongoDB ajoute un champ
+`_id` unique de type `ObjectId`.
+
+```
+db.school.insert({ name: "Holberton school" })   // collection school de la base courante
+// → WriteResult({ "nInserted" : 1 })              nombre de documents insérés
+```
+
+La base est passée en argument : `mongo my_db < 2-insert`. Le fichier ne
+contient donc pas de `use`.
+
+**Quand s'en servir.** Pour ajouter des données depuis le shell : jeu
+d'essai, correction ponctuelle, script d'initialisation.
+
+**Questions**
+
+- *Que se passe-t-il si on relance le script ?* — Un second document
+  identique est inséré : rien n'impose l'unicité de `name`.
+- *D'où vient `_id` ?* — MongoDB le génère s'il est absent : c'est la clé
+  primaire du document.
+- *Pourquoi `insert` et pas `insertOne` ?* — Les deux insèrent ;
+  `insertOne` affiche `acknowledged` et `insertedId` au lieu du
+  `WriteResult` attendu par l'énoncé.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -112,5 +139,6 @@ précise, avant les commandes `db.<collection>…`.
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
+| `ObjectId` | Identifiant unique de 12 octets généré par MongoDB pour `_id` |
 | Schéma | Liste des champs et de leurs types, imposée ou non par la base |
 | Shell `mongo` | Interpréteur en ligne de commande de MongoDB, en JavaScript |
