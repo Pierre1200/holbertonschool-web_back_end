@@ -148,6 +148,28 @@ filtre, pour n'en garder qu'une partie (tâche suivante).
 - *À quoi sert `.pretty()` ?* — Il indente les documents trop longs pour
   tenir sur une ligne ; un document court reste identique.
 
+## 6. Filtrer les documents — tâche 4
+
+**En bref.** Le filtre passé à `find` est un document : `{ champ: valeur }`
+garde les documents dont le champ vaut exactement cette valeur, casse
+comprise. Les autres champs du document ne comptent pas.
+
+```
+db.school.find({ name: "Holberton school" })   // WHERE name = 'Holberton school'
+```
+
+**Quand s'en servir.** Dès qu'on cherche des documents précis plutôt que
+toute la collection.
+
+**Questions**
+
+- *`"Holberton School"` est-il renvoyé ?* — Non : l'égalité tient compte des
+  majuscules.
+- *Un document avec un champ `city` en plus est-il renvoyé ?* — Oui : le
+  filtre ne teste que les champs qu'il cite.
+- *Pourquoi `:` et pas `=` ?* — Le filtre est un objet JavaScript ; `=`
+  provoque une `SyntaxError`.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -156,6 +178,7 @@ filtre, pour n'en garder qu'une partie (tâche suivante).
 | BSON | *Binary JSON* : format binaire et typé dans lequel MongoDB stocke ses documents |
 | Collection | Ensemble de documents, équivalent d'une table |
 | Création paresseuse | Création différée au premier usage réel : la base apparaît à la première insertion |
+| Casse | Distinction entre majuscules et minuscules |
 | Document | Enregistrement MongoDB : objet de paires clé-valeur |
 | Filtre | Document passé à `find` pour sélectionner des documents, équivalent du `WHERE` |
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |

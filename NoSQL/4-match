@@ -1,0 +1,3 @@
+// Tâche 4 : liste des documents de school dont le nom est Holberton school
+// Affiche les documents de school filtrés sur name, base passée en option de mongo
+db.school.find({ name: "Holberton school" })
