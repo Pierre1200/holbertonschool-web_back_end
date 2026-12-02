@@ -60,6 +60,14 @@ Prérequis : Docker Desktop (Docker Engine et Docker Compose).
    Une valeur aléatoire convient : `openssl rand -hex 24`.
    `PMA_PORT` est facultatif (8081 par défaut).
 
+3. Créer l'environnement Python des projets Python et NoSQL (Python 3.9,
+   version du correcteur) :
+
+   ```bash
+   /usr/bin/python3 -m venv .venv
+   .venv/bin/python -m pip install pycodestyle==2.5.0 pymongo==4.8.0
+   ```
+
 ## Lancement
 
 ```bash
