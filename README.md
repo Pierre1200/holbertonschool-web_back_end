@@ -8,6 +8,7 @@ Projets du cursus back-end, un dossier par projet.
 | [`python_async_comprehension/`](python_async_comprehension/README.md) | Python - Async Comprehension | Python 3 |
 | [`MySQL_Advanced/`](MySQL_Advanced/README.md) | MySQL advanced | SQL (MySQL 8.0) |
 | [`pagination/`](pagination/README.md) | Pagination | Python 3 |
+| [`NoSQL/`](NoSQL/README.md) | NoSQL | MongoDB 4.4, Python 3 |
 
 ## Pile technique des projets SQL
 

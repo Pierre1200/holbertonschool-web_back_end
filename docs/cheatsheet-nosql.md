@@ -1,0 +1,62 @@
+# NoSQL — fiche
+
+Une section par notion du projet : ce que c'est, la syntaxe tirée des
+tâches, quand s'en servir, et les questions qu'on peut te poser.
+
+## Utiliser MongoDB dans ce projet
+
+| But | Commande, depuis la racine du dépôt |
+| --- | --- |
+| Démarrer MongoDB seul | `docker compose up -d --wait mongo` |
+| Exécuter un fichier de tâche | `docker compose exec -T mongo mongo < NoSQL/0-list_databases` |
+| Ouvrir le shell interactif | `docker compose exec mongo mongo` (quitter : `exit`) |
+| Régénérer cette fiche en PDF | `./scripts/build-cheatsheet-pdf.py docs/cheatsheet-nosql.md` |
+
+Le correcteur lance `cat <fichier> | mongo` : le shell lit le fichier ligne
+par ligne, comme s'il était tapé, puis affiche `bye`.
+
+## 1. NoSQL et SQL
+
+**En bref.** NoSQL (*Not only SQL*) regroupe les bases qui ne rangent pas
+leurs données en tables reliées. MongoDB est une base orientée documents :
+chaque enregistrement est un objet JSON, sans schéma imposé.
+
+| MySQL | MongoDB |
+| --- | --- |
+| Table | Collection |
+| Ligne | Document |
+| Colonne | Champ |
+| Clé primaire | `_id`, ajouté automatiquement |
+| Schéma déclaré à l'avance | Schéma libre, champs variables d'un document à l'autre |
+| Jointure (`JOIN`) | Données liées imbriquées dans le même document |
+
+Une base ou une collection n'a pas besoin d'être créée : elle apparaît à la
+première insertion.
+
+**Quand s'en servir.** NoSQL : données de forme variable, gros volumes à
+répartir sur plusieurs serveurs, lecture d'un objet complet en une requête.
+SQL : données très reliées entre elles, transactions strictes (banque,
+stock).
+
+**Questions**
+
+- *Que signifie ACID ?* — Atomicité (tout ou rien), Cohérence (état valide
+  après chaque transaction), Isolation (transactions simultanées sans
+  interférence), Durabilité (une transaction validée survit à une panne).
+- *Quelles sont les familles de NoSQL ?* — Clé-valeur (Redis), documents
+  (MongoDB), colonnes larges (Cassandra), graphes (Neo4j).
+- *Qu'est-ce qu'un document ?* — Un objet de paires clé-valeur, qui peut
+  contenir des listes et d'autres objets ; MongoDB le stocke en BSON.
+
+## Glossaire
+
+| Terme | Définition |
+| --- | --- |
+| ACID | Atomicité, Cohérence, Isolation, Durabilité : garanties d'une transaction |
+| BSON | *Binary JSON* : format binaire et typé dans lequel MongoDB stocke ses documents |
+| Collection | Ensemble de documents, équivalent d'une table |
+| Document | Enregistrement MongoDB : objet de paires clé-valeur |
+| JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
+| NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
+| Schéma | Liste des champs et de leurs types, imposée ou non par la base |
+| Shell `mongo` | Interpréteur en ligne de commande de MongoDB, en JavaScript |
