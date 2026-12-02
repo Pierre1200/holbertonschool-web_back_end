@@ -18,11 +18,18 @@ Projets du cursus back-end, un dossier par projet.
 | Docker Compose | v2 ou plus | Démarrage des deux services |
 | `scripts/run-sql.sh` | — | Exécution d'un fichier SQL dans le conteneur |
 
+## Pile technique du projet NoSQL
+
+| Élément | Version | Rôle |
+| --- | --- | --- |
+| MongoDB | 4.4 (image `mongo:4.4`) | Serveur de base orientée documents, avec le shell `mongo` |
+| Docker Compose | v2 ou plus | Démarrage du service `mongo` |
+
 ## Structure
 
 ```
 .
-├── compose.yaml            services db (MySQL) et pma (phpMyAdmin)
+├── compose.yaml            services db (MySQL), pma (phpMyAdmin) et mongo (MongoDB)
 ├── .env.example            variables attendues, sans valeur
 ├── .githooks/pre-commit    refuse un commit contenant un secret
 ├── scripts/run-sql.sh      exécute un fichier SQL dans le conteneur
@@ -61,12 +68,28 @@ docker compose up -d --wait
 `--wait` rend la main une fois MySQL prêt à recevoir des requêtes. La base
 `holberton` est créée au premier démarrage.
 
+Démarrer MongoDB seul, pour le projet NoSQL :
+
+```bash
+docker compose up -d --wait mongo
+```
+
+MongoDB écoute sur `127.0.0.1:27017`, sans authentification : le port n'est
+pas joignable depuis le réseau local.
+
 ## Commandes
 
 Exécuter un fichier SQL, avec ou sans base sélectionnée :
 
 ```bash
 ./scripts/run-sql.sh <fichier.sql> [base]
+```
+
+Exécuter un fichier de commandes MongoDB, comme le correcteur
+(`cat <fichier> | mongo`) :
+
+```bash
+docker compose exec -T mongo mongo < <fichier>
 ```
 
 Consulter les tables : <http://127.0.0.1:8081>, utilisateur `root`, mot de

@@ -24,3 +24,8 @@ Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
 | Fiche PDF générée par un script Python (bibliothèque standard) et Chrome sans interface | Pandoc ou bibliothèque Python de conversion | Aucune dépendance à installer : le script convertit le sous-ensemble de Markdown de la fiche et Chrome, déjà présent, imprime le HTML en A4. |
 | Hook versionné dans `.githooks/`, activé par `core.hooksPath` | Hook local dans `.git/hooks/` | Partagé avec le dépôt ; activation à refaire après chaque clone. |
 | Branche unique `main`, commits directs, sans Pull Request ni intégration continue | Branches de fonctionnalité, Pull Requests | Projet scolaire évalué par correcteur automatique : aucune recette séparée à alimenter. |
+| MongoDB 4.4 dans Docker Compose (image `mongo:4.4`) | Installation `apt` de l'énoncé, ou image `mongo:latest` | Même méthode que MySQL ; à partir de la 6.0, le shell `mongo` est remplacé par `mongosh`, or le correcteur exécute `cat <fichier> \| mongo`. |
+| MongoDB sans authentification | Compte root défini dans `.env` | Le correcteur lance `mongo` sans identifiants : avec l'authentification, les commandes des tâches échoueraient faute de droits. Compensé par la liaison à `127.0.0.1`. |
+| Port 27017 de MongoDB publié sur `127.0.0.1` | Aucun port publié, comme MySQL | Les scripts PyMongo s'exécutent sur la machine hôte et les fichiers de test de l'énoncé visent `127.0.0.1:27017`. |
+| Pas de script d'exécution pour MongoDB | Script `scripts/run-mongo.sh` calqué sur `run-sql.sh` | `docker compose exec -T mongo mongo < <fichier>` reste courte et n'a aucun mot de passe à injecter. |
+| Démarrage ciblé `docker compose up -d --wait mongo` | Démarrage de tous les services | Seul le serveur utile au projet en cours tourne. |
