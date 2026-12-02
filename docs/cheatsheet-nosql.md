@@ -225,6 +225,35 @@ sans les réécrire.
 - *Pourquoi `nModified` vaut 0 à la relance ?* — La valeur est déjà en
   place : rien ne change.
 
+## 9. Supprimer des documents — tâche 7
+
+**En bref.** `deleteMany(<filtre>)` supprime définitivement tous les
+documents qui correspondent au filtre ; `deleteOne` s'arrête au premier.
+
+```
+db.school.deleteMany({ name: "Holberton school" })   // DELETE FROM school WHERE …
+// → { "acknowledged" : true, "deletedCount" : 1 }
+```
+
+| Famille | Méthodes | Sortie |
+| --- | --- | --- |
+| Ancienne | `insert`, `update`, `remove` | `WriteResult({ … })` |
+| Récente | `insertOne`, `updateMany`, `deleteMany`… | `{ "acknowledged" : true, … }` |
+
+La forme de la sortie attendue indique la famille à employer.
+
+**Quand s'en servir.** Pour retirer des documents précis ; toujours avec un
+filtre vérifié d'abord par `find`.
+
+**Questions**
+
+- *Que fait `deleteMany({})` ?* — Il vide toute la collection : `{}`
+  correspond à tous les documents.
+- *Et `deleteMany()` sans argument ?* — Refusé avec une erreur : rien n'est
+  supprimé.
+- *`deleteOne` ou `deleteMany` ?* — `deleteOne` ne supprime que le premier
+  document trouvé.
+
 ## Glossaire
 
 | Terme | Définition |

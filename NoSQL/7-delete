@@ -1,0 +1,3 @@
+// Tâche 7 : suppression des documents Holberton school
+// Supprime tous les documents de school nommés Holberton school
+db.school.deleteMany({ name: "Holberton school" })
