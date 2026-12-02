@@ -32,3 +32,4 @@ l'énoncé et à placer dans ce dossier ; il n'est pas versionné non plus.
 | `0-simple_helper_function.py` | Fonction `index_range` : indices de début et de fin d'une page |
 | `1-simple_pagination.py` | Méthode `Server.get_page` : lignes d'une page du jeu de données |
 | `2-hypermedia_pagination.py` | Méthode `Server.get_hyper` : page et métadonnées de navigation |
+| `3-hypermedia_del_pagination.py` | Méthode `Server.get_hyper_index` : pagination par position, résistante aux suppressions |

@@ -93,6 +93,38 @@ défilement infini.
 - *Pourquoi appeler `get_page` avant le calcul ?* — Ses `assert` refusent
   `page_size = 0` avant la division, qui lèverait `ZeroDivisionError`.
 
+## 3. Pagination résistante aux suppressions — tâche 3
+
+**En bref.** Paginer par numéro de page fait sauter un élément à chaque
+suppression, car la liste se resserre. On pagine plutôt par position
+d'origine, dans un dictionnaire `{position: ligne}` dont les clés ne bougent
+pas : le client renvoie la position où reprendre (`next_index`).
+
+```python
+total = len(self.dataset())                 # positions d'origine, jamais modifiées
+assert 0 <= index < total
+position = index                            # curseur ; index reste la valeur reçue
+while len(data) < page_size and position < total:   # 2e condition : pas de boucle infinie
+    if position in indexed:                 # clé supprimée : in renvoie False, pas d'erreur
+        data.append(indexed[position])
+    position += 1                           # on avance dans tous les cas
+# next_index = position : juste après la dernière position examinée
+```
+
+**Quand s'en servir.** Quand les données changent pendant que le client les
+parcourt : fil d'actualité, messagerie, file de tâches. C'est le principe de
+la pagination par curseur.
+
+**Questions possibles.**
+
+- *Pourquoi `len(self.dataset())` et pas `len(self.indexed_dataset())` ?* —
+  Le dictionnaire rétrécit à chaque suppression, les positions non : la
+  dernière ligne deviendrait inaccessible.
+- *Que vaut `next_index` si des lignes ont été supprimées dans la page ?* —
+  Plus que `index + page_size` : les trous sautés sont comptés.
+- *Une ligne supprimée vaut-elle `None` ?* — Non, la clé disparaît : `dico[3]`
+  lèverait `KeyError`, d'où le test `in`.
+
 ## Glossaire
 
 | Terme | En une ligne |
@@ -103,6 +135,8 @@ défilement infini.
 | CSV | *Comma-Separated Values* : tableau en texte, colonnes séparées par des virgules. |
 | Dictionnaire | Paires clé → valeur entre accolades ; garde l'ordre d'insertion. |
 | HATEOAS | *Hypermedia As The Engine Of Application State* : la réponse indique comment naviguer. |
+| Boucle `while` | Répète un bloc tant qu'une condition est vraie. |
+| Curseur | Position où reprendre la lecture, renvoyée au client à la place d'un numéro de page. |
 | Indice | Position d'un élément dans une liste, à partir de 0. |
 | Pagination | Découpage d'une liste en pages de taille fixe. |
 | Tranche (*slice*) | `data[debut:fin]` : éléments de `debut` inclus à `fin` exclu. |
