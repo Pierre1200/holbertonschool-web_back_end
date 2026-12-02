@@ -42,3 +42,4 @@ docker compose exec -T mongo mongo < NoSQL/0-list_databases
 | `3-all` | Liste de tous les documents de `school` |
 | `4-match` | Liste des documents de `school` dont `name` vaut `"Holberton school"` |
 | `5-count` | Nombre de documents de `school` |
+| `6-update` | Ajout de `address` à tous les documents `"Holberton school"` de `school` |

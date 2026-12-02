@@ -192,6 +192,39 @@ documents : statistiques, vérification après une insertion.
 - *Que fait `db.school.count` sans parenthèses ?* — Il affiche le code de la
   fonction au lieu de l'appeler.
 
+## 8. Modifier des documents — tâche 6
+
+**En bref.** `update(<filtre>, <modification>, <options>)` modifie les
+documents qui correspondent au filtre. `$set` ajoute ou change un champ sans
+toucher aux autres ; `multi: true` étend la modification à tous les
+documents trouvés.
+
+```
+db.school.update(
+    { name: "Holberton school" },                  // filtre : WHERE
+    { $set: { address: "972 Mission street" } },   // SET address = …
+    { multi: true }                                // tous, pas seulement le 1er
+)
+// → WriteResult({ "nMatched" : 1, "nUpserted" : 0, "nModified" : 1 })
+```
+
+| Compteur | Sens |
+| --- | --- |
+| `nMatched` | Documents trouvés par le filtre |
+| `nModified` | Documents réellement changés |
+| `nUpserted` | Documents créés faute de correspondance (option `upsert`) |
+
+**Quand s'en servir.** Pour corriger ou compléter des documents existants
+sans les réécrire.
+
+**Questions**
+
+- *Que se passe-t-il sans `$set` ?* — Le document est remplacé : seuls
+  `_id` et les champs donnés subsistent.
+- *Et sans `multi: true` ?* — Seul le premier document trouvé est modifié.
+- *Pourquoi `nModified` vaut 0 à la relance ?* — La valeur est déjà en
+  place : rien ne change.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -208,5 +241,7 @@ documents : statistiques, vérification après une insertion.
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
 | `ObjectId` | Identifiant unique de 12 octets généré par MongoDB pour `_id` |
 | Obsolète | Encore accepté, mais remplacé et destiné à disparaître |
+| Opérateur | Mot-clé MongoDB préfixé par `$`, comme `$set` |
 | Schéma | Liste des champs et de leurs types, imposée ou non par la base |
 | Shell `mongo` | Interpréteur en ligne de commande de MongoDB, en JavaScript |
+| Upsert | *Update or insert* : modifie, ou insère si rien ne correspond |
