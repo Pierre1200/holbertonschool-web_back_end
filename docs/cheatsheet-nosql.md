@@ -11,9 +11,15 @@ tâches, quand s'en servir, et les questions qu'on peut te poser.
 | Exécuter un fichier de tâche | `docker compose exec -T mongo mongo < NoSQL/0-list_databases` |
 | Ouvrir le shell interactif | `docker compose exec mongo mongo` (quitter : `exit`) |
 | Régénérer cette fiche en PDF | `./scripts/build-cheatsheet-pdf.py docs/cheatsheet-nosql.md` |
+| Lancer un test Python (depuis `NoSQL/`) | `../.venv/bin/python 8-main.py` |
+| Contrôler le style d'une tâche Python | `.venv/bin/python -m pycodestyle NoSQL/8-all.py` |
+| Lire la documentation d'une fonction (depuis `NoSQL/`) | `../.venv/bin/python -c 'print(__import__("8-all").list_all.__doc__)'` |
 
 Le correcteur lance `cat <fichier> | mongo` : le shell lit le fichier ligne
 par ligne, comme s'il était tapé, puis affiche `bye`.
+
+PyMongo n'est installé que dans `.venv/` : `./8-main.py` lancé avec le
+Python du système échoue sur `import pymongo`.
 
 ## 1. NoSQL et SQL
 
@@ -254,6 +260,30 @@ filtre vérifié d'abord par `find`.
 - *`deleteOne` ou `deleteMany` ?* — `deleteOne` ne supprime que le premier
   document trouvé.
 
+## 10. Lire une collection en Python — tâche 8
+
+**En bref.** PyMongo reprend les méthodes du shell avec la même logique.
+`find()` renvoie un curseur, lu au fur et à mesure ; `list()` le parcourt
+et renvoie une vraie liste de dictionnaires.
+
+```python
+client = MongoClient('mongodb://127.0.0.1:27017')   # connexion au serveur
+school = client.my_db.school                         # base my_db, collection school
+return list(mongo_collection.find())                 # [] si la collection est vide
+```
+
+**Quand s'en servir.** Dès qu'un programme Python doit lire ou écrire dans
+MongoDB : API, script d'import, statistiques.
+
+**Questions**
+
+- *Pourquoi `list()` ?* — `find()` renvoie un curseur : pas de `len()`,
+  toujours « vrai » même vide, et parcourable une seule fois.
+- *Sous quelle forme arrive un document ?* — Un dictionnaire Python ;
+  `_id` est un objet `ObjectId`.
+- *Que renvoie la fonction sur une collection vide ?* — `[]`, sans test
+  particulier.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -263,6 +293,7 @@ filtre vérifié d'abord par `find`.
 | Casse | Distinction entre majuscules et minuscules |
 | Collection | Ensemble de documents, équivalent d'une table |
 | Création paresseuse | Création différée au premier usage réel : la base apparaît à la première insertion |
+| Curseur | Résultat de `find()`, lu au fur et à mesure et parcourable une seule fois |
 | Document | Enregistrement MongoDB : objet de paires clé-valeur |
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
 | Filtre | Document passé à `find` pour sélectionner des documents, équivalent du `WHERE` |
@@ -271,6 +302,7 @@ filtre vérifié d'abord par `find`.
 | `ObjectId` | Identifiant unique de 12 octets généré par MongoDB pour `_id` |
 | Obsolète | Encore accepté, mais remplacé et destiné à disparaître |
 | Opérateur | Mot-clé MongoDB préfixé par `$`, comme `$set` |
+| PyMongo | Pilote officiel qui permet à Python de communiquer avec MongoDB |
 | Schéma | Liste des champs et de leurs types, imposée ou non par la base |
 | Shell `mongo` | Interpréteur en ligne de commande de MongoDB, en JavaScript |
 | Upsert | *Update or insert* : modifie, ou insère si rien ne correspond |

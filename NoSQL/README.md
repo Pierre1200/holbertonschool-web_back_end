@@ -32,6 +32,15 @@ docker compose exec -T mongo mongo < NoSQL/0-list_databases
 
 Équivalent local de la commande du correcteur, `cat 0-list_databases | mongo`.
 
+Scripts Python : depuis ce dossier, avec le fichier de test fourni par
+l'énoncé et l'environnement Python du dépôt :
+
+```bash
+cd NoSQL && ../.venv/bin/python 8-main.py
+```
+
+Les fichiers `N-main.py` ne sont pas versionnés : ils viennent de l'énoncé.
+
 ## Tâches
 
 | Fichier | Objet |
@@ -44,3 +53,4 @@ docker compose exec -T mongo mongo < NoSQL/0-list_databases
 | `5-count` | Nombre de documents de `school` |
 | `6-update` | Ajout de `address` à tous les documents `"Holberton school"` de `school` |
 | `7-delete` | Suppression de tous les documents `"Holberton school"` de `school` |
+| `8-all.py` | Fonction `list_all` : liste de tous les documents d'une collection |

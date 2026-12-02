@@ -15,6 +15,7 @@ data/
 
 # Fichiers de test fournis par les énoncés, non versionnés
 pagination/*-main.py
+NoSQL/*-main.py
 
 # Environnement virtuel Python local, outillage de vérification
 .venv/
