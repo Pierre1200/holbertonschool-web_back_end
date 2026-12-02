@@ -127,6 +127,27 @@ d'essai, correction ponctuelle, script d'initialisation.
   `insertOne` affiche `acknowledged` et `insertedId` au lieu du
   `WriteResult` attendu par l'énoncé.
 
+## 5. Lister tous les documents — tâche 3
+
+**En bref.** `db.<collection>.find(<filtre>)` lit les documents d'une
+collection. Sans filtre, elle les renvoie tous, un par ligne en JSON.
+
+```
+db.school.find()          // équivalent de SELECT * FROM school
+```
+
+**Quand s'en servir.** Pour consulter le contenu d'une collection ; avec un
+filtre, pour n'en garder qu'une partie (tâche suivante).
+
+**Questions**
+
+- *Que renvoie `find()` sur une collection vide ou absente ?* — Rien, sans
+  erreur.
+- *Quel équivalent SQL ?* — `SELECT * FROM school` ; le filtre de `find`
+  joue le rôle du `WHERE`.
+- *À quoi sert `.pretty()` ?* — Il indente les documents trop longs pour
+  tenir sur une ligne ; un document court reste identique.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -136,6 +157,7 @@ d'essai, correction ponctuelle, script d'initialisation.
 | Collection | Ensemble de documents, équivalent d'une table |
 | Création paresseuse | Création différée au premier usage réel : la base apparaît à la première insertion |
 | Document | Enregistrement MongoDB : objet de paires clé-valeur |
+| Filtre | Document passé à `find` pour sélectionner des documents, équivalent du `WHERE` |
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
