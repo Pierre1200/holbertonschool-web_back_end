@@ -284,6 +284,35 @@ MongoDB : API, script d'import, statistiques.
 - *Que renvoie la fonction sur une collection vide ?* — `[]`, sans test
   particulier.
 
+## 11. Insérer en Python — tâche 9
+
+**En bref.** `**kwargs` range les arguments nommés reçus dans un
+dictionnaire, qui a déjà la forme d'un document. `insert_one` l'insère et
+renvoie un objet résultat dont `inserted_id` contient le `_id` créé.
+
+```python
+def insert_school(mongo_collection, **kwargs):   # name="UCSF" → {'name': 'UCSF'}
+    return mongo_collection.insert_one(kwargs).inserted_id   # ObjectId du document
+```
+
+| Shell `mongo` | PyMongo 4 |
+| --- | --- |
+| `insert` | `insert_one`, `insert_many` (`insert` n'existe plus) |
+| `update` + `multi: true` | `update_many` |
+| `count` | `count_documents` |
+
+**Quand s'en servir.** Pour une fonction d'insertion dont les champs varient
+d'un appel à l'autre.
+
+**Questions**
+
+- *Que contient `kwargs` ?* — Un dictionnaire `{nom: valeur}` des arguments
+  nommés de l'appel.
+- *Pourquoi `.inserted_id` ?* — `insert_one` renvoie un `InsertOneResult`,
+  pas l'identifiant lui-même.
+- *Et sans aucun argument nommé ?* — Un document vide est inséré, avec son
+  seul `_id`.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -298,6 +327,7 @@ MongoDB : API, script d'import, statistiques.
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
 | Filtre | Document passé à `find` pour sélectionner des documents, équivalent du `WHERE` |
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
+| `**kwargs` | Arguments nommés d'un appel, reçus sous forme de dictionnaire |
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
 | `ObjectId` | Identifiant unique de 12 octets généré par MongoDB pour `_id` |
 | Obsolète | Encore accepté, mais remplacé et destiné à disparaître |

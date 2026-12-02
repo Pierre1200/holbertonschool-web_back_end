@@ -54,3 +54,4 @@ Les fichiers `N-main.py` ne sont pas versionnés : ils viennent de l'énoncé.
 | `6-update` | Ajout de `address` à tous les documents `"Holberton school"` de `school` |
 | `7-delete` | Suppression de tous les documents `"Holberton school"` de `school` |
 | `8-all.py` | Fonction `list_all` : liste de tous les documents d'une collection |
+| `9-insert_school.py` | Fonction `insert_school` : insertion d'un document à partir d'arguments nommés |
