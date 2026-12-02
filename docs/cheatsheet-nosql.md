@@ -170,6 +170,28 @@ toute la collection.
 - *Pourquoi `:` et pas `=` ?* — Le filtre est un objet JavaScript ; `=`
   provoque une `SyntaxError`.
 
+## 7. Compter les documents — tâche 5
+
+**En bref.** `db.<collection>.count(<filtre>)` renvoie le nombre de
+documents, calculé par le serveur. Sans filtre, il compte toute la
+collection.
+
+```
+db.school.count()                              // SELECT COUNT(*) FROM school
+db.school.count({ name: "Holberton school" })  // avec un filtre, comme find
+```
+
+**Quand s'en servir.** Pour connaître une taille sans récupérer les
+documents : statistiques, vérification après une insertion.
+
+**Questions**
+
+- *`count()` ou `countDocuments({})` ?* — Même résultat ; `count()` est
+  obsolète dans les versions récentes, `countDocuments` exige un filtre.
+- *Et sur une collection absente ?* — `0`, sans erreur.
+- *Que fait `db.school.count` sans parenthèses ?* — Il affiche le code de la
+  fonction au lieu de l'appeler.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -185,5 +207,6 @@ toute la collection.
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
 | `ObjectId` | Identifiant unique de 12 octets généré par MongoDB pour `_id` |
+| Obsolète | Encore accepté, mais remplacé et destiné à disparaître |
 | Schéma | Liste des champs et de leurs types, imposée ou non par la base |
 | Shell `mongo` | Interpréteur en ligne de commande de MongoDB, en JavaScript |

@@ -1,0 +1,3 @@
+// Tâche 5 : nombre de documents de la collection school
+// Affiche le nombre de documents de school, base passée en option de mongo
+db.school.count()
