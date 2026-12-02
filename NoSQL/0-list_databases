@@ -1,2 +1,3 @@
 // Tâche 0 : liste de toutes les bases de données
 // Affiche chaque base du serveur avec sa taille sur le disque
+show dbs

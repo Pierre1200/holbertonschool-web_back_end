@@ -48,6 +48,35 @@ stock).
 - *Qu'est-ce qu'un document ?* — Un objet de paires clé-valeur, qui peut
   contenir des listes et d'autres objets ; MongoDB le stocke en BSON.
 
+## 2. Lister les bases — tâche 0
+
+**En bref.** `show` est une commande d'aide du shell `mongo`, pas du
+JavaScript : elle n'existe que dans l'interpréteur. `show dbs` affiche chaque
+base avec sa taille sur le disque.
+
+```
+// Tâche 0 : liste de toutes les bases de données   ← 1re ligne : commentaire
+show dbs                  // une commande par ligne, sans « ; »
+```
+
+| Base | Rôle |
+| --- | --- |
+| `admin` | Utilisateurs et droits |
+| `config` | Fonctionnement réparti sur plusieurs serveurs |
+| `local` | Données propres à ce serveur |
+
+**Quand s'en servir.** Pour voir ce que contient un serveur avant de choisir
+une base de travail.
+
+**Questions**
+
+- *Pourquoi ma base n'apparaît-elle pas ?* — Une base vide n'existe pas
+  encore : elle n'est créée qu'à la première insertion.
+- *Peut-on écrire `show dbs` dans un script Python ?* — Non, c'est une
+  commande du shell ; PyMongo passe par `list_database_names()`.
+- *Pourquoi la tâche affiche-t-elle `bye` ?* — Le shell lit le fichier par
+  l'entrée standard et l'affiche en atteignant la fin.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -56,6 +85,7 @@ stock).
 | BSON | *Binary JSON* : format binaire et typé dans lequel MongoDB stocke ses documents |
 | Collection | Ensemble de documents, équivalent d'une table |
 | Document | Enregistrement MongoDB : objet de paires clé-valeur |
+| Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
 | Schéma | Liste des champs et de leurs types, imposée ou non par la base |
