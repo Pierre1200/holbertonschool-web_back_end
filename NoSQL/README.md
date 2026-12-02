@@ -57,3 +57,4 @@ Les fichiers `N-main.py` ne sont pas versionnés : ils viennent de l'énoncé.
 | `9-insert_school.py` | Fonction `insert_school` : insertion d'un document à partir d'arguments nommés |
 | `10-update_topics.py` | Fonction `update_topics` : remplacement des sujets d'une école |
 | `11-schools_by_topic.py` | Fonction `schools_by_topic` : écoles qui enseignent un sujet donné |
+| `12-log_stats.py` | Script : statistiques des journaux Nginx de `logs.nginx` |

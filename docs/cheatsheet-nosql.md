@@ -11,6 +11,7 @@ tâches, quand s'en servir, et les questions qu'on peut te poser.
 | Exécuter un fichier de tâche | `docker compose exec -T mongo mongo < NoSQL/0-list_databases` |
 | Ouvrir le shell interactif | `docker compose exec mongo mongo` (quitter : `exit`) |
 | Régénérer cette fiche en PDF | `./scripts/build-cheatsheet-pdf.py docs/cheatsheet-nosql.md` |
+| Importer un dump (dossier `data/nosql/dump`) | `docker compose cp data/nosql/dump mongo:/tmp/dump && docker compose exec mongo mongorestore /tmp/dump` |
 | Lancer un test Python (depuis `NoSQL/`) | `../.venv/bin/python 8-main.py` |
 | Contrôler le style d'une tâche Python | `.venv/bin/python -m pycodestyle NoSQL/8-all.py` |
 | Lire la documentation d'une fonction (depuis `NoSQL/`) | `../.venv/bin/python -c 'print(__import__("8-all").list_all.__doc__)'` |
@@ -372,6 +373,33 @@ liste dans chaque document.
   identique à `[topic]`.
 - *Et un document sans champ `topics` ?* — Il est ignoré, sans erreur.
 
+## 14. Statistiques en Python — tâche 12
+
+**En bref.** Un script compte des documents avec `count_documents` et
+affiche un rapport au format imposé. Un filtre à deux champs combine les
+conditions par un ET. `\t` produit une tabulation.
+
+```python
+nginx = client.logs.nginx                                  # base et collection fixées
+print("{} logs".format(nginx.count_documents({})))         # total
+for method in ["GET", "POST", "PUT", "PATCH", "DELETE"]:   # ordre imposé
+    count = nginx.count_documents({"method": method})
+    print("\tmethod {}: {}".format(method, count))         # \t = tabulation
+status = nginx.count_documents({"method": "GET", "path": "/status"})   # ET
+```
+
+**Quand s'en servir.** Pour un tableau de bord ou un rapport tiré d'une
+collection : trafic par méthode, erreurs, pages les plus vues.
+
+**Questions**
+
+- *Comment exprimer « GET et /status » ?* — Les deux champs dans le même
+  filtre : `{"method": "GET", "path": "/status"}`.
+- *Pourquoi une boucle ?* — Les 5 lignes ont la même forme et l'ordre est
+  imposé par la liste.
+- *Comment vérifier la tabulation ?* — `od -c` affiche `\t` là où un
+  éditeur montre des espaces.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -383,10 +411,13 @@ liste dans chaque document.
 | Création paresseuse | Création différée au premier usage réel : la base apparaît à la première insertion |
 | Curseur | Résultat de `find()`, lu au fur et à mesure et parcourable une seule fois |
 | Document | Enregistrement MongoDB : objet de paires clé-valeur |
+| Dump | Copie exportée d'une base, réimportée avec `mongorestore` |
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
 | Filtre | Document passé à `find` pour sélectionner des documents, équivalent du `WHERE` |
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
 | `**kwargs` | Arguments nommés d'un appel, reçus sous forme de dictionnaire |
+| Méthode HTTP | Verbe d'une requête web : `GET` lit, `POST` envoie, `DELETE` supprime |
+| Nginx | Serveur web qui consigne chaque requête dans un journal |
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
 | `ObjectId` | Identifiant unique de 12 octets généré par MongoDB pour `_id` |
 | Obsolète | Encore accepté, mais remplacé et destiné à disparaître |
