@@ -29,3 +29,4 @@ Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
 | Port 27017 de MongoDB publié sur `127.0.0.1` | Aucun port publié, comme MySQL | Les scripts PyMongo s'exécutent sur la machine hôte et les fichiers de test de l'énoncé visent `127.0.0.1:27017`. |
 | Pas de script d'exécution pour MongoDB | Script `scripts/run-mongo.sh` calqué sur `run-sql.sh` | `docker compose exec -T mongo mongo < <fichier>` reste courte et n'a aucun mot de passe à injecter. |
 | Démarrage ciblé `docker compose up -d --wait mongo` | Démarrage de tous les services | Seul le serveur utile au projet en cours tourne. |
+| Cours de fin de projet séparé de la fiche (`docs/course-<projet>.md`), exporté par le même script | Fiche enrichie des explications et des pièges | La fiche reste courte et imprimable pour la relecture ; le cours explique les notions, rappelle les bases et recense les erreurs fréquentes. |

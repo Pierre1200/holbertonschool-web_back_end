@@ -34,10 +34,11 @@ Projets du cursus back-end, un dossier par projet.
 ├── .env.example            variables attendues, sans valeur
 ├── .githooks/pre-commit    refuse un commit contenant un secret
 ├── scripts/run-sql.sh      exécute un fichier SQL dans le conteneur
-├── scripts/build-cheatsheet-pdf.py  génère la fiche PDF d'un projet
+├── scripts/build-cheatsheet-pdf.py  génère la fiche ou le cours PDF d'un projet
 ├── docs/
 │   ├── decisions.md        arbitrages techniques
-│   └── cheatsheet-<projet>.md  aide-mémoire, une fiche par projet
+│   ├── cheatsheet-<projet>.md  aide-mémoire, une fiche par projet
+│   └── course-<projet>.md  cours de fin de projet
 └── <projet>/               un dossier par projet, avec son README.md
 ```
 
@@ -104,11 +105,16 @@ docker compose exec -T mongo mongo < <fichier>
 Consulter les tables : <http://127.0.0.1:8081>, utilisateur `root`, mot de
 passe défini dans `.env`.
 
-Générer la fiche imprimable d'un projet depuis sa source Markdown (Google
-Chrome requis ; le PDF porte le nom de la source et n'est pas versionné) :
+Générer la fiche ou le cours imprimable d'un projet depuis sa source
+Markdown (Google Chrome requis ; le PDF porte le nom de la source et n'est
+pas versionné) :
 
 ```bash
-./scripts/build-cheatsheet-pdf.py docs/cheatsheet-pagination.md
+./scripts/build-cheatsheet-pdf.py docs/cheatsheet-nosql.md
+```
+
+```bash
+./scripts/build-cheatsheet-pdf.py docs/course-nosql.md
 ```
 
 Arrêter les services en conservant les données :
