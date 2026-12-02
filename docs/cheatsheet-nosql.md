@@ -176,12 +176,12 @@ toute la collection.
 | --- | --- |
 | ACID | Atomicité, Cohérence, Isolation, Durabilité : garanties d'une transaction |
 | BSON | *Binary JSON* : format binaire et typé dans lequel MongoDB stocke ses documents |
+| Casse | Distinction entre majuscules et minuscules |
 | Collection | Ensemble de documents, équivalent d'une table |
 | Création paresseuse | Création différée au premier usage réel : la base apparaît à la première insertion |
-| Casse | Distinction entre majuscules et minuscules |
 | Document | Enregistrement MongoDB : objet de paires clé-valeur |
-| Filtre | Document passé à `find` pour sélectionner des documents, équivalent du `WHERE` |
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
+| Filtre | Document passé à `find` pour sélectionner des documents, équivalent du `WHERE` |
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
 | NoSQL | *Not only SQL* : bases qui ne reposent pas sur des tables reliées |
 | `ObjectId` | Identifiant unique de 12 octets généré par MongoDB pour `_id` |
