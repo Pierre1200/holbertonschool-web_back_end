@@ -55,3 +55,4 @@ Les fichiers `N-main.py` ne sont pas versionnés : ils viennent de l'énoncé.
 | `7-delete` | Suppression de tous les documents `"Holberton school"` de `school` |
 | `8-all.py` | Fonction `list_all` : liste de tous les documents d'une collection |
 | `9-insert_school.py` | Fonction `insert_school` : insertion d'un document à partir d'arguments nommés |
+| `10-update_topics.py` | Fonction `update_topics` : remplacement des sujets d'une école |

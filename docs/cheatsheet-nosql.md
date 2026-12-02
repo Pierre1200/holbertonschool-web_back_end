@@ -313,6 +313,34 @@ d'un appel à l'autre.
 - *Et sans aucun argument nommé ?* — Un document vide est inséré, avec son
   seul `_id`.
 
+## 12. Modifier en Python — tâche 10
+
+**En bref.** `update_many(<filtre>, <modification>)` modifie tous les
+documents trouvés. `$set` remplace la valeur du champ, tableau compris ; en
+Python, les clés sont des chaînes : `"$set"`, entre guillemets.
+
+```python
+mongo_collection.update_many({"name": name}, {"$set": {"topics": topics}})
+# topics = ["iOS"] remplace entièrement la liste précédente
+```
+
+| Opérateur | Effet sur `topics: ["AI"]` avec la valeur `"iOS"` |
+| --- | --- |
+| `$set` (avec `["iOS"]`) | `["iOS"]` : remplacement |
+| `$push` | `["AI", "iOS"]` : ajout en fin de tableau |
+
+**Quand s'en servir.** Pour mettre à jour un ou plusieurs champs de
+documents existants depuis un programme Python.
+
+**Questions**
+
+- *`update_one` ou `update_many` ?* — `update_one` ne modifie que le premier
+  document trouvé.
+- *Que se passe-t-il sans `$set` ?* — PyMongo refuse (`ValueError`) ; pour
+  remplacer un document entier, `replace_one`.
+- *Et si aucun document ne porte ce nom ?* — Rien n'est modifié, sans
+  erreur.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -335,4 +363,5 @@ d'un appel à l'autre.
 | PyMongo | Pilote officiel qui permet à Python de communiquer avec MongoDB |
 | Schéma | Liste des champs et de leurs types, imposée ou non par la base |
 | Shell `mongo` | Interpréteur en ligne de commande de MongoDB, en JavaScript |
+| Tableau | Liste de valeurs stockée dans un seul champ d'un document |
 | Upsert | *Update or insert* : modifie, ou insère si rien ne correspond |
