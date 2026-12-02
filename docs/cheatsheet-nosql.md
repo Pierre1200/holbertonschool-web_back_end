@@ -77,6 +77,29 @@ une base de travail.
 - *Pourquoi la tâche affiche-t-elle `bye` ?* — Le shell lit le fichier par
   l'entrée standard et l'affiche en atteignant la fin.
 
+## 3. Sélectionner ou créer une base — tâche 1
+
+**En bref.** `use` change la base courante, désignée ensuite par la variable
+`db`. Aucune commande de création : la base n'existe sur le disque qu'à la
+première insertion (création paresseuse).
+
+```
+use my_db                 // base courante = my_db ; répond « switched to db my_db »
+db                        // affiche le nom de la base courante
+```
+
+**Quand s'en servir.** Au début de tout script qui lit ou écrit dans une base
+précise, avant les commandes `db.<collection>…`.
+
+**Questions**
+
+- *Quelle différence avec MySQL ?* — MySQL exige `CREATE DATABASE` avant
+  `USE` ; MongoDB crée la base d'elle-même à la première insertion.
+- *Pourquoi `my_db` n'apparaît-elle pas dans `show dbs` ?* — Elle est encore
+  vide : rien n'a été écrit sur le disque.
+- *Que vaut `db` ?* — La base courante : `test` au démarrage du shell, puis
+  celle choisie par `use`.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -84,6 +107,7 @@ une base de travail.
 | ACID | Atomicité, Cohérence, Isolation, Durabilité : garanties d'une transaction |
 | BSON | *Binary JSON* : format binaire et typé dans lequel MongoDB stocke ses documents |
 | Collection | Ensemble de documents, équivalent d'une table |
+| Création paresseuse | Création différée au premier usage réel : la base apparaît à la première insertion |
 | Document | Enregistrement MongoDB : objet de paires clé-valeur |
 | Entrée standard | Flux qu'un programme lit au clavier, ou depuis un fichier redirigé par `<` ou `\|` |
 | JSON | *JavaScript Object Notation* : format texte `{ "clé": valeur }` |
