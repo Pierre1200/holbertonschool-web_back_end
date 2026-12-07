@@ -81,3 +81,4 @@ fournit de fichier `*.test.js`.
 | `9-getFullBudget.js` | Objet : écriture raccourcie des méthodes |
 | `10-loops.js` | Boucle `for…of` : préfixe ajouté à chaque valeur d'un tableau |
 | `11-createEmployeesObject.js` | Objet des employés d'un service, dont le nom sert de clé |
+| `12-createReportObject.js` | Rapport : employés par service et méthode qui compte les services |

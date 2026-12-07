@@ -286,6 +286,27 @@ l'impose avec la règle `object-shorthand`.
 - *Pourquoi pas une fonction fléchée ?* Elle n'a pas de `this` propre : elle ne
   peut pas s'en servir pour lire les autres propriétés de l'objet.
 
+## Compter les clés d'un objet
+
+**En bref.** Un objet n'a pas de `.length`. `Object.keys` renvoie le tableau de
+ses clés, dont on lit la longueur.
+
+```js
+const employees = { engineering: ['Bob', 'Jane'], marketing: ['Sylvie'] };
+
+Object.keys(employees);        // ['engineering', 'marketing']
+Object.keys(employees).length; // 2
+```
+
+**Quand s'en servir.** Pour compter ou parcourir les propriétés d'un objet.
+
+**Questions d'entretien.**
+
+- *Que vaut `employees.length` ?* `undefined` : aucune propriété de l'objet ne
+  porte ce nom.
+- *Comment parcourir un objet avec `for…of` ?* En parcourant le tableau
+  `Object.keys(objet)`, qui est itérable.
+
 ## Boucle `for…of`
 
 **En bref.** Parcourt les **valeurs** d'un itérable, une par tour. `for…in`
