@@ -138,6 +138,30 @@ pour pouvoir l'omettre à l'appel.
 - *Et `0` ?* Non plus : c'est une valeur comme une autre.
 - *Comment sauter un paramètre du milieu ?* En passant `undefined` à sa place.
 
+## Paramètre du reste (*rest*)
+
+**En bref.** `...nom`, en dernier dans la liste des paramètres, rassemble tous
+les arguments restants dans un tableau.
+
+```js
+function returnHowManyArguments(...args) { // args : tableau des arguments
+  return args.length;                      // nombre d'éléments du tableau
+}
+
+returnHowManyArguments('one', 'two', 3); // 3
+returnHowManyArguments();                // 0 : args est un tableau vide
+```
+
+**Quand s'en servir.** Quand le nombre d'arguments n'est pas connu d'avance.
+
+**Questions d'entretien.**
+
+- *Où placer le paramètre du reste ?* En dernier, sinon `SyntaxError: Rest
+  parameter must be last formal parameter`.
+- *Que vaut-il sans argument ?* Un tableau vide, jamais `undefined`.
+- *Quelle différence avec `arguments` ?* `arguments` n'est pas un vrai tableau
+  et n'existe pas dans une fonction fléchée.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -156,6 +180,7 @@ pour pouvoir l'omettre à l'appel.
 | npm | Gestionnaire de paquets de Node |
 | nvm | Gestionnaire de versions de Node : plusieurs versions cohabitent |
 | Paramètre | Nom prévu dans la définition d'une fonction pour recevoir un argument |
+| Paramètre du reste | `...nom` : rassemble les arguments restants dans un tableau (*rest*) |
 | Portée de bloc | Visibilité limitée au `{ … }` courant |
 | Shadowing | Masquage : une déclaration interne cache une variable de même nom déclarée plus haut |
 | `this` | Objet sur lequel travaille la fonction en cours |

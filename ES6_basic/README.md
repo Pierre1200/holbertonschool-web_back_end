@@ -73,3 +73,4 @@ fournit de fichier `*.test.js`.
 | `1-block-scoped.js` | Portée de bloc : des déclarations internes qui n'écrasent plus celles de la fonction |
 | `2-arrow.js` | Fonction fléchée : conservation du `this` de la fonction englobante |
 | `3-default-parameter.js` | Valeurs par défaut des paramètres |
+| `4-rest-parameter.js` | Paramètre du reste : nombre d'arguments reçus |
