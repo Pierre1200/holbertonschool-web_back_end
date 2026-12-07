@@ -112,10 +112,37 @@ une autre. Pas pour un constructeur, appelé avec `new`.
 - *Quand le `return` est-il facultatif ?* Quand le corps est une seule
   expression, sans accolades.
 
+## Paramètres par défaut
+
+**En bref.** Une valeur écrite après `=` dans la liste des paramètres. Elle
+sert quand l'argument est absent ou vaut `undefined`.
+
+```js
+// expansion1989 vaut 89 et expansion2019 vaut 19 s'ils ne sont pas fournis
+function getSumOfHoods(initialNumber, expansion1989 = 89, expansion2019 = 19) {
+  return initialNumber + expansion1989 + expansion2019;
+}
+
+getSumOfHoods(34);               // 34 + 89 + 19 = 142
+getSumOfHoods(34, 3);            // 34 + 3 + 19 = 56
+getSumOfHoods(34, undefined, 4); // 34 + 89 + 4 = 127
+```
+
+**Quand s'en servir.** Pour un argument facultatif. Le placer en fin de liste,
+pour pouvoir l'omettre à l'appel.
+
+**Questions d'entretien.**
+
+- *`null` déclenche-t-il la valeur par défaut ?* Non, seul `undefined` le fait,
+  que l'argument soit absent ou passé explicitement.
+- *Et `0` ?* Non plus : c'est une valeur comme une autre.
+- *Comment sauter un paramètre du milieu ?* En passant `undefined` à sa place.
+
 ## Glossaire
 
 | Terme | Définition |
 | --- | --- |
+| Argument | Valeur donnée à une fonction au moment de l'appel |
 | Babel | Transpileur : traduit du JavaScript récent en JavaScript plus ancien |
 | ECMAScript | Norme du langage dont JavaScript est l'implémentation |
 | ES6 | Sixième édition de la norme, ou ES2015 |
@@ -128,7 +155,9 @@ une autre. Pas pour un constructeur, appelé avec `new`.
 | Module ES | Format `import` / `export` d'ES6, à distinguer du `require` de Node |
 | npm | Gestionnaire de paquets de Node |
 | nvm | Gestionnaire de versions de Node : plusieurs versions cohabitent |
+| Paramètre | Nom prévu dans la définition d'une fonction pour recevoir un argument |
 | Portée de bloc | Visibilité limitée au `{ … }` courant |
 | Shadowing | Masquage : une déclaration interne cache une variable de même nom déclarée plus haut |
 | `this` | Objet sur lequel travaille la fonction en cours |
 | Transpileur | Traducteur d'un langage vers le même langage, version différente |
+| `undefined` | Valeur d'une variable ou d'un paramètre qui n'a rien reçu |

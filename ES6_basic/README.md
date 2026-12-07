@@ -72,3 +72,4 @@ fournit de fichier `*.test.js`.
 | `0-constants.js` | Déclarations `const` et `let` à la place de `var` |
 | `1-block-scoped.js` | Portée de bloc : des déclarations internes qui n'écrasent plus celles de la fonction |
 | `2-arrow.js` | Fonction fléchée : conservation du `this` de la fonction englobante |
+| `3-default-parameter.js` | Valeurs par défaut des paramètres |
