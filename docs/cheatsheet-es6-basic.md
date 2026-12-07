@@ -86,6 +86,32 @@ même fonction se lisent mal.
 - *Un bloc, c'est quoi exactement ?* Toute paire d'accolades : corps de `if`,
   de boucle, de `try`, ou accolades posées seules.
 
+## Fonctions fléchées
+
+**En bref.** Écriture courte d'une fonction anonyme : `(paramètres) => corps`.
+Elle n'a pas de `this` propre : elle garde celui du code où elle est écrite.
+
+```js
+this.addNeighborhood = (newNeighborhood) => { // paramètre, flèche, corps
+  this.sanFranciscoNeighborhoods.push(newNeighborhood); // this de l'extérieur
+  return this.sanFranciscoNeighborhoods; // return obligatoire avec des accolades
+};
+
+const double = (x) => x * 2; // sans accolades : le résultat est renvoyé
+```
+
+**Quand s'en servir.** Pour une fonction passée en argument ou imbriquée dans
+une autre. Pas pour un constructeur, appelé avec `new`.
+
+**Questions d'entretien.**
+
+- *Pourquoi `self = this` disparaît-il ?* Il servait à mémoriser le `this`
+  extérieur ; la fonction fléchée le garde d'elle-même.
+- *Peut-on appeler une fonction fléchée avec `new` ?* Non :
+  `TypeError: F is not a constructor`.
+- *Quand le `return` est-il facultatif ?* Quand le corps est une seule
+  expression, sans accolades.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -94,6 +120,8 @@ même fonction se lisent mal.
 | ECMAScript | Norme du langage dont JavaScript est l'implémentation |
 | ES6 | Sixième édition de la norme, ou ES2015 |
 | ESLint | Analyseur statique : signale les écarts aux règles de style et d'erreur |
+| Fonction anonyme | Fonction sans nom, rangée dans une variable ou une propriété |
+| Fonction fléchée | Fonction écrite avec `=>`, sans `this` propre |
 | Hoisting | Remontée d'une déclaration en tête de portée ; `var` vaut alors `undefined`, `let` et `const` sont remontés mais illisibles jusqu'à leur ligne |
 | Jest | Cadre de test JavaScript |
 | Liaison | Association entre un nom et sa valeur ; ce que `const` fige |
@@ -102,4 +130,5 @@ même fonction se lisent mal.
 | nvm | Gestionnaire de versions de Node : plusieurs versions cohabitent |
 | Portée de bloc | Visibilité limitée au `{ … }` courant |
 | Shadowing | Masquage : une déclaration interne cache une variable de même nom déclarée plus haut |
+| `this` | Objet sur lequel travaille la fonction en cours |
 | Transpileur | Traducteur d'un langage vers le même langage, version différente |
