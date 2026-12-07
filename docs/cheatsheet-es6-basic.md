@@ -235,6 +235,27 @@ l'impose avec la règle `object-shorthand`.
 - *Que se passe-t-il si la variable n'existe pas ?* `ReferenceError` : le
   raccourci lit la variable de ce nom.
 
+## Objets : clés calculées
+
+**En bref.** Entre crochets, la clé d'une propriété est le résultat d'un
+calcul. L'objet se crée en une fois, sans partir d'un objet vide.
+
+```js
+const budget = {
+  [`income-${getCurrentYear()}`]: income, // clé 'income-2026' en 2026
+  [`gdp-${getCurrentYear()}`]: gdp,       // clé 'gdp-2026'
+};
+```
+
+**Quand s'en servir.** Quand le nom de la clé n'est connu qu'à l'exécution.
+
+**Questions d'entretien.**
+
+- *Quelle différence entre `{ key: 1 }` et `{ [key]: 1 }` ?* La première clé
+  s'appelle `key` ; la seconde porte la valeur de la variable `key`.
+- *Comment lire une clé qui contient un tiret ?* Avec des crochets :
+  `budget['income-2026']`.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -242,6 +263,7 @@ l'impose avec la règle `object-shorthand`.
 | Argument | Valeur donnée à une fonction au moment de l'appel |
 | Babel | Transpileur : traduit du JavaScript récent en JavaScript plus ancien |
 | Clé | Nom d'une propriété dans un objet |
+| Clé calculée | Clé écrite entre crochets, obtenue par un calcul |
 | Décomposition | `...valeur` : étale les éléments un par un (*spread*) |
 | ECMAScript | Norme du langage dont JavaScript est l'implémentation |
 | ES6 | Sixième édition de la norme, ou ES2015 |
