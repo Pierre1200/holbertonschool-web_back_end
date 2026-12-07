@@ -245,6 +245,10 @@ const budget = {
   [`income-${getCurrentYear()}`]: income, // clé 'income-2026' en 2026
   [`gdp-${getCurrentYear()}`]: gdp,       // clé 'gdp-2026'
 };
+
+const department = {
+  [departmentName]: employees, // clé : la valeur de departmentName
+};
 ```
 
 **Quand s'en servir.** Quand le nom de la clé n'est connu qu'à l'exécution.
