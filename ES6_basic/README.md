@@ -76,3 +76,4 @@ fournit de fichier `*.test.js`.
 | `4-rest-parameter.js` | Paramètre du reste : nombre d'arguments reçus |
 | `5-spread-operator.js` | Syntaxe de décomposition : fusion de deux tableaux et d'une chaîne |
 | `6-string-interpolation.js` | Gabarit de chaîne : insertion de variables dans un texte |
+| `7-getBudgetObject.js` | Objet : raccourci d'écriture des propriétés |

@@ -213,12 +213,35 @@ garder les apostrophes.
 - *Que peut-on mettre dans `${…}` ?* Toute expression : variable, propriété,
   calcul, appel de fonction.
 
+## Objets : raccourcis d'écriture
+
+**En bref.** Quand une propriété porte le même nom que la variable qui lui
+donne sa valeur, le nom s'écrit une seule fois.
+
+```js
+const budget = {
+  income,     // équivaut à income: income
+  gdp,        // équivaut à gdp: gdp
+  total: gdp, // noms différents : écriture complète
+};
+```
+
+**Quand s'en servir.** Dès que la clé et la variable ont le même nom ; ESLint
+l'impose avec la règle `object-shorthand`.
+
+**Questions d'entretien.**
+
+- *Le raccourci change-t-il l'objet obtenu ?* Non, seulement son écriture.
+- *Que se passe-t-il si la variable n'existe pas ?* `ReferenceError` : le
+  raccourci lit la variable de ce nom.
+
 ## Glossaire
 
 | Terme | Définition |
 | --- | --- |
 | Argument | Valeur donnée à une fonction au moment de l'appel |
 | Babel | Transpileur : traduit du JavaScript récent en JavaScript plus ancien |
+| Clé | Nom d'une propriété dans un objet |
 | Décomposition | `...valeur` : étale les éléments un par un (*spread*) |
 | ECMAScript | Norme du langage dont JavaScript est l'implémentation |
 | ES6 | Sixième édition de la norme, ou ES2015 |
@@ -234,6 +257,7 @@ garder les apostrophes.
 | Module ES | Format `import` / `export` d'ES6, à distinguer du `require` de Node |
 | npm | Gestionnaire de paquets de Node |
 | nvm | Gestionnaire de versions de Node : plusieurs versions cohabitent |
+| Objet | Ensemble de propriétés, chacune associant une clé à une valeur |
 | Paramètre | Nom prévu dans la définition d'une fonction pour recevoir un argument |
 | Paramètre du reste | `...nom` : rassemble les arguments restants dans un tableau (*rest*) |
 | Portée de bloc | Visibilité limitée au `{ … }` courant |
