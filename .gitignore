@@ -16,9 +16,13 @@ data/
 # Fichiers de test fournis par les énoncés, non versionnés
 pagination/*-main.py
 NoSQL/*-main.py
+ES6_basic/*-main.js
 
 # Environnement virtuel Python local, outillage de vérification
 .venv/
 
 # Jeu de données fourni par l'énoncé, non versionné
 pagination/Popular_Baby_Names.csv
+
+# Dépendances Node installées par npm
+ES6_basic/node_modules/
