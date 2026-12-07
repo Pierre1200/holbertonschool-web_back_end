@@ -256,6 +256,32 @@ const budget = {
 - *Comment lire une clé qui contient un tiret ?* Avec des crochets :
   `budget['income-2026']`.
 
+## Objets : méthodes
+
+**En bref.** Une méthode est une fonction rangée dans un objet. ES6 l'écrit
+sans `: function`.
+
+```js
+const fullBudget = {
+  ...budget,                   // copie les propriétés de l'objet budget
+  getIncomeInDollars(income) { // au lieu de getIncomeInDollars: function (income)
+    return `$${income}`;       // le premier $ est un symbole dollar
+  },
+};
+
+fullBudget.getIncomeInDollars(20); // '$20'
+```
+
+**Quand s'en servir.** Pour toute fonction définie dans un objet ; ESLint
+l'impose avec la règle `object-shorthand`.
+
+**Questions d'entretien.**
+
+- *Quelle différence entre fonction et méthode ?* Une méthode est une fonction
+  qui appartient à un objet : on l'appelle avec `objet.methode()`.
+- *Pourquoi pas une fonction fléchée ?* Elle n'a pas de `this` propre : elle ne
+  peut pas s'en servir pour lire les autres propriétés de l'objet.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -276,6 +302,7 @@ const budget = {
 | Itérable | Valeur que l'on peut parcourir élément par élément : tableau, chaîne |
 | Jest | Cadre de test JavaScript |
 | Liaison | Association entre un nom et sa valeur ; ce que `const` fige |
+| Méthode | Fonction rangée dans un objet, appelée avec `objet.methode()` |
 | Module ES | Format `import` / `export` d'ES6, à distinguer du `require` de Node |
 | npm | Gestionnaire de paquets de Node |
 | nvm | Gestionnaire de versions de Node : plusieurs versions cohabitent |
