@@ -282,6 +282,31 @@ l'impose avec la règle `object-shorthand`.
 - *Pourquoi pas une fonction fléchée ?* Elle n'a pas de `this` propre : elle ne
   peut pas s'en servir pour lire les autres propriétés de l'objet.
 
+## Boucle `for…of`
+
+**En bref.** Parcourt les **valeurs** d'un itérable, une par tour. `for…in`
+parcourt les **clés** : sur un tableau, les indices.
+
+```js
+const newArray = [];                   // tableau résultat, vide au départ
+
+for (const value of array) {           // value : un élément à chaque tour
+  newArray.push(appendString + value); // ajout à la fin du résultat
+}
+```
+
+**Quand s'en servir.** Pour parcourir un tableau ou une chaîne quand on a
+besoin des valeurs.
+
+**Questions d'entretien.**
+
+- *Quelle différence entre `for…in` et `for…of` ?* Sur `['a', 'b']`, `in` donne
+  `'0'` et `'1'`, `of` donne `'a'` et `'b'`.
+- *Pourquoi `const` dans la boucle ?* Chaque tour crée une nouvelle variable,
+  jamais réaffectée pendant ce tour.
+- *Peut-on parcourir un objet simple avec `for…of` ?* Non, il n'est pas
+  itérable : `TypeError`.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -298,6 +323,7 @@ l'impose avec la règle `object-shorthand`.
 | Fonction fléchée | Fonction écrite avec `=>`, sans `this` propre |
 | Gabarit de chaîne | Texte entre accents graves, avec insertions `${…}` (*template literal*) |
 | Hoisting | Remontée d'une déclaration en tête de portée ; `var` vaut alors `undefined`, `let` et `const` sont remontés mais illisibles jusqu'à leur ligne |
+| Indice | Position d'un élément dans un tableau, à partir de 0 |
 | Interpolation | Remplacement de `${…}` par sa valeur dans un texte |
 | Itérable | Valeur que l'on peut parcourir élément par élément : tableau, chaîne |
 | Jest | Cadre de test JavaScript |

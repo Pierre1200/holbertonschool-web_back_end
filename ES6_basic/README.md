@@ -79,3 +79,4 @@ fournit de fichier `*.test.js`.
 | `7-getBudgetObject.js` | Objet : raccourci d'écriture des propriétés |
 | `8-getBudgetCurrentYear.js` | Objet : clés calculées à partir de l'année en cours |
 | `9-getFullBudget.js` | Objet : écriture raccourcie des méthodes |
+| `10-loops.js` | Boucle `for…of` : préfixe ajouté à chaque valeur d'un tableau |
