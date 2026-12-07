@@ -162,18 +162,46 @@ returnHowManyArguments();                // 0 : args est un tableau vide
 - *Quelle différence avec `arguments` ?* `arguments` n'est pas un vrai tableau
   et n'existe pas dans une fonction fléchée.
 
+## Décomposition (*spread*)
+
+**En bref.** `...valeur`, dans un tableau ou dans un appel de fonction, étale
+les éléments un par un. C'est l'inverse du paramètre du reste.
+
+```js
+function concatArrays(array1, array2, string) {
+  return [...array1, ...array2, ...string]; // un seul tableau, tout à plat
+}
+
+concatArrays(['a', 'b'], ['c'], 'Hi'); // ['a', 'b', 'c', 'H', 'i']
+const copy = [...array1];              // copie : array1 reste intact
+Math.max(...[3, 9, 4]);                // 9 : équivaut à Math.max(3, 9, 4)
+```
+
+**Quand s'en servir.** Pour fusionner ou copier des tableaux, ou passer un
+tableau à une fonction qui attend des arguments séparés.
+
+**Questions d'entretien.**
+
+- *Quelle différence entre rest et spread ?* Rest rassemble des arguments dans
+  un tableau (définition de fonction) ; spread étale un tableau (utilisation).
+- *Pourquoi une chaîne se décompose-t-elle en lettres ?* Elle est itérable :
+  on peut la parcourir caractère par caractère.
+- *Les tableaux de départ sont-ils modifiés ?* Non, un nouveau est créé.
+
 ## Glossaire
 
 | Terme | Définition |
 | --- | --- |
 | Argument | Valeur donnée à une fonction au moment de l'appel |
 | Babel | Transpileur : traduit du JavaScript récent en JavaScript plus ancien |
+| Décomposition | `...valeur` : étale les éléments un par un (*spread*) |
 | ECMAScript | Norme du langage dont JavaScript est l'implémentation |
 | ES6 | Sixième édition de la norme, ou ES2015 |
 | ESLint | Analyseur statique : signale les écarts aux règles de style et d'erreur |
 | Fonction anonyme | Fonction sans nom, rangée dans une variable ou une propriété |
 | Fonction fléchée | Fonction écrite avec `=>`, sans `this` propre |
 | Hoisting | Remontée d'une déclaration en tête de portée ; `var` vaut alors `undefined`, `let` et `const` sont remontés mais illisibles jusqu'à leur ligne |
+| Itérable | Valeur que l'on peut parcourir élément par élément : tableau, chaîne |
 | Jest | Cadre de test JavaScript |
 | Liaison | Association entre un nom et sa valeur ; ce que `const` fige |
 | Module ES | Format `import` / `export` d'ES6, à distinguer du `require` de Node |
