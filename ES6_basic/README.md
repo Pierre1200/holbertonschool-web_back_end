@@ -75,3 +75,4 @@ fournit de fichier `*.test.js`.
 | `3-default-parameter.js` | Valeurs par défaut des paramètres |
 | `4-rest-parameter.js` | Paramètre du reste : nombre d'arguments reçus |
 | `5-spread-operator.js` | Syntaxe de décomposition : fusion de deux tableaux et d'une chaîne |
+| `6-string-interpolation.js` | Gabarit de chaîne : insertion de variables dans un texte |

@@ -188,6 +188,31 @@ tableau à une fonction qui attend des arguments séparés.
   on peut la parcourir caractère par caractère.
 - *Les tableaux de départ sont-ils modifiés ?* Non, un nouveau est créé.
 
+## Gabarits de chaîne
+
+**En bref.** Une chaîne entre accents graves, où `${…}` insère la valeur d'une
+variable ou d'un calcul. Remplace les `+` entre morceaux de texte.
+
+```js
+const year = 2017;
+const budget = { income: '$119,868' };
+
+`As of ${year}, income of ${budget.income}.` // variable, propriété d'objet
+`Total : ${1 + 2}`                           // calcul : 'Total : 3'
+```
+
+**Quand s'en servir.** Dès qu'un texte contient une variable. Sans variable,
+garder les apostrophes.
+
+**Questions d'entretien.**
+
+- *Que se passe-t-il avec des apostrophes ?* `'${year}'` reste écrit tel quel :
+  seuls les accents graves déclenchent l'insertion.
+- *Que fait un retour à la ligne dans le gabarit ?* Il se retrouve dans le
+  texte produit.
+- *Que peut-on mettre dans `${…}` ?* Toute expression : variable, propriété,
+  calcul, appel de fonction.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -200,7 +225,9 @@ tableau à une fonction qui attend des arguments séparés.
 | ESLint | Analyseur statique : signale les écarts aux règles de style et d'erreur |
 | Fonction anonyme | Fonction sans nom, rangée dans une variable ou une propriété |
 | Fonction fléchée | Fonction écrite avec `=>`, sans `this` propre |
+| Gabarit de chaîne | Texte entre accents graves, avec insertions `${…}` (*template literal*) |
 | Hoisting | Remontée d'une déclaration en tête de portée ; `var` vaut alors `undefined`, `let` et `const` sont remontés mais illisibles jusqu'à leur ligne |
+| Interpolation | Remplacement de `${…}` par sa valeur dans un texte |
 | Itérable | Valeur que l'on peut parcourir élément par élément : tableau, chaîne |
 | Jest | Cadre de test JavaScript |
 | Liaison | Association entre un nom et sa valeur ; ce que `const` fige |
