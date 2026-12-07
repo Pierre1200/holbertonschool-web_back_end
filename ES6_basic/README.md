@@ -70,3 +70,4 @@ fournit de fichier `*.test.js`.
 | Fichier | Objet |
 | --- | --- |
 | `0-constants.js` | Déclarations `const` et `let` à la place de `var` |
+| `1-block-scoped.js` | Portée de bloc : des déclarations internes qui n'écrasent plus celles de la fonction |

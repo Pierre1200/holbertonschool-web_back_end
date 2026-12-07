@@ -46,6 +46,46 @@ list = [4];           // TypeError: Assignment to constant variable
 - *Pourquoi préférer `const` ?* La déclaration dit au lecteur que la valeur ne
   bougera plus, et le moteur comme le linter peuvent le vérifier.
 
+## Portée de bloc et masquage
+
+**En bref.** `var` a une portée de fonction : une seconde déclaration dans un
+`if` désigne la même variable et écrase sa valeur. `let` et `const` s'arrêtent
+aux accolades : une déclaration interne crée une variable distincte qui
+**masque** (*shadowing*) celle du dessus, sans y toucher.
+
+```js
+function withVar(flag) {
+  var task = false;        // une seule variable pour toute la fonction
+  if (flag) {
+    var task = true;       // même variable : écrasée
+  }
+  return task;             // true quand flag vaut true
+}
+
+function withConst(flag) {
+  const task = false;      // variable de la fonction
+  if (flag) {
+    const task = true;     // autre variable, vivante dans le bloc seulement
+  }
+  return task;             // toujours false
+}
+```
+
+**Quand s'en servir.** Déclarer au plus près de l'usage, dans le bloc qui en a
+besoin. Le masquage volontaire reste rare : deux variables du même nom dans une
+même fonction se lisent mal.
+
+**Questions d'entretien.**
+
+- *Que change le passage de `var` à `const` dans un `if` ?* La déclaration
+  interne cesse de désigner la variable extérieure : elle en crée une nouvelle,
+  détruite à la sortie du bloc.
+- *Le masquage est-il une erreur ?* Non, c'est le comportement normal des
+  portées imbriquées. La règle ESLint `no-shadow` le signale quand même, d'où
+  son `'no-shadow': 'off'` dans la configuration de ce projet.
+- *Un bloc, c'est quoi exactement ?* Toute paire d'accolades : corps de `if`,
+  de boucle, de `try`, ou accolades posées seules.
+
 ## Glossaire
 
 | Terme | Définition |
@@ -61,4 +101,5 @@ list = [4];           // TypeError: Assignment to constant variable
 | npm | Gestionnaire de paquets de Node |
 | nvm | Gestionnaire de versions de Node : plusieurs versions cohabitent |
 | Portée de bloc | Visibilité limitée au `{ … }` courant |
+| Shadowing | Masquage : une déclaration interne cache une variable de même nom déclarée plus haut |
 | Transpileur | Traducteur d'un langage vers le même langage, version différente |
