@@ -1,336 +1,238 @@
-# Fiche — ES6 basic
+# ES6 basic — fiche
 
-JavaScript, nouveautés d'ECMAScript 2015. Dossier `ES6_basic/`.
+Une section par notion du projet : ce que c'est, la syntaxe tirée des
+tâches, quand s'en servir, et les questions qu'on peut te poser. Le cours
+complet est dans `docs/course-es6-basic.md`.
 
-## Commandes d'usage
+## Commandes
 
-| Commande | Effet |
+Depuis `ES6_basic/`, sauf mention contraire.
+
+| But | Commande |
 | --- | --- |
-| `nvm use` | Bascule le terminal sur la version de `.nvmrc` (Node 20.15.1) |
-| `npm install` | Installe les dépendances de `package.json` dans `node_modules/` |
-| `npm run dev <fichier>` | Exécute un fichier via Babel (`npx babel-node`) |
-| `npm run lint <fichier>` | Analyse un fichier avec ESLint |
-| `npm test` | Exécute les tests Jest ; échoue tant qu'aucune tâche n'en fournit |
-| `npm run full-test` | `eslint [0-9]*.js && jest` ; le motif attrape les `N-main.js` de l'énoncé, qu'ESLint refuse |
+| Passer sur Node 20 (à chaque nouveau terminal) | `nvm use` |
+| Installer les dépendances | `npm install` |
+| Lancer le test d'une tâche | `npm run dev 0-main.js` |
+| Contrôler une tâche avec ESLint | `npm run lint 0-constants.js` |
+| Régénérer la fiche en PDF (depuis la racine) | `./scripts/build-cheatsheet-pdf.py docs/cheatsheet-es6-basic.md` |
 
-## Déclarations : `const` et `let`
+## Vue d'ensemble des tâches
 
-**En bref.** ES6 remplace `var` par deux déclarations à portée de bloc.
-`const` interdit de réaffecter le nom, `let` l'autorise. La règle de style
-`airbnb-base` est `const` par défaut, `let` seulement si la valeur change ;
-`var` est refusé par la règle `no-var`.
+| Tâche | Fichier | Instruction clé |
+| --- | --- | --- |
+| 0 | `0-constants.js` | `const task = …` et `let combination = …` |
+| 1 | `1-block-scoped.js` | `const` dans le `if`, au lieu de `var` |
+| 2 | `2-arrow.js` | `(newNeighborhood) => { … }` |
+| 3 | `3-default-parameter.js` | `expansion1989 = 89` dans les paramètres |
+| 4 | `4-rest-parameter.js` | `(...args)` puis `args.length` |
+| 5 | `5-spread-operator.js` | `[...array1, ...array2, ...string]` |
+| 6 | `6-string-interpolation.js` | `${year}` entre accents graves |
+| 7 | `7-getBudgetObject.js` | `{ income, gdp, capita }` |
+| 8 | `8-getBudgetCurrentYear.js` | `[clé calculée]: income` |
+| 9 | `9-getFullBudget.js` | `getIncomeInDollars(income) { … }` |
+| 10 | `10-loops.js` | `for (const value of array)` |
+| 11 | `11-createEmployeesObject.js` | `{ [departmentName]: employees }` |
+| 12 | `12-createReportObject.js` | `Object.keys(employeesList).length` |
+
+## Correspondances avant ES6 et ES6
+
+| Besoin | Avant ES6 | ES6 |
+| --- | --- | --- |
+| Déclarer une variable | `var x = 1` | `const x = 1`, ou `let` si elle change |
+| Garder le `this` extérieur | `var self = this` | fonction fléchée |
+| Valeur par défaut | `if (x === undefined) { x = 89; }` | `(x = 89)` |
+| Nombre d'arguments libre | `arguments` | `(...args)` |
+| Fusionner des tableaux | `a.concat(b)` | `[...a, ...b]` |
+| Insérer une variable dans un texte | `'As of ' + year` | `As of ${year}` entre accents graves |
+| Propriété du même nom | `{ income: income }` | `{ income }` |
+| Clé variable | `o[key] = 1` après `o = {}` | `{ [key]: 1 }` |
+| Méthode | `{ m: function () { … } }` | `{ m() { … } }` |
+| Parcourir des valeurs | `for…in` puis `array[idx]` | `for…of` |
+
+## 1. ES6
+
+**En bref.** ECMAScript est la norme du langage JavaScript. ES6, ou ES2015,
+est sa sixième édition, publiée en 2015 : elle apporte la plupart des
+écritures de cette fiche.
 
 ```js
-const task = 'I prefer const when I can.'; // affecté une fois, jamais réaffecté
-let combination = 'But sometimes let';      // réaffecté juste après
-combination += getLast();                   // d'où let et non const
+export default function f() {}  // export par défaut : un seul par fichier
+import f from './file.js';      // import sans accolades, nom libre
+
+export function g() {}          // export nommé : autant qu'on veut
+import { g } from './file.js';  // import avec accolades, nom imposé
 ```
 
+**Questions**
+
+- *À quoi sert Babel ici ?* — À traduire les `import` et `export` en `require`,
+  que Node comprend sans configuration.
+- *Et ESLint ?* — Un linter : il lit le code sans l'exécuter et signale les
+  erreurs et les écarts de style.
+
+## 2. `const`, `let` et portée de bloc — tâches 0 et 1
+
+**En bref.** `const` interdit de réaffecter le nom, `let` l'autorise. Les deux
+n'existent que dans leur bloc `{ … }`, alors que `var` existe dans toute la
+fonction.
+
 ```js
-const list = [1, 2];  // le nom est figé
-list.push(3);         // le contenu, non : accepté
-list = [4];           // TypeError: Assignment to constant variable
+const task = 'I prefer const'; // jamais réaffecté
+let combination = 'But let';   // réaffecté juste après
+combination += ' is okay';     // d'où let
+
+if (trueOrFalse) {
+  const task = true;           // autre variable : masque celle du dessus
+}                              // détruite ici, la première est intacte
 ```
 
-**Quand s'en servir.** Toujours `const` à la première écriture ; passer à
-`let` au moment où le code réaffecte la variable. `var` ne sert plus.
+**Quand s'en servir.** `const` par défaut, `let` si la valeur change, jamais
+`var`.
 
-**Questions d'entretien.**
+**Questions**
 
-- *`const` rend-il la valeur immuable ?* Non, seulement la liaison : le nom ne
-  peut plus pointer ailleurs, mais un objet ou un tableau reste modifiable.
-- *Quelle portée pour `var` ?* La fonction entière, et la déclaration est
-  remontée en tête de fonction (*hoisting*) avec la valeur `undefined`. `let`
-  et `const` s'arrêtent au bloc `{ … }` et lèvent une erreur si on les lit
-  avant leur déclaration.
-- *Pourquoi préférer `const` ?* La déclaration dit au lecteur que la valeur ne
-  bougera plus, et le moteur comme le linter peuvent le vérifier.
+- *`const` rend-il la valeur immuable ?* — Non : le nom est figé, mais on peut
+  modifier le contenu d'un tableau ou d'un objet.
+- *Qu'est-ce que le hoisting ?* — La remontée des déclarations en tête de
+  portée. Lue trop tôt, `var` vaut `undefined` ; `let` et `const` lèvent
+  `ReferenceError`.
+- *Pourquoi `var` écrasait-il la valeur à la tâche 1 ?* — Dans le `if`, `var`
+  désigne la même variable que dans la fonction.
 
-## Portée de bloc et masquage
+## 3. Fonctions fléchées — tâche 2
 
-**En bref.** `var` a une portée de fonction : une seconde déclaration dans un
-`if` désigne la même variable et écrase sa valeur. `let` et `const` s'arrêtent
-aux accolades : une déclaration interne crée une variable distincte qui
-**masque** (*shadowing*) celle du dessus, sans y toucher.
+**En bref.** Écriture courte d'une fonction anonyme. Elle n'a pas de `this`
+propre : elle garde celui du code qui l'entoure.
 
 ```js
-function withVar(flag) {
-  var task = false;        // une seule variable pour toute la fonction
-  if (flag) {
-    var task = true;       // même variable : écrasée
-  }
-  return task;             // true quand flag vaut true
-}
-
-function withConst(flag) {
-  const task = false;      // variable de la fonction
-  if (flag) {
-    const task = true;     // autre variable, vivante dans le bloc seulement
-  }
-  return task;             // toujours false
-}
-```
-
-**Quand s'en servir.** Déclarer au plus près de l'usage, dans le bloc qui en a
-besoin. Le masquage volontaire reste rare : deux variables du même nom dans une
-même fonction se lisent mal.
-
-**Questions d'entretien.**
-
-- *Que change le passage de `var` à `const` dans un `if` ?* La déclaration
-  interne cesse de désigner la variable extérieure : elle en crée une nouvelle,
-  détruite à la sortie du bloc.
-- *Le masquage est-il une erreur ?* Non, c'est le comportement normal des
-  portées imbriquées. La règle ESLint `no-shadow` le signale quand même, d'où
-  son `'no-shadow': 'off'` dans la configuration de ce projet.
-- *Un bloc, c'est quoi exactement ?* Toute paire d'accolades : corps de `if`,
-  de boucle, de `try`, ou accolades posées seules.
-
-## Fonctions fléchées
-
-**En bref.** Écriture courte d'une fonction anonyme : `(paramètres) => corps`.
-Elle n'a pas de `this` propre : elle garde celui du code où elle est écrite.
-
-```js
-this.addNeighborhood = (newNeighborhood) => { // paramètre, flèche, corps
-  this.sanFranciscoNeighborhoods.push(newNeighborhood); // this de l'extérieur
-  return this.sanFranciscoNeighborhoods; // return obligatoire avec des accolades
+this.addNeighborhood = (newNeighborhood) => {           // paramètre, flèche
+  this.sanFranciscoNeighborhoods.push(newNeighborhood); // this extérieur
+  return this.sanFranciscoNeighborhoods;                // accolades : return
 };
 
-const double = (x) => x * 2; // sans accolades : le résultat est renvoyé
+const double = (x) => x * 2; // sans accolades : résultat renvoyé
 ```
 
-**Quand s'en servir.** Pour une fonction passée en argument ou imbriquée dans
-une autre. Pas pour un constructeur, appelé avec `new`.
+**Quand s'en servir.** Pour une fonction passée en argument ou imbriquée. Ni
+pour un constructeur, ni pour une méthode qui utilise `this`.
 
-**Questions d'entretien.**
+**Questions**
 
-- *Pourquoi `self = this` disparaît-il ?* Il servait à mémoriser le `this`
-  extérieur ; la fonction fléchée le garde d'elle-même.
-- *Peut-on appeler une fonction fléchée avec `new` ?* Non :
-  `TypeError: F is not a constructor`.
-- *Quand le `return` est-il facultatif ?* Quand le corps est une seule
-  expression, sans accolades.
+- *Pourquoi `self = this` disparaît-il ?* — La fonction fléchée garde
+  d'elle-même le `this` extérieur.
+- *Peut-on l'appeler avec `new` ?* — Non : `TypeError: F is not a constructor`.
 
-## Paramètres par défaut
+## 4. Paramètres par défaut et paramètre du reste — tâches 3 et 4
 
-**En bref.** Une valeur écrite après `=` dans la liste des paramètres. Elle
-sert quand l'argument est absent ou vaut `undefined`.
+**En bref.** `nom = valeur` sert quand l'argument est absent ou `undefined`.
+`...nom`, en dernier, rassemble les arguments restants dans un tableau.
 
 ```js
-// expansion1989 vaut 89 et expansion2019 vaut 19 s'ils ne sont pas fournis
 function getSumOfHoods(initialNumber, expansion1989 = 89, expansion2019 = 19) {
   return initialNumber + expansion1989 + expansion2019;
 }
+getSumOfHoods(34);    // 34 + 89 + 19 = 142
+getSumOfHoods(34, 3); // 34 + 3 + 19 = 56
 
-getSumOfHoods(34);               // 34 + 89 + 19 = 142
-getSumOfHoods(34, 3);            // 34 + 3 + 19 = 56
-getSumOfHoods(34, undefined, 4); // 34 + 89 + 4 = 127
-```
-
-**Quand s'en servir.** Pour un argument facultatif. Le placer en fin de liste,
-pour pouvoir l'omettre à l'appel.
-
-**Questions d'entretien.**
-
-- *`null` déclenche-t-il la valeur par défaut ?* Non, seul `undefined` le fait,
-  que l'argument soit absent ou passé explicitement.
-- *Et `0` ?* Non plus : c'est une valeur comme une autre.
-- *Comment sauter un paramètre du milieu ?* En passant `undefined` à sa place.
-
-## Paramètre du reste (*rest*)
-
-**En bref.** `...nom`, en dernier dans la liste des paramètres, rassemble tous
-les arguments restants dans un tableau.
-
-```js
 function returnHowManyArguments(...args) { // args : tableau des arguments
-  return args.length;                      // nombre d'éléments du tableau
+  return args.length;
 }
-
-returnHowManyArguments('one', 'two', 3); // 3
-returnHowManyArguments();                // 0 : args est un tableau vide
 ```
 
-**Quand s'en servir.** Quand le nombre d'arguments n'est pas connu d'avance.
+**Quand s'en servir.** Défaut : argument facultatif. Reste : nombre
+d'arguments inconnu.
 
-**Questions d'entretien.**
+**Questions**
 
-- *Où placer le paramètre du reste ?* En dernier, sinon `SyntaxError: Rest
-  parameter must be last formal parameter`.
-- *Que vaut-il sans argument ?* Un tableau vide, jamais `undefined`.
-- *Quelle différence avec `arguments` ?* `arguments` n'est pas un vrai tableau
-  et n'existe pas dans une fonction fléchée.
+- *`null` ou `0` déclenchent-ils la valeur par défaut ?* — Non, seul
+  `undefined` le fait.
+- *Que vaut `args` sans argument ?* — `[]`, un tableau vide.
 
-## Décomposition (*spread*)
+## 5. Décomposition (*spread*) — tâche 5
 
-**En bref.** `...valeur`, dans un tableau ou dans un appel de fonction, étale
-les éléments un par un. C'est l'inverse du paramètre du reste.
+**En bref.** `...valeur` étale les éléments un par un. C'est l'inverse du
+paramètre du reste.
 
 ```js
-function concatArrays(array1, array2, string) {
-  return [...array1, ...array2, ...string]; // un seul tableau, tout à plat
-}
-
-concatArrays(['a', 'b'], ['c'], 'Hi'); // ['a', 'b', 'c', 'H', 'i']
-const copy = [...array1];              // copie : array1 reste intact
-Math.max(...[3, 9, 4]);                // 9 : équivaut à Math.max(3, 9, 4)
+[...array1, ...array2, ...string] // un seul tableau, le texte lettre par lettre
+const copy = [...array1];         // copie : array1 reste intact
+const full = { ...budget, year }; // copie les propriétés d'un objet
 ```
 
-**Quand s'en servir.** Pour fusionner ou copier des tableaux, ou passer un
-tableau à une fonction qui attend des arguments séparés.
+**Quand s'en servir.** Pour fusionner ou copier des tableaux et des objets.
 
-**Questions d'entretien.**
+**Questions**
 
-- *Quelle différence entre rest et spread ?* Rest rassemble des arguments dans
-  un tableau (définition de fonction) ; spread étale un tableau (utilisation).
-- *Pourquoi une chaîne se décompose-t-elle en lettres ?* Elle est itérable :
-  on peut la parcourir caractère par caractère.
-- *Les tableaux de départ sont-ils modifiés ?* Non, un nouveau est créé.
+- *Quelle différence entre rest et spread ?* — Rest rassemble, dans les
+  paramètres d'une fonction ; spread étale, dans un tableau, un objet ou un
+  appel.
+- *Pourquoi un texte s'étale-t-il en lettres ?* — Il est itérable.
 
-## Gabarits de chaîne
+## 6. Gabarits de chaîne — tâche 6
 
-**En bref.** Une chaîne entre accents graves, où `${…}` insère la valeur d'une
-variable ou d'un calcul. Remplace les `+` entre morceaux de texte.
+**En bref.** Un texte entre accents graves, où `${…}` insère une valeur.
 
 ```js
-const year = 2017;
-const budget = { income: '$119,868' };
-
 `As of ${year}, income of ${budget.income}.` // variable, propriété d'objet
-`Total : ${1 + 2}`                           // calcul : 'Total : 3'
+`$${income}`                                 // premier $ : symbole dollar
 ```
 
-**Quand s'en servir.** Dès qu'un texte contient une variable. Sans variable,
-garder les apostrophes.
+**Quand s'en servir.** Dès qu'un texte contient une variable.
 
-**Questions d'entretien.**
+**Questions**
 
-- *Que se passe-t-il avec des apostrophes ?* `'${year}'` reste écrit tel quel :
-  seuls les accents graves déclenchent l'insertion.
-- *Que fait un retour à la ligne dans le gabarit ?* Il se retrouve dans le
-  texte produit.
-- *Que peut-on mettre dans `${…}` ?* Toute expression : variable, propriété,
-  calcul, appel de fonction.
+- *Et avec des apostrophes ?* — `${year}` reste écrit tel quel.
+- *Et un retour à la ligne dans le gabarit ?* — Il apparaît dans le texte.
 
-## Objets : raccourcis d'écriture
+## 7. Objets — tâches 7, 8, 9, 11 et 12
 
-**En bref.** Quand une propriété porte le même nom que la variable qui lui
-donne sa valeur, le nom s'écrit une seule fois.
+**En bref.** ES6 raccourcit l'écriture des objets : propriété du même nom que
+sa variable, clé calculée entre crochets, méthode sans `: function`.
 
 ```js
 const budget = {
-  income,     // équivaut à income: income
-  gdp,        // équivaut à gdp: gdp
-  total: gdp, // noms différents : écriture complète
-};
-```
-
-**Quand s'en servir.** Dès que la clé et la variable ont le même nom ; ESLint
-l'impose avec la règle `object-shorthand`.
-
-**Questions d'entretien.**
-
-- *Le raccourci change-t-il l'objet obtenu ?* Non, seulement son écriture.
-- *Que se passe-t-il si la variable n'existe pas ?* `ReferenceError` : le
-  raccourci lit la variable de ce nom.
-
-## Objets : clés calculées
-
-**En bref.** Entre crochets, la clé d'une propriété est le résultat d'un
-calcul. L'objet se crée en une fois, sans partir d'un objet vide.
-
-```js
-const budget = {
-  [`income-${getCurrentYear()}`]: income, // clé 'income-2026' en 2026
-  [`gdp-${getCurrentYear()}`]: gdp,       // clé 'gdp-2026'
-};
-
-const department = {
-  [departmentName]: employees, // clé : la valeur de departmentName
-};
-```
-
-**Quand s'en servir.** Quand le nom de la clé n'est connu qu'à l'exécution.
-
-**Questions d'entretien.**
-
-- *Quelle différence entre `{ key: 1 }` et `{ [key]: 1 }` ?* La première clé
-  s'appelle `key` ; la seconde porte la valeur de la variable `key`.
-- *Comment lire une clé qui contient un tiret ?* Avec des crochets :
-  `budget['income-2026']`.
-
-## Objets : méthodes
-
-**En bref.** Une méthode est une fonction rangée dans un objet. ES6 l'écrit
-sans `: function`.
-
-```js
-const fullBudget = {
-  ...budget,                   // copie les propriétés de l'objet budget
-  getIncomeInDollars(income) { // au lieu de getIncomeInDollars: function (income)
-    return `$${income}`;       // le premier $ est un symbole dollar
+  income,                                 // équivaut à income: income
+  [`gdp-${getCurrentYear()}`]: gdp,       // clé calculée : 'gdp-2026' en 2026
+  getIncomeInDollars(income) {            // méthode
+    return `$${income}`;
   },
 };
 
-fullBudget.getIncomeInDollars(20); // '$20'
+Object.keys(employees).length; // nombre de clés : un objet n'a pas de length
 ```
 
-**Quand s'en servir.** Pour toute fonction définie dans un objet ; ESLint
-l'impose avec la règle `object-shorthand`.
+**Quand s'en servir.** Toujours ; ESLint l'impose avec `object-shorthand`.
 
-**Questions d'entretien.**
+**Questions**
 
-- *Quelle différence entre fonction et méthode ?* Une méthode est une fonction
-  qui appartient à un objet : on l'appelle avec `objet.methode()`.
-- *Pourquoi pas une fonction fléchée ?* Elle n'a pas de `this` propre : elle ne
-  peut pas s'en servir pour lire les autres propriétés de l'objet.
+- *Quelle différence entre `{ key: 1 }` et `{ [key]: 1 }` ?* — La première clé
+  s'appelle `key` ; la seconde porte la valeur de la variable `key`.
+- *Comment lire une clé qui contient un tiret ?* — `budget['gdp-2026']`.
+- *Qu'est-ce qu'une méthode ?* — Une fonction rangée dans un objet, appelée
+  avec `objet.methode()`.
 
-## Compter les clés d'un objet
+## 8. Itérables et `for…of` — tâche 10
 
-**En bref.** Un objet n'a pas de `.length`. `Object.keys` renvoie le tableau de
-ses clés, dont on lit la longueur.
-
-```js
-const employees = { engineering: ['Bob', 'Jane'], marketing: ['Sylvie'] };
-
-Object.keys(employees);        // ['engineering', 'marketing']
-Object.keys(employees).length; // 2
-```
-
-**Quand s'en servir.** Pour compter ou parcourir les propriétés d'un objet.
-
-**Questions d'entretien.**
-
-- *Que vaut `employees.length` ?* `undefined` : aucune propriété de l'objet ne
-  porte ce nom.
-- *Comment parcourir un objet avec `for…of` ?* En parcourant le tableau
-  `Object.keys(objet)`, qui est itérable.
-
-## Boucle `for…of`
-
-**En bref.** Parcourt les **valeurs** d'un itérable, une par tour. `for…in`
-parcourt les **clés** : sur un tableau, les indices.
+**En bref.** Un itérable se parcourt élément par élément : tableau, texte.
+`for…of` en donne les valeurs ; `for…in` donne les clés.
 
 ```js
-const newArray = [];                   // tableau résultat, vide au départ
-
-for (const value of array) {           // value : un élément à chaque tour
-  newArray.push(appendString + value); // ajout à la fin du résultat
+const newArray = [];                   // tableau résultat
+for (const value of array) {           // un élément par tour
+  newArray.push(appendString + value); // ajout à la fin
 }
 ```
 
-**Quand s'en servir.** Pour parcourir un tableau ou une chaîne quand on a
-besoin des valeurs.
+**Quand s'en servir.** Pour parcourir les valeurs d'un tableau ou d'un texte.
 
-**Questions d'entretien.**
+**Questions**
 
-- *Quelle différence entre `for…in` et `for…of` ?* Sur `['a', 'b']`, `in` donne
-  `'0'` et `'1'`, `of` donne `'a'` et `'b'`.
-- *Pourquoi `const` dans la boucle ?* Chaque tour crée une nouvelle variable,
-  jamais réaffectée pendant ce tour.
-- *Peut-on parcourir un objet simple avec `for…of` ?* Non, il n'est pas
-  itérable : `TypeError`.
+- *Que donnent `in` et `of` sur `['a', 'b']` ?* — `in` : `'0'`, `'1'` ; `of` :
+  `'a'`, `'b'`.
+- *Qu'est-ce qu'un itérateur ?* — L'objet qui avance dans l'itérable : chaque
+  appel de `next()` renvoie `{ value, done }`.
+- *Peut-on parcourir un objet simple avec `for…of` ?* — Non, il n'est pas
+  itérable. On parcourt `Object.keys(objet)`.
 
 ## Glossaire
 
@@ -340,28 +242,27 @@ besoin des valeurs.
 | Babel | Transpileur : traduit du JavaScript récent en JavaScript plus ancien |
 | Clé | Nom d'une propriété dans un objet |
 | Clé calculée | Clé écrite entre crochets, obtenue par un calcul |
+| Constructeur | Fonction appelée avec `new` pour fabriquer un objet |
 | Décomposition | `...valeur` : étale les éléments un par un (*spread*) |
-| ECMAScript | Norme du langage dont JavaScript est l'implémentation |
+| ECMAScript | Norme du langage JavaScript |
 | ES6 | Sixième édition de la norme, ou ES2015 |
-| ESLint | Analyseur statique : signale les écarts aux règles de style et d'erreur |
+| ESLint | Linter : signale les erreurs et les écarts de style sans exécuter le code |
 | Fonction anonyme | Fonction sans nom, rangée dans une variable ou une propriété |
 | Fonction fléchée | Fonction écrite avec `=>`, sans `this` propre |
 | Gabarit de chaîne | Texte entre accents graves, avec insertions `${…}` (*template literal*) |
-| Hoisting | Remontée d'une déclaration en tête de portée ; `var` vaut alors `undefined`, `let` et `const` sont remontés mais illisibles jusqu'à leur ligne |
+| Hoisting | Remontée des déclarations en tête de portée |
 | Indice | Position d'un élément dans un tableau, à partir de 0 |
 | Interpolation | Remplacement de `${…}` par sa valeur dans un texte |
-| Itérable | Valeur que l'on peut parcourir élément par élément : tableau, chaîne |
-| Jest | Cadre de test JavaScript |
-| Liaison | Association entre un nom et sa valeur ; ce que `const` fige |
-| Méthode | Fonction rangée dans un objet, appelée avec `objet.methode()` |
-| Module ES | Format `import` / `export` d'ES6, à distinguer du `require` de Node |
+| Itérable | Valeur que l'on peut parcourir élément par élément |
+| Itérateur | Objet qui avance dans un itérable, avec `next()` |
+| Masquage | Variable interne qui cache une variable de même nom (*shadowing*) |
+| Méthode | Fonction rangée dans un objet |
+| Module ES | Fichier qui partage son code avec `import` et `export` |
 | npm | Gestionnaire de paquets de Node |
-| nvm | Gestionnaire de versions de Node : plusieurs versions cohabitent |
+| nvm | Gestionnaire de versions de Node |
 | Objet | Ensemble de propriétés, chacune associant une clé à une valeur |
-| Paramètre | Nom prévu dans la définition d'une fonction pour recevoir un argument |
+| Paramètre | Nom prévu dans une fonction pour recevoir un argument |
 | Paramètre du reste | `...nom` : rassemble les arguments restants dans un tableau (*rest*) |
-| Portée de bloc | Visibilité limitée au `{ … }` courant |
-| Shadowing | Masquage : une déclaration interne cache une variable de même nom déclarée plus haut |
+| Portée | Zone du code où une variable existe |
 | `this` | Objet sur lequel travaille la fonction en cours |
-| Transpileur | Traducteur d'un langage vers le même langage, version différente |
 | `undefined` | Valeur d'une variable ou d'un paramètre qui n'a rien reçu |
