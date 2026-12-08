@@ -261,6 +261,28 @@ de texte.
 - *Pourquoi pas de `get`, comme pour `toStringTag` ?* — C'est une méthode : elle
   reçoit un argument.
 
+## 9. Hoisting
+
+**En bref.** Le hoisting (« hissage ») est le repérage des déclarations avant
+l'exécution. Une `function` est utilisable avant sa déclaration ; une `class`,
+comme `const` et `let`, seulement après.
+
+```js
+new HolbertonClass(2019, 'San Francisco'); // ReferenceError : trop tôt
+class HolbertonClass { }
+new HolbertonClass(2019, 'San Francisco'); // correct
+```
+
+**Quand s'en servir.** Rien à écrire : déclarer les classes en haut du fichier,
+créer les objets ensuite.
+
+**Questions**
+
+- *Une classe est-elle hissée ?* — Sa déclaration est repérée, mais elle reste
+  inaccessible jusqu'à sa ligne : `Cannot access … before initialization`.
+- *Et une fonction ?* — Une `function` est hissée entièrement : on peut
+  l'appeler plus haut dans le fichier.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
@@ -270,6 +292,7 @@ de texte.
 - **Conversion** (*cast*) — Changement du type d'une valeur, par exemple avec `Number(…)`.
 - **Export par défaut** — Valeur principale d'un module, importée sans accolades.
 - **Héritage** — Une classe fille récupère le contenu d'une classe mère, par `extends`.
+- **Hoisting** — Repérage des déclarations avant l'exécution du code.
 - **Instance** — Objet fabriqué à partir d'une classe par `new`.
 - **`instanceof`** — Opérateur qui teste si un objet a été fabriqué par une classe.
 - **Métaprogrammation** — Modifier le fonctionnement du langage lui-même.
