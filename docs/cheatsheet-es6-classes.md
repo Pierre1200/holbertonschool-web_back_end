@@ -88,6 +88,32 @@ calculer une valeur à la lecture.
 - *Que fait `throw` ?* — Il déclenche une erreur et interrompt l'exécution,
   sauf si un `try/catch` l'intercepte.
 
+## 3. Méthodes
+
+**En bref.** Une méthode est une fonction rangée dans une classe. Chaque
+instance peut l'appeler, et `this` y désigne cette instance.
+
+```js
+displayFullCurrency() {                   // ni function, ni virgule après
+  return `${this._name} (${this._code})`; // lit les données de l'instance
+}
+```
+
+```js
+const dollar = new Currency('$', 'Dollars');
+dollar.displayFullCurrency();    // 'Dollars ($)'
+```
+
+**Quand s'en servir.** Pour une action ou un calcul qui s'appuie sur les
+données de l'objet.
+
+**Questions**
+
+- *Méthode ou getter ?* — La méthode s'appelle avec des parenthèses et peut
+  recevoir des arguments. Le getter se lit comme une propriété, sans argument.
+- *Chaque instance a-t-elle sa copie de la méthode ?* — Non, elle est rangée
+  une seule fois, sur le prototype de la classe, et partagée.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
@@ -95,6 +121,8 @@ calculer une valeur à la lecture.
 - **Constructeur** — Méthode appelée par `new`, où les arguments sont rangés dans l'objet.
 - **Export par défaut** — Valeur principale d'un module, importée sans accolades.
 - **Instance** — Objet fabriqué à partir d'une classe par `new`.
+- **Méthode** — Fonction rangée dans une classe, appelée sur une instance.
 - **Propriété** — Couple nom et valeur porté par un objet.
+- **Prototype** — Objet où une classe range ses méthodes, partagé par ses instances.
 - **`this`** — Dans un constructeur ou une méthode, l'objet sur lequel on travaille.
 - **`TypeError`** — Erreur standard pour une valeur du mauvais type.
