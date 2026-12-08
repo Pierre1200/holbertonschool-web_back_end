@@ -80,3 +80,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `7-airport.js` | Symbole `Symbol.toStringTag` : description par défaut d'un objet |
 | `8-hbtn_class.js` | Symbole `Symbol.toPrimitive` : conversion d'un objet en nombre ou en chaîne |
 | `9-hoisting.js` | Correction de code : classes utilisées avant leur déclaration |
+| `10-car.js` | Symbole `Symbol.species` : classe utilisée pour fabriquer un clone |
