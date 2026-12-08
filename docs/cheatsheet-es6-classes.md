@@ -202,6 +202,34 @@ gratte-ciel est un bâtiment.
   automatiquement, avec les mêmes arguments.
 - *Pourquoi ne pas réécrire le getter `sqft` ?* — Il est hérité de `Building`.
 
+## 7. Symboles et métaprogrammation
+
+**En bref.** Un symbole est une valeur unique, utilisable comme nom de
+propriété. JavaScript en fournit quelques-uns pour régler son propre
+comportement : c'est de la métaprogrammation.
+
+```js
+get [Symbol.toStringTag]() {  // crochets : nom calculé, ici un symbole
+  return this._code;          // étiquette de l'objet
+}
+```
+
+```js
+airportSF.toString();         // '[object SFO]' au lieu de '[object Object]'
+```
+
+**Quand s'en servir.** Pour changer la façon dont JavaScript traite un objet :
+le décrire, le convertir, le parcourir.
+
+**Questions**
+
+- *Pourquoi des crochets autour de `Symbol.toStringTag` ?* — Le nom du getter
+  est la valeur du symbole, pas le texte écrit.
+- *Pourquoi ne pas redéfinir `toString()` ?* — `console.log` n'afficherait pas
+  l'étiquette `[SFO]` devant l'objet.
+- *Deux symboles peuvent-ils être égaux ?* — Non, chaque appel en crée un
+  nouveau : `Symbol('a') === Symbol('a')` vaut `false`.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
@@ -212,11 +240,13 @@ gratte-ciel est un bâtiment.
 - **Héritage** — Une classe fille récupère le contenu d'une classe mère, par `extends`.
 - **Instance** — Objet fabriqué à partir d'une classe par `new`.
 - **`instanceof`** — Opérateur qui teste si un objet a été fabriqué par une classe.
+- **Métaprogrammation** — Modifier le fonctionnement du langage lui-même.
 - **Méthode** — Fonction rangée dans une classe, appelée sur une instance.
 - **Méthode statique** — Méthode appelée sur la classe elle-même, sans instance.
 - **Propriété** — Couple nom et valeur porté par un objet.
 - **Prototype** — Objet où une classe range ses méthodes, partagé par ses instances.
 - **Redéfinir** (*override*) — Écrire dans la fille une méthode prévue par la mère.
 - **`super`** — Dans une classe fille, désigne la classe mère ; `super(…)` appelle son constructeur.
+- **Symbole** — Valeur unique, utilisable comme nom de propriété.
 - **`this`** — Dans un constructeur ou une méthode, l'objet sur lequel on travaille.
 - **`TypeError`** — Erreur standard pour une valeur du mauvais type.
