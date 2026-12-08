@@ -283,6 +283,34 @@ créer les objets ensuite.
 - *Et une fonction ?* — Une `function` est hissée entièrement : on peut
   l'appeler plus haut dans le fichier.
 
+## 10. Cloner avec `Symbol.species`
+
+**En bref.** `Symbol.species` (« espèce ») est le nom sous lequel une classe
+indique quelle classe utiliser pour fabriquer de nouveaux objets à partir des
+siens.
+
+```js
+static get [Symbol.species]() {  // lu sur la classe
+  return this;                   // this : la classe elle-même
+}
+
+cloneCar() {
+  const Species = this.constructor[Symbol.species]; // classe de l'objet
+  return new Species();                             // nouvel objet vide
+}
+```
+
+**Quand s'en servir.** Quand une méthode de la classe mère crée des objets et
+doit s'adapter aux classes filles.
+
+**Questions**
+
+- *Pourquoi pas `new Car()` ?* — Le clone d'un `TestCar` serait un `Car`, et non
+  un `TestCar`.
+- *Que vaut `this` dans un membre statique ?* — La classe, et non une instance.
+- *Le clone copie-t-il les valeurs ?* — Non, `new Species()` ne reçoit aucun
+  argument : les attributs valent `undefined`.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
