@@ -10,6 +10,7 @@ Projets du cursus back-end, un dossier par projet.
 | [`pagination/`](pagination/README.md) | Pagination | Python 3 |
 | [`NoSQL/`](NoSQL/README.md) | NoSQL | MongoDB 4.4, Python 3 |
 | [`ES6_basic/`](ES6_basic/README.md) | ES6 basic | JavaScript (Node 20) |
+| [`ES6_classes/`](ES6_classes/README.md) | ES6 classes | JavaScript (Node 20) |
 
 ## Pile technique des projets SQL
 
@@ -46,8 +47,9 @@ Projets du cursus back-end, un dossier par projet.
 ## Installation
 
 Prérequis : Docker Desktop (Docker Engine et Docker Compose) pour les projets
-MySQL et NoSQL, `nvm` pour le projet ES6 (voir
-[`ES6_basic/README.md`](ES6_basic/README.md)).
+MySQL et NoSQL, `nvm` pour les projets ES6 (voir
+[`ES6_basic/README.md`](ES6_basic/README.md) et
+[`ES6_classes/README.md`](ES6_classes/README.md)).
 
 1. Activer le hook versionné (une fois par clone) :
 

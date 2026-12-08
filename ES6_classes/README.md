@@ -23,8 +23,8 @@ les symboles.
 | ESLint | 6, configuration `airbnb-base` | Analyse statique du style et des erreurs |
 
 La configuration ESLint de ce projet désactive deux règles de plus que celle
-d'`ES6_basic` : `max-classes-per-file`, car plusieurs tâches déclarent deux
-classes dans un fichier, et `no-underscore-dangle`, car les énoncés imposent
+d'`ES6_basic` : `max-classes-per-file`, car la tâche 9 déclare deux classes
+dans un fichier, et `no-underscore-dangle`, car les énoncés imposent
 des attributs préfixés par un tiret bas.
 
 ## Installation
