@@ -51,11 +51,50 @@ littéral suffit.
 - *Classe ou fonction constructrice ?* — Même mécanisme de prototypes dessous.
   La classe est une écriture plus lisible, et elle interdit l'appel sans `new`.
 
+## 2. Accesseurs : `get` et `set`
+
+**En bref.** Un getter et un setter sont deux méthodes qui s'utilisent comme
+une propriété : lire exécute `get`, affecter exécute `set`. Le setter peut
+refuser une valeur.
+
+```js
+constructor(name) {
+  this.name = name;                  // sans tiret bas : passe par le setter
+}
+
+get name() {                         // c1.name
+  return this._name;
+}
+
+set name(value) {                    // c1.name = 'Python 101'
+  if (typeof value !== 'string') {   // contrôle du type
+    throw new TypeError('Name must be a string');
+  }
+  this._name = value;                // avec tiret bas : stocke la valeur
+}
+```
+
+**Quand s'en servir.** Pour contrôler une valeur avant de la stocker, ou
+calculer une valeur à la lecture.
+
+**Questions**
+
+- *Pourquoi `this.name` et non `this._name` dans le constructeur ?* — Pour
+  passer par le setter : le contrôle vaut aussi à la création, sans être
+  réécrit.
+- *Comment vérifier un tableau de chaînes ?* — `Array.isArray(value)`, puis
+  `value.every((s) => typeof s === 'string')`. `typeof` répond `'object'` pour
+  un tableau.
+- *Que fait `throw` ?* — Il déclenche une erreur et interrompt l'exécution,
+  sauf si un `try/catch` l'intercepte.
+
 ## Glossaire
 
+- **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
 - **Classe** — Moule décrivant la structure et les méthodes d'une famille d'objets.
 - **Constructeur** — Méthode appelée par `new`, où les arguments sont rangés dans l'objet.
 - **Export par défaut** — Valeur principale d'un module, importée sans accolades.
 - **Instance** — Objet fabriqué à partir d'une classe par `new`.
 - **Propriété** — Couple nom et valeur porté par un objet.
 - **`this`** — Dans un constructeur ou une méthode, l'objet sur lequel on travaille.
+- **`TypeError`** — Erreur standard pour une valeur du mauvais type.
