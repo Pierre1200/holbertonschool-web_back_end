@@ -77,3 +77,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `4-pricing.js` | Objet contenant un autre objet, méthode statique de conversion |
 | `5-building.js` | Classe abstraite : méthode imposée aux classes filles |
 | `6-sky_high.js` | Héritage : `extends`, `super` et redéfinition d'une méthode |
+| `7-airport.js` | Symbole `Symbol.toStringTag` : description par défaut d'un objet |
