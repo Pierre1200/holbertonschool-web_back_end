@@ -173,6 +173,35 @@ chacune doit fournir sa propre version d'une méthode.
   s'exécute à la création de chaque objet d'une classe fille.
 - *Comment rendre un attribut en lecture seule ?* — Un getter sans setter.
 
+## 6. Héritage : `extends` et `super`
+
+**En bref.** Avec `extends`, une classe fille récupère les attributs et les
+méthodes d'une classe mère. Elle peut en ajouter ou les redéfinir.
+
+```js
+class SkyHighBuilding extends Building { // fille de Building
+  constructor(sqft, floors) {
+    super(sqft);                         // constructeur de la mère
+    this._floors = floors;               // attribut propre à la fille
+  }
+
+  evacuationWarningMessage() {           // méthode redéfinie
+    return `Evacuate slowly the ${this._floors} floors`;
+  }
+}
+```
+
+**Quand s'en servir.** Quand une classe est un cas particulier d'une autre : un
+gratte-ciel est un bâtiment.
+
+**Questions**
+
+- *Que fait `super(sqft)` ?* — Il exécute le constructeur de la mère, qui range
+  la surface. Il doit passer avant tout usage de `this`.
+- *Et si la fille n'a pas de constructeur ?* — Celui de la mère est appelé
+  automatiquement, avec les mêmes arguments.
+- *Pourquoi ne pas réécrire le getter `sqft` ?* — Il est hérité de `Building`.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
@@ -188,5 +217,6 @@ chacune doit fournir sa propre version d'une méthode.
 - **Propriété** — Couple nom et valeur porté par un objet.
 - **Prototype** — Objet où une classe range ses méthodes, partagé par ses instances.
 - **Redéfinir** (*override*) — Écrire dans la fille une méthode prévue par la mère.
+- **`super`** — Dans une classe fille, désigne la classe mère ; `super(…)` appelle son constructeur.
 - **`this`** — Dans un constructeur ou une méthode, l'objet sur lequel on travaille.
 - **`TypeError`** — Erreur standard pour une valeur du mauvais type.
