@@ -75,3 +75,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `2-hbtn_course.js` | Accesseurs `get` et `set`, validation du type des attributs |
 | `3-currency.js` | Méthode d'instance : texte au format `nom (code)` |
 | `4-pricing.js` | Objet contenant un autre objet, méthode statique de conversion |
+| `5-building.js` | Classe abstraite : méthode imposée aux classes filles |
