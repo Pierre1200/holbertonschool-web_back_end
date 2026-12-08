@@ -114,6 +114,33 @@ données de l'objet.
 - *Chaque instance a-t-elle sa copie de la méthode ?* — Non, elle est rangée
   une seule fois, sur le prototype de la classe, et partagée.
 
+## 4. Méthodes statiques
+
+**En bref.** Une méthode statique appartient à la classe, pas à ses instances.
+Elle s'appelle sur le nom de la classe, sans `new`.
+
+```js
+static convertPrice(amount, conversionRate) { // static : rattachée à la classe
+  return amount * conversionRate;             // n'utilise que ses arguments
+}
+```
+
+```js
+Pricing.convertPrice(100, 2);    // 200
+```
+
+**Quand s'en servir.** Pour un traitement lié au sujet de la classe, mais qui
+n'a besoin des données d'aucune instance.
+
+**Questions**
+
+- *Peut-on l'appeler sur une instance ?* — Non :
+  `TypeError: p.convertPrice is not a function`.
+- *Pourquoi `convertPrice` est-elle statique ?* — Elle ne lit jamais `this` :
+  créer un prix pour convertir un montant serait inutile.
+- *Comment vérifier qu'un objet vient d'une classe ?* — par
+  `value instanceof Currency`. `typeof` répond `'object'` pour n'importe quel objet.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
@@ -121,7 +148,9 @@ données de l'objet.
 - **Constructeur** — Méthode appelée par `new`, où les arguments sont rangés dans l'objet.
 - **Export par défaut** — Valeur principale d'un module, importée sans accolades.
 - **Instance** — Objet fabriqué à partir d'une classe par `new`.
+- **`instanceof`** — Opérateur qui teste si un objet a été fabriqué par une classe.
 - **Méthode** — Fonction rangée dans une classe, appelée sur une instance.
+- **Méthode statique** — Méthode appelée sur la classe elle-même, sans instance.
 - **Propriété** — Couple nom et valeur porté par un objet.
 - **Prototype** — Objet où une classe range ses méthodes, partagé par ses instances.
 - **`this`** — Dans un constructeur ou une méthode, l'objet sur lequel on travaille.
