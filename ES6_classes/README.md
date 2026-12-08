@@ -71,3 +71,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | Fichier | Objet |
 | --- | --- |
 | `0-classroom.js` | Définition d'une classe et affectation dans le constructeur |
+| `1-make_classrooms.js` | Import d'une classe et fabrication de trois instances |
