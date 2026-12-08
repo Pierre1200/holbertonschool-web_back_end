@@ -141,17 +141,52 @@ n'a besoin des données d'aucune instance.
 - *Comment vérifier qu'un objet vient d'une classe ?* — par
   `value instanceof Currency`. `typeof` répond `'object'` pour n'importe quel objet.
 
+## 5. Classe abstraite
+
+**En bref.** Une classe abstraite est une classe mère qui sert de base commune
+et impose des méthodes à ses classes filles. JavaScript n'a pas de mot-clé pour
+cela : le contrôle s'écrit dans le constructeur.
+
+```js
+constructor(sqft) {
+  if (this.constructor !== Building                          // une fille...
+      && typeof this.evacuationWarningMessage !== 'function') { // ...sans la méthode
+    throw new Error('Class extending Building must override evacuationWarningMessage');
+  }
+  this._sqft = sqft;
+}
+```
+
+```js
+class TestBuilding extends Building {}  // fille de Building
+new TestBuilding(200);                  // Error : méthode manquante
+```
+
+**Quand s'en servir.** Quand plusieurs classes partagent une base, mais que
+chacune doit fournir sa propre version d'une méthode.
+
+**Questions**
+
+- *Que vaut `this.constructor` ?* — La classe utilisée avec `new` :
+  `TestBuilding` pour `new TestBuilding(200)`.
+- *Pourquoi le contrôle est-il dans le constructeur de la mère ?* — Il
+  s'exécute à la création de chaque objet d'une classe fille.
+- *Comment rendre un attribut en lecture seule ?* — Un getter sans setter.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
 - **Classe** — Moule décrivant la structure et les méthodes d'une famille d'objets.
+- **Classe abstraite** — Classe mère qui impose des méthodes à ses classes filles.
 - **Constructeur** — Méthode appelée par `new`, où les arguments sont rangés dans l'objet.
 - **Export par défaut** — Valeur principale d'un module, importée sans accolades.
+- **Héritage** — Une classe fille récupère le contenu d'une classe mère, par `extends`.
 - **Instance** — Objet fabriqué à partir d'une classe par `new`.
 - **`instanceof`** — Opérateur qui teste si un objet a été fabriqué par une classe.
 - **Méthode** — Fonction rangée dans une classe, appelée sur une instance.
 - **Méthode statique** — Méthode appelée sur la classe elle-même, sans instance.
 - **Propriété** — Couple nom et valeur porté par un objet.
 - **Prototype** — Objet où une classe range ses méthodes, partagé par ses instances.
+- **Redéfinir** (*override*) — Écrire dans la fille une méthode prévue par la mère.
 - **`this`** — Dans un constructeur ou une méthode, l'objet sur lequel on travaille.
 - **`TypeError`** — Erreur standard pour une valeur du mauvais type.
