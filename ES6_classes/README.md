@@ -73,3 +73,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `0-classroom.js` | Définition d'une classe et affectation dans le constructeur |
 | `1-make_classrooms.js` | Import d'une classe et fabrication de trois instances |
 | `2-hbtn_course.js` | Accesseurs `get` et `set`, validation du type des attributs |
+| `3-currency.js` | Méthode d'instance : texte au format `nom (code)` |
