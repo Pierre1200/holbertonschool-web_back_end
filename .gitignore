@@ -26,3 +26,9 @@ pagination/Popular_Baby_Names.csv
 
 # Dépendances Node installées par npm
 ES6_basic/node_modules/
+
+# Fichiers de test fournis par l'énoncé, non versionnés
+ES6_classes/*-main.js
+
+# Dépendances Node installées par npm
+ES6_classes/node_modules/
