@@ -230,12 +230,44 @@ le décrire, le convertir, le parcourir.
 - *Deux symboles peuvent-ils être égaux ?* — Non, chaque appel en crée un
   nouveau : `Symbol('a') === Symbol('a')` vaut `false`.
 
+## 8. Conversion en valeur primitive
+
+**En bref.** La méthode nommée `Symbol.toPrimitive` décide de ce que devient un
+objet converti en valeur simple : nombre ou chaîne.
+
+```js
+[Symbol.toPrimitive](hint) {  // hint : type souhaité, fourni par JavaScript
+  if (hint === 'number') {    // Number(hc)
+    return this._size;
+  }
+  return this._location;      // String(hc) et les autres cas
+}
+```
+
+```js
+Number(hc);                   // 12
+String(hc);                   // 'Mezzanine'
+```
+
+**Quand s'en servir.** Quand un objet a un sens naturel sous forme de nombre ou
+de texte.
+
+**Questions**
+
+- *Quelles valeurs prend `hint` ?* — `'number'`, `'string'` ou `'default'` quand
+  JavaScript n'a pas de préférence.
+- *Que se passe-t-il sans cette méthode ?* — `Number(hc)` donne `NaN` et
+  `String(hc)` donne `[object Object]`.
+- *Pourquoi pas de `get`, comme pour `toStringTag` ?* — C'est une méthode : elle
+  reçoit un argument.
+
 ## Glossaire
 
 - **Accesseur** — Méthode utilisée comme une propriété : `get` pour lire, `set` pour écrire.
 - **Classe** — Moule décrivant la structure et les méthodes d'une famille d'objets.
 - **Classe abstraite** — Classe mère qui impose des méthodes à ses classes filles.
 - **Constructeur** — Méthode appelée par `new`, où les arguments sont rangés dans l'objet.
+- **Conversion** (*cast*) — Changement du type d'une valeur, par exemple avec `Number(…)`.
 - **Export par défaut** — Valeur principale d'un module, importée sans accolades.
 - **Héritage** — Une classe fille récupère le contenu d'une classe mère, par `extends`.
 - **Instance** — Objet fabriqué à partir d'une classe par `new`.
@@ -250,3 +282,4 @@ le décrire, le convertir, le parcourir.
 - **Symbole** — Valeur unique, utilisable comme nom de propriété.
 - **`this`** — Dans un constructeur ou une méthode, l'objet sur lequel on travaille.
 - **`TypeError`** — Erreur standard pour une valeur du mauvais type.
+- **Valeur primitive** — Valeur simple (nombre, chaîne, booléen), par opposition à un objet.
