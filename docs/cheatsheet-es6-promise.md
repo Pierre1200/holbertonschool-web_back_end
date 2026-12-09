@@ -114,10 +114,44 @@ journal quoi qu'il arrive (`finally`).
 - *`finally` modifie-t-il la valeur ?* — Non, il laisse passer celle de
   l'étape précédente.
 
+## 4. Attendre plusieurs promesses : `Promise.all`
+
+**En bref.** `Promise.all` regroupe un tableau de promesses en une seule.
+Elle est tenue quand toutes le sont, avec le tableau de leurs valeurs dans
+l'ordre donné ; elle est rompue dès que l'une l'est.
+
+```js
+import { uploadPhoto, createUser } from './utils'; // import nommé : accolades
+
+export default function handleProfileSignup() {
+  return Promise.all([uploadPhoto(), createUser()])          // les deux en parallèle
+    .then(([photo, user]) => {                               // déstructure le tableau des valeurs
+      console.log(`${photo.body} ${user.firstName} ${user.lastName}`);
+    })
+    .catch(() => console.log('Signup system offline'));      // une seule rompue suffit
+}
+```
+
+**Quand s'en servir.** Quand plusieurs opérations indépendantes doivent toutes
+réussir avant de continuer : on les lance ensemble au lieu de les attendre
+l'une après l'autre.
+
+**Questions**
+
+- *Dans quel ordre arrivent les valeurs ?* — Dans l'ordre du tableau donné,
+  pas dans l'ordre où les promesses se règlent.
+- *Que se passe-t-il si une promesse échoue ?* — `Promise.all` est rompue
+  tout de suite avec cette erreur, sans attendre les autres.
+- *Que fait `[photo, user]` dans les paramètres ?* — Une déstructuration :
+  la première case du tableau va dans `photo`, la seconde dans `user`.
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
 - **Chaîne de promesses** — Suite de `then`, `catch` et `finally`, chacun renvoyant une nouvelle promesse.
+- **Déstructuration** — Écriture qui range les cases d'un tableau ou les propriétés d'un objet dans des variables.
+- **Gabarit de chaîne** — Chaîne entre accents graves où `${...}` insère une valeur.
+- **Import nommé** — Import d'une valeur exportée sous son nom, écrit entre accolades.
 - **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
 - **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
 - **Objet `Error`** — Erreur portant un message (`message`) et la pile d'appels (`stack`).
