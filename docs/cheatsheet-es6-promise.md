@@ -174,6 +174,35 @@ attend une promesse : simulation d'une API, valeur en cache, tests.
 - *Pourquoi `{ firstName, lastName }` ?* — Notation abrégée : propriété et
   variable portent le même nom. `airbnb-base` l'impose (`object-shorthand`).
 
+## 6. Promesse déjà rompue : `Promise.reject`
+
+**En bref.** `Promise.reject(erreur)` fabrique directement une promesse
+rompue avec cette erreur, sans exécuteur. C'est le pendant de
+`Promise.resolve`.
+
+```js
+export default function uploadPhoto(filename) {
+  return Promise.reject(new Error(`${filename} cannot be processed`)); // rompue avec un Error
+}
+```
+
+```js
+uploadPhoto('a.jpg').catch((e) => console.log(e.message)); // a.jpg cannot be processed
+```
+
+**Quand s'en servir.** Quand l'échec est connu d'avance mais que l'appelant
+attend une promesse : paramètre invalide, simulation d'une panne, tests.
+
+**Questions**
+
+- *Avec quoi rompre une promesse ?* — Un objet `Error`, pour garder la pile
+  d'appels. `airbnb-base` refuse une chaîne seule (`prefer-promise-reject-errors`).
+- *Comment récupérer le message ?* — Avec `.catch((e) => ...)`, puis
+  `e.message`.
+- *`Promise.reject` sur une promesse la renvoie-t-elle, comme `resolve` ?* —
+  Non : il crée une nouvelle promesse rompue, dont la raison est la promesse
+  passée.
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
