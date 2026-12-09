@@ -238,6 +238,36 @@ certaines échouent : rapport d'envoi, traitement par lots.
   `value` : d'où le `map` pour suivre l'énoncé.
 - *Que fait `String(erreur)` ?* — Il donne `Error: <message>`.
 
+## 8. La plus rapide l'emporte : `Promise.race`
+
+**En bref.** `Promise.race` se règle comme la première promesse qui se
+règle : tenue avec sa valeur, ou rompue avec son erreur. Les autres sont
+ignorées.
+
+```js
+export default function loadBalancer(chinaDownload, USDownload) {
+  return Promise.race([chinaDownload, USDownload]); // le premier serveur qui répond gagne
+}
+```
+
+| Méthode | Retient | Si la première réglée échoue |
+| --- | --- | --- |
+| `Promise.race` | la première réglée | rompue |
+| `Promise.any` | la première tenue | attend une promesse tenue |
+
+**Quand s'en servir.** Pour garder la réponse la plus rapide entre plusieurs
+sources, ou pour imposer un délai maximal en faisant courir une minuterie
+contre l'opération.
+
+**Questions**
+
+- *`race` arrête-t-elle les promesses perdantes ?* — Non : elles continuent,
+  leur résultat est simplement ignoré.
+- *Différence avec `Promise.any` ?* — `race` retient le premier résultat,
+  même un échec ; `any` retient le premier succès.
+- *Que donne `Promise.race([])` ?* — Une promesse qui reste en attente pour
+  toujours.
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
@@ -245,6 +275,7 @@ certaines échouent : rapport d'envoi, traitement par lots.
 - **Déstructuration** — Écriture qui range les cases d'un tableau ou les propriétés d'un objet dans des variables.
 - **Gabarit de chaîne** — Chaîne entre accents graves où `${...}` insère une valeur.
 - **Import nommé** — Import d'une valeur exportée sous son nom, écrit entre accolades.
+- **Load balancer** — Répartiteur de charge : distribue les requêtes entre plusieurs serveurs.
 - **`map`** — Méthode de tableau qui fabrique un nouveau tableau en transformant chaque case.
 - **Méthode statique** — Méthode appelée sur la classe elle-même, comme `Promise.resolve`.
 - **Notation abrégée des propriétés** — `{ nom }` pour `{ nom: nom }`.
