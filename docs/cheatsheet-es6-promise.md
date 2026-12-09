@@ -79,9 +79,46 @@ pour le chemin réussi, un appel `reject` pour chaque cas d'échec.
 - *Et si l'exécuteur lève une exception avec `throw` ?* — La promesse est
   rompue avec cette exception, comme par `reject`.
 
+## 3. Enchaîner `then`, `catch` et `finally`
+
+**En bref.** On branche des gestionnaires sur une promesse : `then` pour le
+succès, `catch` pour l'échec, `finally` pour les deux. Chaque méthode renvoie
+une nouvelle promesse, dont la valeur est ce que renvoie le gestionnaire.
+
+```js
+export default function handleResponseFromAPI(promise) {
+  return promise                                                // renvoie toute la chaîne
+    .then(() => ({ status: 200, body: 'success' }))             // tenue : produit l'objet
+    .catch(() => new Error())                                   // rompue : produit une erreur vide
+    .finally(() => console.log('Got a response from the API')); // dans tous les cas
+}
+```
+
+| Méthode | Appelée quand | Reçoit |
+| --- | --- | --- |
+| `then(f)` | la promesse est tenue | la valeur |
+| `catch(f)` | la promesse est rompue | l'erreur |
+| `finally(f)` | la promesse est réglée | rien |
+
+**Quand s'en servir.** Pour traiter un résultat asynchrone : transformer la
+valeur (`then`), récupérer une erreur (`catch`), faire un nettoyage ou un
+journal quoi qu'il arrive (`finally`).
+
+**Questions**
+
+- *Pourquoi des parenthèses autour de l'objet dans `() => ({ ... })` ?* —
+  Sans elles, `{` ouvre un bloc d'instructions et la fonction renvoie
+  `undefined`.
+- *Dans quel état est la chaîne après un `catch` qui renvoie une valeur ?* —
+  Tenue : l'erreur est prise en charge et la valeur renvoyée passe à la suite.
+- *`finally` modifie-t-il la valeur ?* — Non, il laisse passer celle de
+  l'étape précédente.
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
+- **Chaîne de promesses** — Suite de `then`, `catch` et `finally`, chacun renvoyant une nouvelle promesse.
+- **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
 - **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
 - **Objet `Error`** — Erreur portant un message (`message`) et la pile d'appels (`stack`).
 - **Pile d'appels** — Liste des fonctions en cours au moment d'une erreur.
