@@ -68,3 +68,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | Fichier | Objet |
 | --- | --- |
 | `0-promise.js` | Création d'une promesse avec `new Promise` |
+| `1-promise.js` | Promesse tenue par `resolve` ou rompue par `reject` selon un booléen |
