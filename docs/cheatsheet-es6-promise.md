@@ -145,6 +145,35 @@ l'une après l'autre.
 - *Que fait `[photo, user]` dans les paramètres ?* — Une déstructuration :
   la première case du tableau va dans `photo`, la seconde dans `user`.
 
+## 5. Promesse déjà tenue : `Promise.resolve`
+
+**En bref.** `Promise.resolve(valeur)` fabrique directement une promesse
+tenue avec cette valeur, sans exécuteur. C'est une méthode statique : elle
+s'appelle sur la classe `Promise`.
+
+```js
+export default function signUpUser(firstName, lastName) {
+  return Promise.resolve({ firstName, lastName }); // { firstName: firstName, ... } en abrégé
+}
+```
+
+```js
+Promise.resolve(valeur);                   // ces deux lignes
+new Promise((resolve) => resolve(valeur)); // sont équivalentes
+```
+
+**Quand s'en servir.** Quand la valeur est déjà connue mais que l'appelant
+attend une promesse : simulation d'une API, valeur en cache, tests.
+
+**Questions**
+
+- *Quelle différence avec `new Promise` ?* — Aucune sur le résultat ;
+  `Promise.resolve` est plus court quand il n'y a rien à attendre.
+- *Que donne `Promise.resolve` sur une promesse ?* — La même promesse,
+  renvoyée telle quelle.
+- *Pourquoi `{ firstName, lastName }` ?* — Notation abrégée : propriété et
+  variable portent le même nom. `airbnb-base` l'impose (`object-shorthand`).
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
@@ -152,6 +181,8 @@ l'une après l'autre.
 - **Déstructuration** — Écriture qui range les cases d'un tableau ou les propriétés d'un objet dans des variables.
 - **Gabarit de chaîne** — Chaîne entre accents graves où `${...}` insère une valeur.
 - **Import nommé** — Import d'une valeur exportée sous son nom, écrit entre accolades.
+- **Méthode statique** — Méthode appelée sur la classe elle-même, comme `Promise.resolve`.
+- **Notation abrégée des propriétés** — `{ nom }` pour `{ nom: nom }`.
 - **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
 - **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
 - **Objet `Error`** — Erreur portant un message (`message`) et la pile d'appels (`stack`).
