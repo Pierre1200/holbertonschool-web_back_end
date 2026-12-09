@@ -75,3 +75,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `3-all.js` | `Promise.all` : attente groupée de plusieurs promesses |
 | `4-user-promise.js` | `Promise.resolve` : promesse déjà tenue |
 | `5-photo-reject.js` | `Promise.reject` : promesse déjà rompue |
+| `6-final-user.js` | `Promise.allSettled` : bilan de promesses tenues ou rompues |
