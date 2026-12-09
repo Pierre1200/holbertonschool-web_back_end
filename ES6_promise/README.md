@@ -73,3 +73,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `1-promise.js` | Promesse tenue par `resolve` ou rompue par `reject` selon un booléen |
 | `2-then.js` | Enchaînement de `then`, `catch` et `finally` sur une promesse reçue |
 | `3-all.js` | `Promise.all` : attente groupée de plusieurs promesses |
+| `4-user-promise.js` | `Promise.resolve` : promesse déjà tenue |
