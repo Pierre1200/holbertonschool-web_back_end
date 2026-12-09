@@ -295,6 +295,45 @@ renvoyer une valeur absurde.
 - *`throw Error(...)` ou `throw new Error(...)` ?* — Même résultat ; `new`
   est plus explicite.
 
+## 10. Attraper une erreur : `try`, `catch`, `finally`
+
+**En bref.** `try` exécute le code risqué, `catch` reçoit l'erreur s'il y en
+a une, `finally` s'exécute dans tous les cas. Une erreur attrapée n'arrête
+plus le programme.
+
+```js
+export default function guardrail(mathFunction) {
+  const queue = [];                         // const : la variable, pas le contenu
+  try {
+    queue.push(mathFunction());             // appelle la fonction reçue, garde sa valeur
+  } catch (error) {
+    queue.push(String(error));              // 'Error: cannot divide by 0'
+  } finally {
+    queue.push('Guardrail was processed');  // toujours exécuté
+  }
+  return queue;
+}
+```
+
+| Synchrone | Promesse |
+| --- | --- |
+| `try { ... }` | `.then(...)` |
+| `catch (error) { ... }` | `.catch(...)` |
+| `finally { ... }` | `.finally(...)` |
+
+**Quand s'en servir.** Autour d'un appel qui peut lever une erreur, quand on
+sait quoi faire de l'échec : journaliser, renvoyer une valeur de repli,
+libérer une ressource dans `finally`.
+
+**Questions**
+
+- *Si `mathFunction()` lève une erreur, le `push` du `try` a-t-il lieu ?* —
+  Non : l'exécution saute directement au `catch`.
+- *`finally` s'exécute-t-il après un `return` dans le `try` ?* — Oui, avant
+  que la fonction ne rende la main.
+- *Pourquoi `const queue` si on modifie le tableau ?* — `const` interdit de
+  réaffecter la variable, pas de modifier le contenu du tableau.
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
@@ -309,6 +348,7 @@ renvoyer une valeur absurde.
 - **Opérateur ternaire** — `condition ? si_vrai : si_faux`, un `if`/`else` qui produit une valeur.
 - **Réglée** — Se dit d'une promesse qui n'est plus en attente : tenue ou rompue.
 - **Égalité stricte** — `===` : compare la valeur et le type, sans conversion.
+- **Fonction de rappel** — Fonction passée en argument à une autre, qui l'appellera (*callback*).
 - **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
 - **Lever une erreur** — Interrompre l'exécution avec `throw` et faire remonter l'erreur.
 - **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
