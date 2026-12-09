@@ -47,6 +47,8 @@ npm run dev 0-main.js
 fait passer par Babel : sans cela Node refuserait les `import`.
 
 Les fichiers `N-main.js` ne sont pas versionnés : ils viennent de l'énoncé.
+`utils.js`, fourni lui aussi par l'énoncé, est versionné : il simule l'API
+que les tâches importent.
 
 ## Vérifier le code
 
@@ -70,3 +72,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `0-promise.js` | Création d'une promesse avec `new Promise` |
 | `1-promise.js` | Promesse tenue par `resolve` ou rompue par `reject` selon un booléen |
 | `2-then.js` | Enchaînement de `then`, `catch` et `finally` sur une promesse reçue |
+| `3-all.js` | `Promise.all` : attente groupée de plusieurs promesses |
