@@ -69,3 +69,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | --- | --- |
 | `0-promise.js` | Création d'une promesse avec `new Promise` |
 | `1-promise.js` | Promesse tenue par `resolve` ou rompue par `reject` selon un booléen |
+| `2-then.js` | Enchaînement de `then`, `catch` et `finally` sur une promesse reçue |
