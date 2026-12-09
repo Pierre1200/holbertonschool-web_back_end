@@ -113,9 +113,9 @@ gestionnaire : d'où les chaînes.
 
 ```js
 export default function handleResponseFromAPI(promise) {
-  return promise                                                // renvoie toute la chaîne
-    .then(() => ({ status: 200, body: 'success' }))             // tenue : produit l'objet
-    .catch(() => new Error())                                   // rompue : produit une erreur vide
+  return promise                                                // toute la chaîne
+    .then(() => ({ status: 200, body: 'success' }))             // tenue : l'objet
+    .catch(() => new Error())                                   // rompue : erreur vide
     .finally(() => console.log('Got a response from the API')); // dans tous les cas
 }
 ```
@@ -153,8 +153,8 @@ Promise.all([uploadPhoto(), createUser()])            // tâche 3
 
 ```js
 Promise.allSettled([signUpUser(firstName, lastName), uploadPhoto(fileName)]) // tâche 6
-  .then((results) => results.map((result) => ({
-    status: result.status,                                                  // 'fulfilled' ou 'rejected'
+  .then((results) => results.map((result) => ({ // un objet par résultat
+    status: result.status,                      // 'fulfilled' ou 'rejected'
     value: result.status === 'fulfilled' ? result.value : String(result.reason),
   })));
 ```
