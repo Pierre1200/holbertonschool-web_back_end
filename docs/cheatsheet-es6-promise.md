@@ -268,6 +268,33 @@ contre l'opération.
 - *Que donne `Promise.race([])` ?* — Une promesse qui reste en attente pour
   toujours.
 
+## 9. Lever une erreur : `throw`
+
+**En bref.** `throw` interrompt la fonction sur-le-champ et fait remonter une
+erreur vers l'appelant. Si personne ne l'attrape, le programme s'arrête.
+
+```js
+export default function divideFunction(numerator, denominator) {
+  if (denominator === 0) {                 // === : égalité stricte, sans conversion
+    throw new Error('cannot divide by 0'); // arrête la fonction ici
+  }
+  return numerator / denominator;          // atteint seulement si denominator ≠ 0
+}
+```
+
+**Quand s'en servir.** Quand une fonction reçoit une donnée avec laquelle
+elle ne peut pas continuer : mieux vaut s'arrêter avec un message clair que
+renvoyer une valeur absurde.
+
+**Questions**
+
+- *Que donne `10 / 0` sans le `throw` ?* — `Infinity`, sans aucune erreur ;
+  `0 / 0` donne `NaN`. JavaScript ne lève rien de lui-même.
+- *Pourquoi pas de `else` après le `throw` ?* — `throw` termine déjà la
+  fonction : la suite ne s'exécute que dans l'autre cas.
+- *`throw Error(...)` ou `throw new Error(...)` ?* — Même résultat ; `new`
+  est plus explicite.
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
@@ -281,7 +308,9 @@ contre l'opération.
 - **Notation abrégée des propriétés** — `{ nom }` pour `{ nom: nom }`.
 - **Opérateur ternaire** — `condition ? si_vrai : si_faux`, un `if`/`else` qui produit une valeur.
 - **Réglée** — Se dit d'une promesse qui n'est plus en attente : tenue ou rompue.
+- **Égalité stricte** — `===` : compare la valeur et le type, sans conversion.
 - **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
+- **Lever une erreur** — Interrompre l'exécution avec `throw` et faire remonter l'erreur.
 - **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
 - **Objet `Error`** — Erreur portant un message (`message`) et la pile d'appels (`stack`).
 - **Pile d'appels** — Liste des fonctions en cours au moment d'une erreur.
