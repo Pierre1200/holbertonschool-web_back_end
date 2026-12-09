@@ -203,6 +203,41 @@ attend une promesse : paramètre invalide, simulation d'une panne, tests.
   Non : il crée une nouvelle promesse rompue, dont la raison est la promesse
   passée.
 
+## 7. Bilan de toutes les promesses : `Promise.allSettled`
+
+**En bref.** `Promise.allSettled` attend que toutes les promesses soient
+réglées et n'échoue jamais. Sa valeur décrit chaque résultat :
+`{ status: 'fulfilled', value }` ou `{ status: 'rejected', reason }`.
+
+```js
+import signUpUser from './4-user-promise';   // exports par défaut :
+import uploadPhoto from './5-photo-reject';  // pas d'accolades
+
+export default function handleProfileSignup(firstName, lastName, fileName) {
+  return Promise.allSettled([signUpUser(firstName, lastName), uploadPhoto(fileName)])
+    .then((results) => results.map((result) => ({  // un nouvel objet par résultat
+      status: result.status,                       // 'fulfilled' ou 'rejected'
+      value: result.status === 'fulfilled' ? result.value : String(result.reason),
+    })));
+}
+```
+
+| Méthode | Tenue quand | Rompue quand |
+| --- | --- | --- |
+| `Promise.all` | toutes sont tenues | une seule est rompue |
+| `Promise.allSettled` | toutes sont réglées | jamais |
+
+**Quand s'en servir.** Quand on veut le résultat de chaque opération, même si
+certaines échouent : rapport d'envoi, traitement par lots.
+
+**Questions**
+
+- *Différence avec `Promise.all` ?* — `all` s'arrête au premier échec ;
+  `allSettled` attend tout et rend le bilan, échecs compris.
+- *Où est l'erreur d'une promesse rompue ?* — Dans la clé `reason`, pas
+  `value` : d'où le `map` pour suivre l'énoncé.
+- *Que fait `String(erreur)` ?* — Il donne `Error: <message>`.
+
 ## Glossaire
 
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
@@ -210,8 +245,11 @@ attend une promesse : paramètre invalide, simulation d'une panne, tests.
 - **Déstructuration** — Écriture qui range les cases d'un tableau ou les propriétés d'un objet dans des variables.
 - **Gabarit de chaîne** — Chaîne entre accents graves où `${...}` insère une valeur.
 - **Import nommé** — Import d'une valeur exportée sous son nom, écrit entre accolades.
+- **`map`** — Méthode de tableau qui fabrique un nouveau tableau en transformant chaque case.
 - **Méthode statique** — Méthode appelée sur la classe elle-même, comme `Promise.resolve`.
 - **Notation abrégée des propriétés** — `{ nom }` pour `{ nom: nom }`.
+- **Opérateur ternaire** — `condition ? si_vrai : si_faux`, un `if`/`else` qui produit une valeur.
+- **Réglée** — Se dit d'une promesse qui n'est plus en attente : tenue ou rompue.
 - **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
 - **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
 - **Objet `Error`** — Erreur portant un message (`message`) et la pile d'appels (`stack`).
