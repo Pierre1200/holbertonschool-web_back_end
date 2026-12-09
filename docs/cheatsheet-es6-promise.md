@@ -1,7 +1,8 @@
 # ES6 Promises — fiche
 
 Une section par notion du projet : ce que c'est, la syntaxe tirée des
-tâches, quand s'en servir, et les questions qu'on peut te poser.
+tâches, quand s'en servir, et les questions qu'on peut te poser. Le cours
+complet est dans `docs/course-es6-promise.md`.
 
 ## Commandes
 
@@ -15,48 +16,41 @@ Depuis `ES6_promise/`, sauf mention contraire.
 | Contrôler une tâche avec ESLint | `npm run lint 0-promise.js` |
 | Régénérer la fiche en PDF (depuis la racine) | `./scripts/build-cheatsheet-pdf.py docs/cheatsheet-es6-promise.md` |
 
-## 1. Créer une promesse
+## Vue d'ensemble des tâches
 
-**En bref.** Une promesse est un objet qui représente un résultat à venir.
-Elle naît « en attente », puis devient une fois pour toutes « tenue » (avec
-une valeur) ou « rompue » (avec une erreur).
+| Tâche | Fichier | Instruction clé |
+| --- | --- | --- |
+| 0 | `0-promise.js` | `new Promise(() => {})` |
+| 1 | `1-promise.js` | `resolve({ … })` ou `reject(new Error(…))` |
+| 2 | `2-then.js` | `.then(…).catch(…).finally(…)` |
+| 3 | `3-all.js` | `Promise.all([uploadPhoto(), createUser()])` |
+| 4 | `4-user-promise.js` | `Promise.resolve({ firstName, lastName })` |
+| 5 | `5-photo-reject.js` | `Promise.reject(new Error(…))` |
+| 6 | `6-final-user.js` | `Promise.allSettled([…])` puis `map` |
+| 7 | `7-load_balancer.js` | `Promise.race([chinaDownload, USDownload])` |
+| 8 | `8-try.js` | `throw new Error('cannot divide by 0')` |
+| 9 | `9-try.js` | `try { … } catch (error) { … } finally { … }` |
 
-```js
-export default function getResponseFromAPI() {
-  return new Promise(() => {}); // exécuteur vide : la promesse reste en attente
-}
-```
+## Correspondances `then` et `async`/`await`
 
-```js
-new Promise((resolve, reject) => { // l'exécuteur est appelé tout de suite
-  resolve('ok');                   // passe la promesse à « tenue », valeur 'ok'
-  // reject(new Error('échec'));   // ou la passe à « rompue »
-});
-```
+| Besoin | Avec `then` | Avec `async`/`await` |
+| --- | --- | --- |
+| Lire la valeur | `p.then((v) => …)` | `const v = await p;` |
+| Traiter l'échec | `p.catch((e) => …)` | `try { await p; } catch (e) { … }` |
+| Toujours exécuter | `p.finally(() => …)` | `finally { … }` |
+| Attendre plusieurs promesses | `Promise.all([a, b]).then(([x, y]) => …)` | `const [x, y] = await Promise.all([a, b]);` |
+| Renvoyer une valeur | `return Promise.resolve(v);` | `return v;` dans une fonction `async` |
+| Signaler un échec | `return Promise.reject(e);` | `throw e;` dans une fonction `async` |
 
-**Quand s'en servir.** Pour toute opération dont le résultat arrive plus tard
-(réseau, fichier, minuterie), afin de ne pas bloquer le programme pendant
-l'attente.
+## 1. Créer une promesse — tâches 0 et 1
 
-**Questions**
-
-- *Quels sont les trois états d'une promesse ?* — En attente (*pending*),
-  tenue (*fulfilled*), rompue (*rejected*). Une fois réglée, elle ne change
-  plus d'état.
-- *Quand l'exécuteur s'exécute-t-il ?* — Immédiatement, pendant le
-  `new Promise`, de façon synchrone.
-- *Comment vérifier qu'un objet est une promesse ?* — `objet instanceof
-  Promise` renvoie `true` s'il a été fabriqué par la classe `Promise`.
-
-## 2. Tenir ou rompre une promesse
-
-**En bref.** Dans l'exécuteur, `resolve(valeur)` tient la promesse et
-`reject(erreur)` la rompt. On rompt avec un objet `Error`, qui porte un
-message et la pile d'appels.
+**En bref.** Une promesse représente un résultat à venir. Elle naît « en
+attente », puis devient une fois pour toutes « tenue » (avec une valeur) ou
+« rompue » (avec une erreur). L'exécuteur reçoit `resolve` et `reject`.
 
 ```js
 export default function getFullResponseFromAPI(success) {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve, reject) => {  // l'exécuteur s'exécute tout de suite
     if (success) {
       resolve({ status: 200, body: 'Success' });                  // tenue avec cet objet
     } else {
@@ -66,24 +60,56 @@ export default function getFullResponseFromAPI(success) {
 }
 ```
 
-**Quand s'en servir.** Dès que l'opération peut échouer : un appel `resolve`
-pour le chemin réussi, un appel `reject` pour chaque cas d'échec.
+**Quand s'en servir.** Pour envelopper une opération dont le résultat arrive
+plus tard (réseau, fichier, minuterie), sans bloquer le programme.
 
 **Questions**
 
-- *Pourquoi rejeter avec `new Error(...)` plutôt qu'une chaîne ?* — Un
-  `Error` garde la pile d'appels (`stack`), qui dit où l'échec est né ; une
-  chaîne n'a ni pile ni type.
-- *Que se passe-t-il si une promesse rompue n'est pas prise en charge ?* —
-  Depuis Node 15, le programme s'arrête avec l'erreur.
-- *Et si l'exécuteur lève une exception avec `throw` ?* — La promesse est
-  rompue avec cette exception, comme par `reject`.
+- *Quels sont les trois états d'une promesse ?* — En attente (*pending*),
+  tenue (*fulfilled*), rompue (*rejected*). Une fois réglée, elle ne change
+  plus.
+- *Pourquoi rompre avec `new Error(…)` plutôt qu'une chaîne ?* — `Error`
+  garde la pile d'appels ; `airbnb-base` l'impose
+  (`prefer-promise-reject-errors`).
+- *Et une promesse rompue que personne ne prend en charge ?* — Depuis Node 15,
+  le programme s'arrête.
 
-## 3. Enchaîner `then`, `catch` et `finally`
+## 2. Promesses déjà réglées — tâches 4 et 5
 
-**En bref.** On branche des gestionnaires sur une promesse : `then` pour le
-succès, `catch` pour l'échec, `finally` pour les deux. Chaque méthode renvoie
-une nouvelle promesse, dont la valeur est ce que renvoie le gestionnaire.
+**En bref.** `Promise.resolve(valeur)` et `Promise.reject(erreur)`
+fabriquent directement une promesse tenue ou rompue, sans exécuteur. Ce sont
+des méthodes statiques, appelées sur la classe `Promise`.
+
+```js
+export default function signUpUser(firstName, lastName) {
+  return Promise.resolve({ firstName, lastName }); // notation abrégée des propriétés
+}
+```
+
+```js
+export default function uploadPhoto(filename) {
+  return Promise.reject(new Error(`${filename} cannot be processed`));
+}
+```
+
+**Quand s'en servir.** Quand le résultat est connu d'avance mais que
+l'appelant attend une promesse : API simulée, valeur en cache, tests.
+
+**Questions**
+
+- *Équivalent avec `new Promise` ?* — `new Promise((resolve) =>
+  resolve(valeur))` ; même résultat, en plus long.
+- *Que donne `Promise.resolve` sur une promesse ?* — La même promesse ;
+  `Promise.reject`, lui, en crée une nouvelle, rompue avec la promesse comme
+  raison.
+- *Pourquoi `{ firstName, lastName }` ?* — Propriété et variable portent le
+  même nom ; `airbnb-base` impose l'écriture abrégée (`object-shorthand`).
+
+## 3. Gestionnaires `then`, `catch`, `finally` — tâche 2
+
+**En bref.** On branche des gestionnaires sur une promesse. Chaque méthode
+renvoie une nouvelle promesse dont la valeur est ce que renvoie le
+gestionnaire : d'où les chaînes.
 
 ```js
 export default function handleResponseFromAPI(promise) {
@@ -100,212 +126,82 @@ export default function handleResponseFromAPI(promise) {
 | `catch(f)` | la promesse est rompue | l'erreur |
 | `finally(f)` | la promesse est réglée | rien |
 
-**Quand s'en servir.** Pour traiter un résultat asynchrone : transformer la
-valeur (`then`), récupérer une erreur (`catch`), faire un nettoyage ou un
-journal quoi qu'il arrive (`finally`).
+**Quand s'en servir.** Pour transformer une valeur (`then`), récupérer un
+échec (`catch`), faire un nettoyage ou un journal quoi qu'il arrive
+(`finally`).
 
 **Questions**
 
-- *Pourquoi des parenthèses autour de l'objet dans `() => ({ ... })` ?* —
-  Sans elles, `{` ouvre un bloc d'instructions et la fonction renvoie
-  `undefined`.
-- *Dans quel état est la chaîne après un `catch` qui renvoie une valeur ?* —
-  Tenue : l'erreur est prise en charge et la valeur renvoyée passe à la suite.
-- *`finally` modifie-t-il la valeur ?* — Non, il laisse passer celle de
+- *Pourquoi `() => ({ … })` ?* — Sans parenthèses, `{` ouvre un bloc
+  d'instructions et la fonction renvoie `undefined`.
+- *Après un `catch` qui renvoie une valeur, la chaîne est-elle rompue ?* —
+  Non, tenue : l'erreur a été prise en charge.
+- *`finally` change-t-il la valeur ?* — Non, il laisse passer celle de
   l'étape précédente.
 
-## 4. Attendre plusieurs promesses : `Promise.all`
+## 4. Combiner plusieurs promesses — tâches 3, 6 et 7
 
-**En bref.** `Promise.all` regroupe un tableau de promesses en une seule.
-Elle est tenue quand toutes le sont, avec le tableau de leurs valeurs dans
-l'ordre donné ; elle est rompue dès que l'une l'est.
-
-```js
-import { uploadPhoto, createUser } from './utils'; // import nommé : accolades
-
-export default function handleProfileSignup() {
-  return Promise.all([uploadPhoto(), createUser()])          // les deux en parallèle
-    .then(([photo, user]) => {                               // déstructure le tableau des valeurs
-      console.log(`${photo.body} ${user.firstName} ${user.lastName}`);
-    })
-    .catch(() => console.log('Signup system offline'));      // une seule rompue suffit
-}
-```
-
-**Quand s'en servir.** Quand plusieurs opérations indépendantes doivent toutes
-réussir avant de continuer : on les lance ensemble au lieu de les attendre
-l'une après l'autre.
-
-**Questions**
-
-- *Dans quel ordre arrivent les valeurs ?* — Dans l'ordre du tableau donné,
-  pas dans l'ordre où les promesses se règlent.
-- *Que se passe-t-il si une promesse échoue ?* — `Promise.all` est rompue
-  tout de suite avec cette erreur, sans attendre les autres.
-- *Que fait `[photo, user]` dans les paramètres ?* — Une déstructuration :
-  la première case du tableau va dans `photo`, la seconde dans `user`.
-
-## 5. Promesse déjà tenue : `Promise.resolve`
-
-**En bref.** `Promise.resolve(valeur)` fabrique directement une promesse
-tenue avec cette valeur, sans exécuteur. C'est une méthode statique : elle
-s'appelle sur la classe `Promise`.
+**En bref.** Trois méthodes statiques reçoivent un tableau de promesses et en
+renvoient une seule. Elles diffèrent par ce qu'elles attendent et par leur
+façon d'échouer.
 
 ```js
-export default function signUpUser(firstName, lastName) {
-  return Promise.resolve({ firstName, lastName }); // { firstName: firstName, ... } en abrégé
-}
+Promise.all([uploadPhoto(), createUser()])            // tâche 3
+  .then(([photo, user]) => { … })                     // valeurs dans l'ordre du tableau
+  .catch(() => console.log('Signup system offline'));
 ```
 
 ```js
-Promise.resolve(valeur);                   // ces deux lignes
-new Promise((resolve) => resolve(valeur)); // sont équivalentes
-```
-
-**Quand s'en servir.** Quand la valeur est déjà connue mais que l'appelant
-attend une promesse : simulation d'une API, valeur en cache, tests.
-
-**Questions**
-
-- *Quelle différence avec `new Promise` ?* — Aucune sur le résultat ;
-  `Promise.resolve` est plus court quand il n'y a rien à attendre.
-- *Que donne `Promise.resolve` sur une promesse ?* — La même promesse,
-  renvoyée telle quelle.
-- *Pourquoi `{ firstName, lastName }` ?* — Notation abrégée : propriété et
-  variable portent le même nom. `airbnb-base` l'impose (`object-shorthand`).
-
-## 6. Promesse déjà rompue : `Promise.reject`
-
-**En bref.** `Promise.reject(erreur)` fabrique directement une promesse
-rompue avec cette erreur, sans exécuteur. C'est le pendant de
-`Promise.resolve`.
-
-```js
-export default function uploadPhoto(filename) {
-  return Promise.reject(new Error(`${filename} cannot be processed`)); // rompue avec un Error
-}
+Promise.allSettled([signUpUser(firstName, lastName), uploadPhoto(fileName)]) // tâche 6
+  .then((results) => results.map((result) => ({
+    status: result.status,                                                  // 'fulfilled' ou 'rejected'
+    value: result.status === 'fulfilled' ? result.value : String(result.reason),
+  })));
 ```
 
 ```js
-uploadPhoto('a.jpg').catch((e) => console.log(e.message)); // a.jpg cannot be processed
-```
-
-**Quand s'en servir.** Quand l'échec est connu d'avance mais que l'appelant
-attend une promesse : paramètre invalide, simulation d'une panne, tests.
-
-**Questions**
-
-- *Avec quoi rompre une promesse ?* — Un objet `Error`, pour garder la pile
-  d'appels. `airbnb-base` refuse une chaîne seule (`prefer-promise-reject-errors`).
-- *Comment récupérer le message ?* — Avec `.catch((e) => ...)`, puis
-  `e.message`.
-- *`Promise.reject` sur une promesse la renvoie-t-elle, comme `resolve` ?* —
-  Non : il crée une nouvelle promesse rompue, dont la raison est la promesse
-  passée.
-
-## 7. Bilan de toutes les promesses : `Promise.allSettled`
-
-**En bref.** `Promise.allSettled` attend que toutes les promesses soient
-réglées et n'échoue jamais. Sa valeur décrit chaque résultat :
-`{ status: 'fulfilled', value }` ou `{ status: 'rejected', reason }`.
-
-```js
-import signUpUser from './4-user-promise';   // exports par défaut :
-import uploadPhoto from './5-photo-reject';  // pas d'accolades
-
-export default function handleProfileSignup(firstName, lastName, fileName) {
-  return Promise.allSettled([signUpUser(firstName, lastName), uploadPhoto(fileName)])
-    .then((results) => results.map((result) => ({  // un nouvel objet par résultat
-      status: result.status,                       // 'fulfilled' ou 'rejected'
-      value: result.status === 'fulfilled' ? result.value : String(result.reason),
-    })));
-}
+Promise.race([chinaDownload, USDownload]); // tâche 7 : le premier serveur qui répond gagne
 ```
 
 | Méthode | Tenue quand | Rompue quand |
 | --- | --- | --- |
-| `Promise.all` | toutes sont tenues | une seule est rompue |
+| `Promise.all` | toutes sont tenues | dès qu'une est rompue |
 | `Promise.allSettled` | toutes sont réglées | jamais |
+| `Promise.race` | la première réglée est tenue | la première réglée est rompue |
+| `Promise.any` | la première est tenue | toutes sont rompues |
 
-**Quand s'en servir.** Quand on veut le résultat de chaque opération, même si
-certaines échouent : rapport d'envoi, traitement par lots.
-
-**Questions**
-
-- *Différence avec `Promise.all` ?* — `all` s'arrête au premier échec ;
-  `allSettled` attend tout et rend le bilan, échecs compris.
-- *Où est l'erreur d'une promesse rompue ?* — Dans la clé `reason`, pas
-  `value` : d'où le `map` pour suivre l'énoncé.
-- *Que fait `String(erreur)` ?* — Il donne `Error: <message>`.
-
-## 8. La plus rapide l'emporte : `Promise.race`
-
-**En bref.** `Promise.race` se règle comme la première promesse qui se
-règle : tenue avec sa valeur, ou rompue avec son erreur. Les autres sont
-ignorées.
-
-```js
-export default function loadBalancer(chinaDownload, USDownload) {
-  return Promise.race([chinaDownload, USDownload]); // le premier serveur qui répond gagne
-}
-```
-
-| Méthode | Retient | Si la première réglée échoue |
-| --- | --- | --- |
-| `Promise.race` | la première réglée | rompue |
-| `Promise.any` | la première tenue | attend une promesse tenue |
-
-**Quand s'en servir.** Pour garder la réponse la plus rapide entre plusieurs
-sources, ou pour imposer un délai maximal en faisant courir une minuterie
-contre l'opération.
+**Quand s'en servir.** `all` quand tout doit réussir ; `allSettled` pour un
+bilan complet ; `race` pour la réponse la plus rapide ou un délai maximal.
 
 **Questions**
 
-- *`race` arrête-t-elle les promesses perdantes ?* — Non : elles continuent,
-  leur résultat est simplement ignoré.
-- *Différence avec `Promise.any` ?* — `race` retient le premier résultat,
-  même un échec ; `any` retient le premier succès.
-- *Que donne `Promise.race([])` ?* — Une promesse qui reste en attente pour
-  toujours.
+- *Dans quel ordre `all` rend-elle les valeurs ?* — Dans l'ordre du tableau
+  donné, pas dans l'ordre d'arrivée.
+- *`race` arrête-t-elle les promesses perdantes ?* — Non, elles continuent ;
+  leur résultat est ignoré.
+- *Où `allSettled` range-t-elle l'erreur ?* — Dans `reason`, pas `value` :
+  d'où le `map` de la tâche 6.
 
-## 9. Lever une erreur : `throw`
+## 5. Erreurs synchrones : `throw`, `try`, `catch` — tâches 8 et 9
 
-**En bref.** `throw` interrompt la fonction sur-le-champ et fait remonter une
-erreur vers l'appelant. Si personne ne l'attrape, le programme s'arrête.
+**En bref.** `throw` interrompt la fonction et fait remonter une erreur.
+`try` exécute le code risqué, `catch` reçoit l'erreur, `finally` s'exécute
+dans tous les cas. Une erreur attrapée n'arrête plus le programme.
 
 ```js
 export default function divideFunction(numerator, denominator) {
-  if (denominator === 0) {                 // === : égalité stricte, sans conversion
+  if (denominator === 0) {                 // === : égalité stricte
     throw new Error('cannot divide by 0'); // arrête la fonction ici
   }
-  return numerator / denominator;          // atteint seulement si denominator ≠ 0
+  return numerator / denominator;
 }
 ```
-
-**Quand s'en servir.** Quand une fonction reçoit une donnée avec laquelle
-elle ne peut pas continuer : mieux vaut s'arrêter avec un message clair que
-renvoyer une valeur absurde.
-
-**Questions**
-
-- *Que donne `10 / 0` sans le `throw` ?* — `Infinity`, sans aucune erreur ;
-  `0 / 0` donne `NaN`. JavaScript ne lève rien de lui-même.
-- *Pourquoi pas de `else` après le `throw` ?* — `throw` termine déjà la
-  fonction : la suite ne s'exécute que dans l'autre cas.
-- *`throw Error(...)` ou `throw new Error(...)` ?* — Même résultat ; `new`
-  est plus explicite.
-
-## 10. Attraper une erreur : `try`, `catch`, `finally`
-
-**En bref.** `try` exécute le code risqué, `catch` reçoit l'erreur s'il y en
-a une, `finally` s'exécute dans tous les cas. Une erreur attrapée n'arrête
-plus le programme.
 
 ```js
 export default function guardrail(mathFunction) {
   const queue = [];                         // const : la variable, pas le contenu
   try {
-    queue.push(mathFunction());             // appelle la fonction reçue, garde sa valeur
+    queue.push(mathFunction());             // sauté si mathFunction lève une erreur
   } catch (error) {
     queue.push(String(error));              // 'Error: cannot divide by 0'
   } finally {
@@ -315,45 +211,76 @@ export default function guardrail(mathFunction) {
 }
 ```
 
-| Synchrone | Promesse |
-| --- | --- |
-| `try { ... }` | `.then(...)` |
-| `catch (error) { ... }` | `.catch(...)` |
-| `finally { ... }` | `.finally(...)` |
-
-**Quand s'en servir.** Autour d'un appel qui peut lever une erreur, quand on
-sait quoi faire de l'échec : journaliser, renvoyer une valeur de repli,
-libérer une ressource dans `finally`.
+**Quand s'en servir.** `throw` quand une fonction ne peut pas continuer avec
+ce qu'elle reçoit ; `try`/`catch` autour d'un appel dont on sait traiter
+l'échec.
 
 **Questions**
 
-- *Si `mathFunction()` lève une erreur, le `push` du `try` a-t-il lieu ?* —
-  Non : l'exécution saute directement au `catch`.
+- *Que donne `10 / 0` sans `throw` ?* — `Infinity`, sans erreur ; `0 / 0`
+  donne `NaN`.
 - *`finally` s'exécute-t-il après un `return` dans le `try` ?* — Oui, avant
   que la fonction ne rende la main.
-- *Pourquoi `const queue` si on modifie le tableau ?* — `const` interdit de
-  réaffecter la variable, pas de modifier le contenu du tableau.
+- *`try`/`catch` attrape-t-il une promesse rompue ?* — Seulement avec
+  `await` ; sans lui, la promesse échoue plus tard, hors du `try`.
+
+## 6. `async` et `await` — objectif du projet, test de la tâche 7
+
+**En bref.** Une fonction `async` renvoie toujours une promesse. À
+l'intérieur, `await` suspend la fonction jusqu'au règlement d'une promesse et
+donne sa valeur, ou lève son erreur.
+
+```js
+const test = async () => {                              // 7-main.js
+  console.log(await loadBalancer(promiseUK, promiseFR)); // attend la plus rapide
+};
+```
+
+```js
+export default async function handleProfileSignup() {   // tâche 3, réécrite
+  try {
+    const [photo, user] = await Promise.all([uploadPhoto(), createUser()]);
+    console.log(`${photo.body} ${user.firstName} ${user.lastName}`);
+  } catch (error) {
+    console.log('Signup system offline');
+  }
+}
+```
+
+**Quand s'en servir.** Pour écrire une suite d'étapes asynchrones comme du
+code ordinaire, avec `try`/`catch` pour les erreurs.
+
+**Questions**
+
+- *Que renvoie une fonction `async` qui fait `return 5` ?* — Une promesse
+  tenue avec `5` ; si elle lève une erreur, une promesse rompue.
+- *Peut-on écrire `await` dans une fonction ordinaire ?* — Non :
+  `SyntaxError: await is only valid in async functions`.
+- *Deux `await` à la suite, ou `Promise.all` ?* — Deux `await` attendent
+  l'une après l'autre ; `Promise.all` attend les deux en parallèle.
 
 ## Glossaire
 
+- **`async`** — Mot-clé qui fait d'une fonction une fonction renvoyant toujours une promesse.
+- **`await`** — Opérateur qui suspend une fonction `async` jusqu'au règlement d'une promesse.
 - **Booléen** — Valeur qui vaut soit `true`, soit `false`.
 - **Chaîne de promesses** — Suite de `then`, `catch` et `finally`, chacun renvoyant une nouvelle promesse.
 - **Déstructuration** — Écriture qui range les cases d'un tableau ou les propriétés d'un objet dans des variables.
-- **Gabarit de chaîne** — Chaîne entre accents graves où `${...}` insère une valeur.
+- **Égalité stricte** — `===` : compare la valeur et le type, sans conversion.
+- **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
+- **Fonction de rappel** — Fonction passée en argument à une autre, qui l'appellera (*callback*).
+- **Gabarit de chaîne** — Chaîne entre accents graves où `${…}` insère une valeur.
+- **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
 - **Import nommé** — Import d'une valeur exportée sous son nom, écrit entre accolades.
+- **Lever une erreur** — Interrompre l'exécution avec `throw` et faire remonter l'erreur.
 - **Load balancer** — Répartiteur de charge : distribue les requêtes entre plusieurs serveurs.
 - **`map`** — Méthode de tableau qui fabrique un nouveau tableau en transformant chaque case.
 - **Méthode statique** — Méthode appelée sur la classe elle-même, comme `Promise.resolve`.
 - **Notation abrégée des propriétés** — `{ nom }` pour `{ nom: nom }`.
-- **Opérateur ternaire** — `condition ? si_vrai : si_faux`, un `if`/`else` qui produit une valeur.
-- **Réglée** — Se dit d'une promesse qui n'est plus en attente : tenue ou rompue.
-- **Égalité stricte** — `===` : compare la valeur et le type, sans conversion.
-- **Fonction de rappel** — Fonction passée en argument à une autre, qui l'appellera (*callback*).
-- **Gestionnaire** — Fonction branchée sur une promesse, appelée quand elle se règle.
-- **Lever une erreur** — Interrompre l'exécution avec `throw` et faire remonter l'erreur.
-- **Exécuteur** — Fonction passée à `new Promise`, qui reçoit `resolve` et `reject`.
 - **Objet `Error`** — Erreur portant un message (`message`) et la pile d'appels (`stack`).
+- **Opérateur ternaire** — `condition ? si_vrai : si_faux`, un `if`/`else` qui produit une valeur.
 - **Pile d'appels** — Liste des fonctions en cours au moment d'une erreur.
 - **Promesse** — Objet représentant le résultat, futur, d'une opération asynchrone.
+- **Réglée** — Se dit d'une promesse qui n'est plus en attente : tenue ou rompue.
 - **`reject`** — Fonction qui fait passer une promesse à l'état « rompue ».
 - **`resolve`** — Fonction qui fait passer une promesse à l'état « tenue ».
