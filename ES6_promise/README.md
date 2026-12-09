@@ -77,3 +77,4 @@ l'énoncé est présent dans le dossier, sans que les tâches soient en cause.
 | `5-photo-reject.js` | `Promise.reject` : promesse déjà rompue |
 | `6-final-user.js` | `Promise.allSettled` : bilan de promesses tenues ou rompues |
 | `7-load_balancer.js` | `Promise.race` : la première promesse réglée l'emporte |
+| `8-try.js` | `throw` : lever une erreur sur une division par zéro |
