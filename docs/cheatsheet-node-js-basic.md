@@ -13,6 +13,7 @@ Depuis `Node_JS_basic/`.
 | Installer les dépendances | `npm install` |
 | Lancer le test d'une tâche | `node 0-main.js` |
 | Lancer un serveur (Ctrl+C pour l'arrêter) | `node 4-http.js` |
+| Lancer le serveur des étudiants | `node 5-http.js database.csv` |
 | Interroger le serveur, depuis un autre terminal | `curl localhost:1245` |
 | Voir aussi le statut et les en-têtes | `curl -i localhost:1245` |
 | Contrôler une tâche avec ESLint | `npm run lint 0-console.js` |
@@ -127,7 +128,7 @@ return new Promise((resolve, reject) => {
       return;                                     // reject n'arrête pas le callback
     }
     // … traitement de content …
-    resolve();                                    // terminé : déclenche then
+    resolve(report.join('\n'));                   // transmet le texte à then
   });
 });
 ```
@@ -173,6 +174,40 @@ Dès qu'il y a plusieurs adresses, Express est plus pratique.
 - *Qu'est-ce qu'un port ?* Un numéro qui désigne un programme sur une
   machine. Deux serveurs ne peuvent pas écouter sur le même.
 
+## 6. Arguments et routage — tâche 5
+
+**En bref.** `process.argv` contient les mots tapés pour lancer le
+programme ; le premier argument est en position 2. Router, c'est choisir la
+réponse selon l'adresse, lue dans `request.url`.
+
+```js
+const database = process.argv[2] || '';  // node 5-http.js database.csv
+
+if (request.url === '/') {
+  response.end('Hello Holberton School!');
+} else if (request.url === '/students') {
+  response.write('This is the list of our students\n'); // sans terminer
+  countStudents(database)
+    .then((report) => response.end(report))             // texte du bilan
+    .catch((error) => response.end(error.message));     // texte de l'erreur
+} else {
+  response.statusCode = 404;                            // adresse inconnue
+  response.end('Not found');
+}
+```
+
+**Quand s'en servir.** `process.argv` pour régler un programme sans modifier
+son code ; le routage dès qu'un serveur a plusieurs pages.
+
+**Questions possibles**
+
+- *Pourquoi `process.argv[2]` ?* Les positions 0 et 1 sont le chemin de Node
+  et celui du fichier lancé.
+- *Quelle différence entre `write` et `end` ?* `write` envoie un morceau de
+  la réponse ; `end` envoie le dernier et la termine.
+- *Pourquoi répondre dans le `then` ?* Le texte n'existe qu'une fois le
+  fichier lu : avant, on n'a que la promesse.
+
 ## Glossaire
 
 - **Asynchrone** : qui se fait en arrière-plan, sans bloquer le programme.
@@ -191,7 +226,9 @@ Dès qu'il y a plusieurs adresses, Express est plus pratique.
 - **Node.js** : programme qui exécute du JavaScript hors du navigateur.
 - **Port** : numéro qui désigne un programme sur une machine.
 - **`process`** : objet global qui représente le programme en cours.
+- **`process.argv`** : tableau des mots tapés pour lancer le programme.
 - **Promesse** : résultat à venir, tenu par `resolve` ou rompu par `reject`.
+- **Routage** : choix de la réponse selon l'adresse demandée.
 - **STDIN** : entrée standard, canal par lequel un programme reçoit des données.
 - **STDOUT** : sortie standard, canal où un programme écrit ses résultats.
 - **Synchrone** : qui bloque le programme jusqu'à la fin de l'opération.
