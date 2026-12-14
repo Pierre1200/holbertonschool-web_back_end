@@ -78,14 +78,50 @@ saisie ou le résultat d'une autre commande (`echo "John" | node 1-stdin.js`).
 - *Que contient `data` ?* Un Buffer, une suite d'octets que `${data}`
   convertit en texte.
 
+## 3. Lire un fichier de façon synchrone — tâche 2
+
+**En bref.** `fs` est le module de Node pour les fichiers. `readFileSync`
+bloque le programme jusqu'à la fin de la lecture, puis renvoie le contenu.
+En cas d'échec, il lève une erreur, à attraper avec `try` et `catch`.
+
+```js
+const fs = require('fs');                  // module de Node : pas de ./
+
+try {
+  content = fs.readFileSync(path, 'utf8'); // renvoie du texte
+} catch (error) {
+  throw new Error('Cannot load the database');
+}
+
+const lines = content.split('\n')          // texte -> tableau de lignes
+  .filter((line) => line.trim() !== '');   // retire les lignes vides
+const students = lines.slice(1);           // retire l'en-tête
+```
+
+**Quand s'en servir.** Dans un petit script ou au démarrage d'un programme.
+Pas dans un serveur : pendant la lecture, il ne répond à personne.
+
+**Questions possibles**
+
+- *Que veut dire synchrone ?* Le programme attend la fin de la lecture avant
+  de passer à la ligne suivante.
+- *À quoi sert `'utf8'` ?* À recevoir du texte ; sans lui, on reçoit un
+  Buffer.
+- *Comment les prénoms sont-ils groupés par filière ?* Dans un objet : une
+  clé par filière, un tableau de prénoms comme valeur.
+
 ## Glossaire
 
 - **Buffer** : suite d'octets bruts, à convertir en texte.
 - **Callback** : fonction de rappel, exécutée quand un événement survient.
 - **CommonJS** : système de modules d'origine de Node (`require`, `module.exports`).
+- **CSV** : fichier texte, une ligne par enregistrement, valeurs séparées par des virgules.
 - **Événement** : signal émis par Node, écouté avec `.on(nom, fonction)`.
+- **`fs`** : module de Node pour lire et écrire des fichiers.
 - **Module** : fichier dont le contenu est privé tant qu'il n'est pas exporté.
 - **Node.js** : programme qui exécute du JavaScript hors du navigateur.
 - **`process`** : objet global qui représente le programme en cours.
 - **STDIN** : entrée standard, canal par lequel un programme reçoit des données.
 - **STDOUT** : sortie standard, canal où un programme écrit ses résultats.
+- **Synchrone** : qui bloque le programme jusqu'à la fin de l'opération.
+- **UTF-8** : encodage qui convertit les octets en caractères.
