@@ -10,10 +10,11 @@ Depuis `Node_JS_basic/`.
 | But | Commande |
 | --- | --- |
 | Passer sur Node 20 (à chaque nouveau terminal) | `nvm use` |
-| Installer les dépendances | `npm install` |
+| Installer les dépendances | `npm ci` |
 | Lancer le test d'une tâche | `node 0-main.js` |
 | Lancer un serveur (Ctrl+C pour l'arrêter) | `node 4-http.js` |
 | Lancer le serveur des étudiants | `node 5-http.js database.csv` |
+| Lancer le serveur complet, avec redémarrage automatique | `npm run dev` |
 | Interroger le serveur, depuis un autre terminal | `curl localhost:1245` |
 | Voir aussi le statut et les en-têtes | `curl -i localhost:1245` |
 | Contrôler une tâche avec ESLint | `npm run lint 0-console.js` |
@@ -266,13 +267,56 @@ assemble tout le texte, puis on l'envoie dans le `then`.
 - *À quoi sert le `catch` ici ?* À répondre au client quand la base manque ;
   sans lui, l'erreur ferait planter le serveur.
 
+## 9. Organiser un serveur Express — tâche 8
+
+**En bref.** Chaque fichier a un seul rôle : `server.js` démarre,
+`routes/` relie les adresses, `controllers/` prépare les réponses,
+`utils.js` lit les données. Le code est en ES6, traduit par `babel-node`.
+
+```js
+// routes/index.js
+const router = express.Router();                 // un paquet de routes
+router.get('/', AppController.getHomepage);      // sans parenthèses
+router.get('/students/:major', StudentsController.getAllStudentsByMajor);
+
+// server.js
+app.use(router);                                 // branche toutes les routes
+```
+
+```js
+// controllers/StudentsController.js
+static getAllStudentsByMajor(request, response) {
+  const { major } = request.params;              // /students/SWE -> 'SWE'
+  if (major !== 'CS' && major !== 'SWE') {
+    response.status(500).send('Major parameter must be CS or SWE');
+    return;
+  }
+  readDatabase(process.argv[2])                  // lu à chaque requête
+    .then((fields) => response.status(200).send(`List: ${(fields[major] || []).join(', ')}`))
+    .catch(() => response.status(500).send('Cannot load the database'));
+}
+```
+
+**Quand s'en servir.** Dès qu'un serveur dépasse quelques routes.
+
+**Questions possibles**
+
+- *Pourquoi séparer routes et contrôleurs ?* On retrouve vite ce qu'on
+  cherche, et on modifie une réponse sans toucher aux adresses.
+- *Pourquoi des méthodes `static` ?* Elles s'appellent sur la classe, sans
+  créer d'objet : le contrôleur n'a rien à mémoriser.
+- *À quoi servent `babel-node` et Nodemon ?* Le premier traduit `import` et
+  `export` ; le second relance le serveur à chaque fichier enregistré.
+
 ## Glossaire
 
 - **Asynchrone** : qui se fait en arrière-plan, sans bloquer le programme.
+- **`babel-node`** : lance Node en traduisant le code par Babel.
 - **Buffer** : suite d'octets bruts, à convertir en texte.
 - **Callback** : fonction de rappel, exécutée quand un événement survient.
 - **Code de statut** : résultat d'une requête HTTP en un nombre (200, 404, 500).
 - **CommonJS** : système de modules d'origine de Node (`require`, `module.exports`).
+- **Contrôleur** : code qui reçoit une requête et prépare la réponse.
 - **CSV** : fichier texte, une ligne par enregistrement, valeurs séparées par des virgules.
 - **En-têtes** : informations sur une requête ou une réponse, comme `Content-Type`.
 - **Endpoint** : adresse précise d'un serveur, comme `/students`.
@@ -284,12 +328,16 @@ assemble tout le texte, puis on l'envoie dans le `then`.
 - **Méthode HTTP** : action demandée par le client, comme `GET` (lire) ou `POST` (envoyer).
 - **Module** : fichier dont le contenu est privé tant qu'il n'est pas exporté.
 - **Node.js** : programme qui exécute du JavaScript hors du navigateur.
+- **Nodemon** : outil qui relance le programme à chaque modification.
+- **Paramètre de route** : partie variable d'une adresse, comme `:major`.
 - **Port** : numéro qui désigne un programme sur une machine.
 - **`process`** : objet global qui représente le programme en cours.
 - **`process.argv`** : tableau des mots tapés pour lancer le programme.
 - **Promesse** : résultat à venir, tenu par `resolve` ou rompu par `reject`.
 - **Routage** : choix de la réponse selon l'adresse demandée.
 - **Route** : association d'une méthode, d'une adresse et d'une fonction.
+- **Routeur** : objet Express qui regroupe des routes.
+- **`static`** : mot-clé d'une méthode qui appartient à la classe elle-même.
 - **STDIN** : entrée standard, canal par lequel un programme reçoit des données.
 - **STDOUT** : sortie standard, canal où un programme écrit ses résultats.
 - **Synchrone** : qui bloque le programme jusqu'à la fin de l'opération.
