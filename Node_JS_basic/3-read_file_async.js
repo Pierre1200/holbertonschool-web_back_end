@@ -17,8 +17,8 @@ function countStudents(path) {
       const lines = content.split('\n').filter((line) => line.trim() !== '');
       const students = lines.slice(1);
 
-      // Affiche le nombre total d'étudiants
-      console.log(`Number of students: ${students.length}`);
+      // Commence le bilan par le nombre total d'étudiants
+      const report = [`Number of students: ${students.length}`];
 
       // Range les prénoms par filière
       const fields = {};
@@ -32,13 +32,16 @@ function countStudents(path) {
         fields[field].push(firstname);
       });
 
-      // Affiche le nombre et la liste des prénoms de chaque filière
+      // Ajoute au bilan le nombre et la liste des prénoms de chaque filière
       for (const [field, names] of Object.entries(fields)) {
-        console.log(`Number of students in ${field}: ${names.length}. List: ${names.join(', ')}`);
+        report.push(`Number of students in ${field}: ${names.length}. List: ${names.join(', ')}`);
       }
 
-      // Tient la promesse : le traitement est terminé
-      resolve();
+      // Affiche le bilan, une ligne à la fois
+      report.forEach((line) => console.log(line));
+
+      // Tient la promesse avec le texte du bilan
+      resolve(report.join('\n'));
     });
   });
 }
