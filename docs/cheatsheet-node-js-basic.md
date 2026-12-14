@@ -208,6 +208,35 @@ son code ; le routage dès qu'un serveur a plusieurs pages.
 - *Pourquoi répondre dans le `then` ?* Le texte n'existe qu'une fois le
   fichier lu : avant, on n'a que la promesse.
 
+## 7. Serveur avec Express — tâche 6
+
+**En bref.** Express est une bibliothèque construite sur le module `http`.
+On déclare des routes au lieu d'enchaîner des `if`, et Express gère seul le
+statut, les en-têtes et les adresses inconnues (404).
+
+```js
+const express = require('express');      // bibliothèque de node_modules/
+
+const app = express();                   // crée l'application
+
+app.get('/', (request, response) => {    // GET sur l'adresse /
+  response.send('Hello Holberton School!'); // envoie et termine
+});
+
+app.listen(1245);
+```
+
+**Quand s'en servir.** Dès qu'un serveur a plusieurs adresses.
+
+**Questions possibles**
+
+- *Qu'apporte Express par rapport à `http` ?* Le routage, des réponses plus
+  courtes à écrire et une page 404 automatique.
+- *Qu'est-ce qu'une route ?* Une méthode HTTP, une adresse et la fonction à
+  exécuter.
+- *Quelle différence entre `send` et `end` ?* `send`, d'Express, règle aussi
+  le type et la taille du contenu ; `end`, de Node, termine seulement.
+
 ## Glossaire
 
 - **Asynchrone** : qui se fait en arrière-plan, sans bloquer le programme.
@@ -219,9 +248,11 @@ son code ; le routage dès qu'un serveur a plusieurs pages.
 - **En-têtes** : informations sur une requête ou une réponse, comme `Content-Type`.
 - **Endpoint** : adresse précise d'un serveur, comme `/students`.
 - **Événement** : signal émis par Node, écouté avec `.on(nom, fonction)`.
+- **Express** : bibliothèque pour créer des serveurs HTTP avec des routes.
 - **`fs`** : module de Node pour lire et écrire des fichiers.
 - **HTTP** : protocole du web, fait de requêtes et de réponses.
 - **`localhost`** : nom qui désigne sa propre machine.
+- **Méthode HTTP** : action demandée par le client, comme `GET` (lire) ou `POST` (envoyer).
 - **Module** : fichier dont le contenu est privé tant qu'il n'est pas exporté.
 - **Node.js** : programme qui exécute du JavaScript hors du navigateur.
 - **Port** : numéro qui désigne un programme sur une machine.
@@ -229,6 +260,7 @@ son code ; le routage dès qu'un serveur a plusieurs pages.
 - **`process.argv`** : tableau des mots tapés pour lancer le programme.
 - **Promesse** : résultat à venir, tenu par `resolve` ou rompu par `reject`.
 - **Routage** : choix de la réponse selon l'adresse demandée.
+- **Route** : association d'une méthode, d'une adresse et d'une fonction.
 - **STDIN** : entrée standard, canal par lequel un programme reçoit des données.
 - **STDOUT** : sortie standard, canal où un programme écrit ses résultats.
 - **Synchrone** : qui bloque le programme jusqu'à la fin de l'opération.
