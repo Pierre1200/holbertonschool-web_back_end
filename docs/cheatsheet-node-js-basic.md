@@ -237,6 +237,35 @@ app.listen(1245);
 - *Quelle différence entre `send` et `end` ?* `send`, d'Express, règle aussi
   le type et la taille du contenu ; `end`, de Node, termine seulement.
 
+## 8. Plusieurs routes avec Express — tâche 7
+
+**En bref.** Une route par adresse, à la place du `if` / `else if`. `type`
+règle le `Content-Type` ; `send` envoie une réponse complète, une seule fois
+par requête.
+
+```js
+app.get('/students', (request, response) => {
+  const title = 'This is the list of our students';
+
+  response.type('text/plain');           // avant send ; sinon text/html
+  countStudents(database)
+    .then((report) => response.send(`${title}\n${report}`))
+    .catch((error) => response.send(`${title}\n${error.message}`));
+});
+```
+
+**Quand s'en servir.** Pour répondre avec un résultat asynchrone : on
+assemble tout le texte, puis on l'envoie dans le `then`.
+
+**Questions possibles**
+
+- *Comment Express choisit-il la route ?* Il compare la méthode et l'adresse
+  à chaque route, dans l'ordre de déclaration.
+- *Pourquoi un seul `send` ?* Il termine la réponse : on ne peut plus rien
+  y ajouter ensuite.
+- *À quoi sert le `catch` ici ?* À répondre au client quand la base manque ;
+  sans lui, l'erreur ferait planter le serveur.
+
 ## Glossaire
 
 - **Asynchrone** : qui se fait en arrière-plan, sans bloquer le programme.
