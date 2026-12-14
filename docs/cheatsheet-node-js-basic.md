@@ -12,6 +12,9 @@ Depuis `Node_JS_basic/`.
 | Passer sur Node 20 (à chaque nouveau terminal) | `nvm use` |
 | Installer les dépendances | `npm install` |
 | Lancer le test d'une tâche | `node 0-main.js` |
+| Lancer un serveur (Ctrl+C pour l'arrêter) | `node 4-http.js` |
+| Interroger le serveur, depuis un autre terminal | `curl localhost:1245` |
+| Voir aussi le statut et les en-têtes | `curl -i localhost:1245` |
 | Contrôler une tâche avec ESLint | `npm run lint 0-console.js` |
 
 ## 1. Modules et sortie standard — tâche 0
@@ -141,17 +144,52 @@ continue de répondre pendant la lecture.
 - *Qu'est-ce qu'un callback « erreur d'abord » ?* La convention de Node :
   l'erreur en premier argument (`null` si tout va bien), puis le résultat.
 
+## 5. Serveur HTTP avec le module `http` — tâche 4
+
+**En bref.** Un serveur attend des requêtes et renvoie des réponses. Une
+réponse contient un code de statut, des en-têtes et un corps. Node exécute
+le callback de `createServer` à chaque requête reçue.
+
+```js
+const http = require('http');
+
+const app = http.createServer((request, response) => {     // à chaque requête
+  response.writeHead(200, { 'Content-Type': 'text/plain' }); // statut, en-têtes
+  response.end('Hello Holberton School!');                 // corps, puis fin
+});
+
+app.listen(1245);                                          // ouvre le port
+```
+
+**Quand s'en servir.** Pour comprendre HTTP ou pour un serveur minuscule.
+Dès qu'il y a plusieurs adresses, Express est plus pratique.
+
+**Questions possibles**
+
+- *Que contiennent `request` et `response` ?* `request` décrit la demande
+  (adresse dans `request.url`) ; `response` construit la réponse.
+- *Pourquoi `response.end` est-il obligatoire ?* Il déclare la réponse
+  terminée ; sans lui, le client attend indéfiniment.
+- *Qu'est-ce qu'un port ?* Un numéro qui désigne un programme sur une
+  machine. Deux serveurs ne peuvent pas écouter sur le même.
+
 ## Glossaire
 
 - **Asynchrone** : qui se fait en arrière-plan, sans bloquer le programme.
 - **Buffer** : suite d'octets bruts, à convertir en texte.
 - **Callback** : fonction de rappel, exécutée quand un événement survient.
+- **Code de statut** : résultat d'une requête HTTP en un nombre (200, 404, 500).
 - **CommonJS** : système de modules d'origine de Node (`require`, `module.exports`).
 - **CSV** : fichier texte, une ligne par enregistrement, valeurs séparées par des virgules.
+- **En-têtes** : informations sur une requête ou une réponse, comme `Content-Type`.
+- **Endpoint** : adresse précise d'un serveur, comme `/students`.
 - **Événement** : signal émis par Node, écouté avec `.on(nom, fonction)`.
 - **`fs`** : module de Node pour lire et écrire des fichiers.
+- **HTTP** : protocole du web, fait de requêtes et de réponses.
+- **`localhost`** : nom qui désigne sa propre machine.
 - **Module** : fichier dont le contenu est privé tant qu'il n'est pas exporté.
 - **Node.js** : programme qui exécute du JavaScript hors du navigateur.
+- **Port** : numéro qui désigne un programme sur une machine.
 - **`process`** : objet global qui représente le programme en cours.
 - **Promesse** : résultat à venir, tenu par `resolve` ou rompu par `reject`.
 - **STDIN** : entrée standard, canal par lequel un programme reçoit des données.
