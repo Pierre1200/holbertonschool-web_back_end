@@ -41,6 +41,7 @@ ES6_promise/node_modules/
 
 # Fichiers de test fournis par l'énoncé, non versionnés
 Node_JS_basic/*-main.js
+Node_JS_basic/*-main_*.js
 
 # Dépendances Node installées par npm
 Node_JS_basic/node_modules/
