@@ -110,8 +110,40 @@ Pas dans un serveur : pendant la lecture, il ne répond à personne.
 - *Comment les prénoms sont-ils groupés par filière ?* Dans un objet : une
   clé par filière, un tableau de prénoms comme valeur.
 
+## 4. Lire un fichier de façon asynchrone — tâche 3
+
+**En bref.** `readFile` lance la lecture et rend la main aussitôt. Node
+exécute le callback quand le fichier est lu. Une promesse entoure le tout
+pour que l'appelant sache quand c'est fini (`then`) ou raté (`catch`).
+
+```js
+return new Promise((resolve, reject) => {
+  fs.readFile(path, 'utf8', (error, content) => { // erreur en premier
+    if (error) {
+      reject(new Error('Cannot load the database'));
+      return;                                     // reject n'arrête pas le callback
+    }
+    // … traitement de content …
+    resolve();                                    // terminé : déclenche then
+  });
+});
+```
+
+**Quand s'en servir.** Par défaut en Node, et toujours dans un serveur : il
+continue de répondre pendant la lecture.
+
+**Questions possibles**
+
+- *Pourquoi `After!` s'affiche avant les résultats ?* La lecture se fait en
+  arrière-plan : la suite du programme s'exécute sans l'attendre.
+- *Pourquoi `reject` plutôt que `throw` ?* Une erreur levée dans le callback
+  de `readFile` n'atteint pas la promesse : le programme planterait.
+- *Qu'est-ce qu'un callback « erreur d'abord » ?* La convention de Node :
+  l'erreur en premier argument (`null` si tout va bien), puis le résultat.
+
 ## Glossaire
 
+- **Asynchrone** : qui se fait en arrière-plan, sans bloquer le programme.
 - **Buffer** : suite d'octets bruts, à convertir en texte.
 - **Callback** : fonction de rappel, exécutée quand un événement survient.
 - **CommonJS** : système de modules d'origine de Node (`require`, `module.exports`).
@@ -121,6 +153,7 @@ Pas dans un serveur : pendant la lecture, il ne répond à personne.
 - **Module** : fichier dont le contenu est privé tant qu'il n'est pas exporté.
 - **Node.js** : programme qui exécute du JavaScript hors du navigateur.
 - **`process`** : objet global qui représente le programme en cours.
+- **Promesse** : résultat à venir, tenu par `resolve` ou rompu par `reject`.
 - **STDIN** : entrée standard, canal par lequel un programme reçoit des données.
 - **STDOUT** : sortie standard, canal où un programme écrit ses résultats.
 - **Synchrone** : qui bloque le programme jusqu'à la fin de l'opération.
