@@ -67,3 +67,4 @@ définit pas cette commande.
 | `4-http.js` | Serveur HTTP minimal avec le module `http` |
 | `5-http.js` | Serveur HTTP à deux adresses, dont la liste des étudiants |
 | `6-http_express.js` | Serveur HTTP minimal avec Express |
+| `7-http_express.js` | Serveur Express à deux routes, dont la liste des étudiants |
