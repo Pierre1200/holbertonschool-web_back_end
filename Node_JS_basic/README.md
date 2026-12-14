@@ -61,3 +61,4 @@ définit pas cette commande.
 | Fichier | Objet |
 | --- | --- |
 | `0-console.js` | Affichage d'un message sur la sortie standard |
+| `1-stdin.js` | Lecture du nom saisi sur l'entrée standard |
