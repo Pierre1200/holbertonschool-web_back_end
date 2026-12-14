@@ -32,11 +32,15 @@ avec `process`, puis créer un petit serveur HTTP avec Node et avec Express.
 Prérequis : `nvm` (gestionnaire de versions de Node).
 
 ```bash
-cd Node_JS_basic && nvm use && npm install
+cd Node_JS_basic && nvm use && npm ci
 ```
 
 `nvm use` lit `.nvmrc` et bascule le terminal sur Node 20.15.1. À refaire à
 chaque nouveau terminal.
+
+`npm ci` installe exactement les versions de `package-lock.json`. Sur macOS,
+une première installation par `npm install` peut oublier une dépendance de
+Nodemon (`TypeError: fsevents.watch is not a function`) : relancer `npm ci`.
 
 ## Lancer une tâche
 
@@ -44,6 +48,13 @@ Avec le fichier de test fourni par l'énoncé (non versionné) :
 
 ```bash
 node 0-main.js
+```
+
+Lancer le serveur complet (`full_server/`), avec redémarrage automatique à
+chaque modification :
+
+```bash
+npm run dev
 ```
 
 ## Vérifier le code
@@ -68,3 +79,4 @@ définit pas cette commande.
 | `5-http.js` | Serveur HTTP à deux adresses, dont la liste des étudiants |
 | `6-http_express.js` | Serveur HTTP minimal avec Express |
 | `7-http_express.js` | Serveur Express à deux routes, dont la liste des étudiants |
+| `full_server/` | Serveur Express organisé en routes, contrôleurs et lecture de la base |
