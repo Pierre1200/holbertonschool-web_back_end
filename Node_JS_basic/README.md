@@ -65,3 +65,4 @@ définit pas cette commande.
 | `2-read_file.js` | Lecture synchrone d'un fichier CSV et comptage par filière |
 | `3-read_file_async.js` | Lecture asynchrone du même fichier, avec une promesse |
 | `4-http.js` | Serveur HTTP minimal avec le module `http` |
+| `5-http.js` | Serveur HTTP à deux adresses, dont la liste des étudiants |
