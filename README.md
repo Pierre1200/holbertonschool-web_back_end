@@ -12,6 +12,7 @@ Projets du cursus back-end, un dossier par projet.
 | [`ES6_basic/`](ES6_basic/README.md) | ES6 basic | JavaScript (Node 20) |
 | [`ES6_classes/`](ES6_classes/README.md) | ES6 classes | JavaScript (Node 20) |
 | [`ES6_promise/`](ES6_promise/README.md) | ES6 Promises | JavaScript (Node 20) |
+| [`Node_JS_basic/`](Node_JS_basic/README.md) | NodeJS Basics | JavaScript (Node 20) |
 
 ## Pile technique des projets SQL
 
@@ -48,10 +49,11 @@ Projets du cursus back-end, un dossier par projet.
 ## Installation
 
 Prérequis : Docker Desktop (Docker Engine et Docker Compose) pour les projets
-MySQL et NoSQL, `nvm` pour les projets ES6 (voir
+MySQL et NoSQL, `nvm` pour les projets JavaScript (voir
 [`ES6_basic/README.md`](ES6_basic/README.md),
-[`ES6_classes/README.md`](ES6_classes/README.md) et
-[`ES6_promise/README.md`](ES6_promise/README.md)).
+[`ES6_classes/README.md`](ES6_classes/README.md),
+[`ES6_promise/README.md`](ES6_promise/README.md) et
+[`Node_JS_basic/README.md`](Node_JS_basic/README.md)).
 
 1. Activer le hook versionné (une fois par clone) :
 
